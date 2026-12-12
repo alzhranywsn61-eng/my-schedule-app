@@ -4,38 +4,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار استيعاب المقروء — المجموعة الرابعة</title>
+  <title>الاختبار التفاعلي لاستيعاب المقروء (45 سؤالاً)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Tajawal', 'sans-serif'],
-            serif: ['Amiri', 'serif']
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
           },
           colors: {
-            sand: {
-              50: '#FCF9F6',
-              100: '#F6EFE8',
-              200: '#E8DDD2',
-              300: '#D8C7B8'
+            warmBeige: {
+              50: '#FAF7F2',
+              100: '#F3ECE1',
+              200: '#E7DCCB',
+              300: '#D6C5AC',
+              700: '#6D5D4B',
+              800: '#4E4134',
+              900: '#2F261E',
             },
-            plum: {
-              50: '#F9F2F5',
-              100: '#F0E0E8',
-              700: '#6B2D5C',
-              800: '#532147',
-              900: '#3D1634'
-            },
-            amberwarm: {
-              50: '#FEF8EE',
-              100: '#FDECD2',
-              600: '#B8731D',
-              700: '#965A12'
+            softRose: {
+              50: '#FDF5F6',
+              100: '#FAE8EB',
+              200: '#F4CFD5',
+              500: '#C96A7B',
+              600: '#B05263',
+              700: '#913E4D',
+              800: '#74303D',
             }
           }
         }
@@ -43,1604 +42,1183 @@
     };
   </script>
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
     body {
-      background-color: #FCF9F6;
-      color: #1F2937;
-      font-family: 'Tajawal', sans-serif;
+      background-color: #FAF7F2;
+      color: #2F261E;
+      font-family: 'Cairo', sans-serif;
     }
     .passage-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.18rem;
-      line-height: 2.1;
+      font-family: 'Amiri', 'Cairo', serif;
+      line-height: 2.05;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     @media print {
-      .no-print {
+      header, .no-print {
         display: none !important;
       }
       body {
-        background-color: #FFFFFF !important;
-        color: #111827 !important;
+        background-color: #ffffff !important;
       }
-      .print-block {
+      .print-break {
         break-inside: avoid;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-warmBeige-50 text-warmBeige-900 selection:bg-softRose-600 selection:text-white">
 
-  <!-- صندوق إشعارات مخصص لتجنب alert() -->
-  <div id="toastBox" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:left-6 z-50 hidden max-w-md rounded-2xl bg-plum-900 text-white px-5 py-3.5 shadow-xl border border-plum-700 flex items-center justify-between gap-3">
-    <span id="toastText" class="text-sm font-medium"></span>
-    <button type="button" onclick="hideToast()" class="text-xs px-2.5 py-1 rounded-lg bg-plum-800 hover:bg-plum-700">إغلاق</button>
-  </div>
-
-  <!-- الشريط العلوي الثابت -->
-  <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-sand-200 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div>
-          <h1 class="text-lg sm:text-2xl font-extrabold text-plum-900">اختبار استيعاب المقروء — المجموعة الرابعة</h1>
-          <p class="text-xs sm:text-sm font-bold text-amberwarm-700 mt-0.5">وسن الزهراني</p>
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-warmBeige-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-softRose-600 text-white flex items-center justify-center font-extrabold text-lg shadow-xs">
+            ق
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold text-warmBeige-900 leading-tight">اختبار استيعاب المقروء التفاعلي</h1>
+            <p class="text-xs text-warmBeige-700">10 قطع متكاملة • 45 سؤالاً شاملاً مع التصحيح والتفسير</p>
+          </div>
         </div>
 
-        <!-- أزرار التحكم والوضع والوقت والطباعة -->
+        <!-- Mode & Layout Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <div class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sand-100 text-plum-900 border border-sand-200 flex items-center gap-1.5" title="الوقت المنقضي">
-            <span>الوقت:</span>
-            <span id="timerDisplay" dir="ltr">00:00</span>
+          <!-- Correction Mode -->
+          <div class="flex items-center bg-warmBeige-100 p-1 rounded-xl border border-warmBeige-200 text-xs">
+            <button id="mode-instant" onclick="setQuizMode('instant')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition-all bg-softRose-600 text-white shadow-2xs">
+              تصحيح فوري
+            </button>
+            <button id="mode-exam" onclick="setQuizMode('exam')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-warmBeige-700 hover:text-warmBeige-900 transition-all">
+              اختبار نهائي
+            </button>
           </div>
-          <button id="modeBtn" type="button" onclick="toggleMode()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-plum-50 text-plum-800 border border-plum-700/25 hover:bg-plum-100 transition">
-            الوضع: التصحيح بعد التسليم
-          </button>
-          <button type="button" onclick="toggleAllTexts()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-600/30 hover:bg-amberwarm-100 transition">
-            إظهار/إخفاء النصوص
-          </button>
-          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-sand-200 hover:bg-sand-100 transition">
-            طباعة نظيفة / PDF
-          </button>
-          <button type="button" onclick="resetExam()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
-            إعادة تعيين
+
+          <!-- View All vs Single Section Toggle -->
+          <button id="toggle-view-btn" onclick="toggleViewAll()" class="px-3 py-2 rounded-xl text-xs font-bold border border-warmBeige-300 bg-white text-warmBeige-800 hover:bg-warmBeige-100 transition-all">
+            عرض الكل دفعة واحدة
           </button>
         </div>
       </div>
 
-      <!-- شريط التقدم والإحصاء -->
-      <div class="mt-3 pt-2.5 border-t border-sand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-        <div class="flex flex-wrap items-center gap-4 font-bold text-slate-700">
-          <span>المُجاب عنها: <strong id="answeredCount" class="text-plum-700">0</strong> من <strong id="totalCount">0</strong></span>
-          <span id="liveScorePill" class="hidden px-3 py-0.5 rounded-full bg-plum-100 text-plum-900 font-extrabold">
-            النتيجة: <span id="liveScoreVal">0</span>
-          </span>
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between items-center text-xs font-semibold text-warmBeige-700 mb-1">
+          <span>التقدم المحفوظ تلقائياً: <strong id="answered-count" class="text-softRose-700">0</strong> من <strong id="total-count">45</strong> سؤالاً</span>
+          <span id="progress-percent" class="text-softRose-700 font-extrabold">0%</span>
         </div>
-        <div class="w-full sm:w-72 bg-sand-200 rounded-full h-2.5 overflow-hidden">
-          <div id="progressFill" class="bg-plum-700 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-warmBeige-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-softRose-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- Section Navigation Tabs -->
+    <div id="tabs-bar" class="bg-warmBeige-100/80 border-t border-warmBeige-200">
+      <div id="section-tabs" class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Tabs injected via JS -->
       </div>
     </div>
   </header>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
-    <!-- إشعار اسم الملف المقترح للرفع على GitHub Pages -->
-    <section class="rounded-3xl bg-white border border-plum-700/20 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-      <div class="space-y-1">
-        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amberwarm-100 text-amberwarm-700">
-          إرشاد النشر على GitHub Pages
-        </span>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-          للحفاظ على تنظيم ملفاتك في المستودع دون استبدال الملفات السابقة (<code class="px-1.5 py-0.5 rounded bg-sand-100 text-plum-900 font-bold">index.html</code> أو <code class="px-1.5 py-0.5 rounded bg-sand-100 text-plum-900 font-bold">quiz3.html</code>)، يُنصح برفع هذا الملف باسم <strong class="text-plum-900">quiz4.html</strong> ليكون متاحاً على الرابط المباشر:
-          <span class="font-bold text-plum-700 break-all">https://اسم_المستخدم.github.io/اسم_المستودع/quiz4.html</span>
-        </p>
+    <!-- Results & Comprehensive Report Screen -->
+    <section id="results-screen" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-warmBeige-200 shadow-sm p-6 sm:p-8 text-center print-break">
+        <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-softRose-50 text-softRose-700 border-4 border-softRose-200 mb-4">
+          <span id="score-percentage" class="text-2xl sm:text-3xl font-extrabold">0%</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-warmBeige-900 mb-2">التقرير الشامل لنتيجة الاختبار</h2>
+        <p id="score-message" class="text-warmBeige-700 text-sm sm:text-base mb-6">تم تصحيح جميع الأسئلة الـ 45 بدقة.</p>
+
+        <!-- Summary Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mb-6">
+          <div class="bg-warmBeige-50 border border-warmBeige-200 rounded-xl p-3.5">
+            <div class="text-xs text-warmBeige-700 mb-1">إجمالي الأسئلة</div>
+            <div id="stat-total" class="text-xl font-extrabold text-warmBeige-900">45</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+            <div class="text-xs text-emerald-700 mb-1">إجابات صحيحة</div>
+            <div id="stat-correct" class="text-xl font-extrabold text-emerald-700">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+            <div class="text-xs text-rose-700 mb-1">إجابات خاطئة</div>
+            <div id="stat-wrong" class="text-xl font-extrabold text-rose-700">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+            <div class="text-xs text-amber-700 mb-1">غير مجابة</div>
+            <div id="stat-unanswered" class="text-xl font-extrabold text-amber-700">0</div>
+          </div>
+        </div>
+
+        <!-- Section Breakdown Mini Table -->
+        <div class="max-w-3xl mx-auto mb-6 text-right bg-warmBeige-50 rounded-xl border border-warmBeige-200 p-4">
+          <h3 class="text-sm font-extrabold text-warmBeige-900 mb-3">ملخص الأداء حسب القطع العشر:</h3>
+          <div id="section-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <!-- Breakdown injected via JS -->
+          </div>
+        </div>
+
+        <!-- Review Filters & Export/Print Actions -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="setReviewFilter('all')" id="filter-all" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-softRose-600 text-white shadow-xs transition">
+            عرض جميع الأسئلة (45)
+          </button>
+          <button onclick="setReviewFilter('wrong')" id="filter-wrong" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+            تصفية الأخطاء للمراجعة (<span id="wrong-filter-count">0</span>)
+          </button>
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition flex items-center gap-1.5">
+            <span>طباعة / تصدير النتيجة PDF</span>
+          </button>
+          <button onclick="confirmResetModal()" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-warmBeige-100 text-warmBeige-800 border border-warmBeige-300 hover:bg-warmBeige-200 transition">
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div id="review-container" class="space-y-6">
+        <!-- Review cards injected via JS -->
       </div>
     </section>
 
-    <!-- لوحة التحليل والنتائج التفصيلية -->
-    <section id="resultsPanel" class="hidden rounded-3xl bg-white border border-sand-200 shadow-sm p-5 sm:p-7 space-y-5 print-block">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sand-200 pb-4">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-plum-100 text-plum-900 mb-1.5">التقرير التفصيلي للأداء</span>
-          <h2 class="text-2xl font-extrabold text-slate-900">الدرجة النهائية: <span id="finalScoreText" class="text-plum-700">0 / 0</span></h2>
-          <p id="finalRemarkText" class="text-sm text-slate-600 mt-1"></p>
-        </div>
-        <div class="flex flex-wrap gap-2 no-print">
-          <button type="button" onclick="applyStatusFilter('wrong')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
-            مراجعة الأخطاء فقط (<span id="wrongTotalBadge">0</span>)
-          </button>
-          <button type="button" onclick="applyStatusFilter('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-plum-700 text-white hover:bg-plum-800 transition">
-            عرض جميع الأسئلة
-          </button>
-        </div>
+    <!-- Active Quiz Screen -->
+    <section id="quiz-screen" class="space-y-6">
+      <!-- Dynamic Sections Container -->
+      <div id="sections-wrapper" class="space-y-8">
+        <!-- Active section(s) injected via JS -->
       </div>
 
-      <div>
-        <h3 class="text-sm font-extrabold text-slate-800 mb-3">تحليل النتائج حسب كل قطعة:</h3>
-        <div id="breakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <!-- Bottom Navigation & Submit Bar -->
+      <div class="no-print bg-white rounded-2xl border border-warmBeige-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div id="nav-buttons-group" class="flex items-center gap-2">
+          <button id="prev-section-btn" onclick="changeSection(-1)" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-warmBeige-100 text-warmBeige-800 border border-warmBeige-300 hover:bg-warmBeige-200 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            → القطعة السابقة
+          </button>
+          <button id="next-section-btn" onclick="changeSection(1)" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-warmBeige-800 text-white hover:bg-warmBeige-900 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            القطعة التالية ←
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button onclick="confirmResetModal()" class="px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-warmBeige-50 text-warmBeige-700 border border-warmBeige-200 hover:bg-warmBeige-100 transition">
+            مسح الإجابات
+          </button>
+          <button onclick="submitQuiz()" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base bg-softRose-600 hover:bg-softRose-700 text-white shadow-sm transition flex items-center justify-center gap-2">
+            <span>إنهاء الاختبار وعرض التقرير</span>
+            <span>✓</span>
+          </button>
+        </div>
       </div>
     </section>
-
-    <!-- أزرار التنقل السريع بين القطع العشر وشريط البحث -->
-    <section class="rounded-3xl bg-white border border-sand-200 shadow-sm p-4 sm:p-5 space-y-4 no-print">
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-slate-600">التنقل السريع بين القطع العشر:</span>
-          <button type="button" onclick="selectPassage('ALL')" id="allPassagesBtn" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-plum-700 text-white transition">
-            عرض الكل (10 قطع)
-          </button>
-        </div>
-        <div id="passageNavButtons" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-sand-200">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-filter="all" onclick="applyStatusFilter('all')" class="filter-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-plum-700 text-white transition">الكل</button>
-          <button type="button" data-filter="unanswered" onclick="applyStatusFilter('unanswered')" class="filter-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition">غير مجاب</button>
-          <button type="button" data-filter="correct" onclick="applyStatusFilter('correct')" class="filter-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition">صحيح</button>
-          <button type="button" data-filter="wrong" onclick="applyStatusFilter('wrong')" class="filter-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition">خاطئ</button>
-        </div>
-
-        <input id="searchBox" type="text" oninput="renderContent()" placeholder="ابحث فوراً في الأسئلة أو الخيارات أو النصوص..." class="w-full md:w-80 rounded-xl border border-sand-200 bg-sand-50 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-plum-700" />
-      </div>
-    </section>
-
-    <!-- حاوية القطع والأسئلة -->
-    <div id="examContainer" class="space-y-7"></div>
-
-    <!-- زر تسليم الاختبار -->
-    <div class="rounded-3xl bg-white border border-sand-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
-      <div class="text-center sm:text-right">
-        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">إنهاء الاختبار واعتماد النتيجة</h3>
-        <p class="text-xs sm:text-sm text-slate-600">اضغطي على زر التسليم لعرض الدرجة الكلية وتحليل الأداء في كل قطعة ومراجعة الأخطاء.</p>
-      </div>
-      <button type="button" onclick="submitExam()" class="px-6 py-3 rounded-2xl text-sm sm:text-base font-extrabold bg-plum-700 text-white shadow hover:bg-plum-800 transition">
-        تسليم الاختبار وعرض النتيجة
-      </button>
-    </div>
 
   </main>
 
-  <footer class="bg-white border-t border-sand-200 py-5 text-center text-xs text-slate-600 no-print">
-    اختبار استيعاب المقروء — المجموعة الرابعة | تصميم وتطوير: وسن الزهراني
-  </footer>
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-warmBeige-200 shadow-xl space-y-4">
+      <h3 class="text-lg font-extrabold text-warmBeige-900">تأكيد إعادة الاختبار</h3>
+      <p class="text-sm text-warmBeige-700 leading-relaxed">هل ترغب في مسح جميع إجاباتك المحفوظة والبدء في الاختبار من جديد؟</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-warmBeige-100 text-warmBeige-800 hover:bg-warmBeige-200 transition">
+          إلغاء
+        </button>
+        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
+          نعم، امسح الإجابات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-warmBeige-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-lg transition-all">
+  </div>
 
   <script>
-    /**
-     * قاعدة بيانات القطع العشر والأسئلة والإجابات المؤطرة بالمربعات الحمراء
-     */
-    const PASSAGES_DATA = [
+    const STORAGE_KEY = 'reading_comprehension_45_state_v1';
+
+    // Complete 10 Sections & 45 Questions Dataset
+    const quizData = [
       {
-        id: 'p1-unemployment',
-        navLabel: '1. البطالة في أوروبا (59–75)',
-        title: 'القطعة الأولى: البطالة في أوروبا وألمانيا والنمسا',
-        imageName: '1000134775_2.jpg',
-        passage: `وسجلت كل من النمسا وألمانيا أقل معدل بطالة في الكتلة الأوروبية المؤلفة من ١٨ دولة بلغ خمسة في المئة إلا أن هذا لم ينعكس إيجاباً على أجور العاملين في البلدين، في حين سجلت اليونان وإسبانيا أعلى معدل بلغ ٢٥ في المئة. وبلغ عدد العاطلين في منطقة اليورو لأقل من ٢٥ عاماً ٣,٣٨ مليون شخص، ليبلغ معدل البطالة بين الشباب ٢٣,٥ في المئة. وفي الاتحاد الأوروبي المؤلف من ٢٨ دولة بلغ معدل البطالة بين الشباب ٢٢,٥ في المئة في أبريل الماضي في حين بلغ معدل إجمالي البطالة ١٠,٤ في المئة.
-
-وترتب عن البطالة بشكل عام انقطاع الدخل، عدم كفاية الدخل بسبب عدم توفر فرص عمل، عدم الشعور بالاستقلال الذاتي، انقطاع أفراد الأسرة عن التعليم، انحراف أحد أفراد الأسرة، تدهور الحالة الصحية، عدم توفر المسكن الملائم. وتعتبر العولمة من أهم أسباب البطالة وانتشارها، حيث يؤثر ذلك سلباً على العمالة المحلية نظراً لاتجاه الشركات إلى العمالة المدربة من الخارج.
-
-ومع اقتراب البطالة من أدنى مستوى منذ إعادة توحيد شطري ألمانيا عام ١٩٩٠ تواجه ألمانيا نقصاً يبلغ ٤,٥ مليون من العمال المهرة بحلول ٢٠٢٥ رغم محاولات للاستعانة بالمرأة وكبار السن. كما تشتهر ألمانيا بالعراقيل البيروقراطية التي تضعها أمام المهاجرين الذين يرغبون في تحسين مستواهم المادي.`,
+        id: 1,
+        shortTitle: "١. تنويع المحادثات",
+        title: "القسم الأول: قطعة تنويع المحادثات والروتين",
+        passage: "تنويع المحادثات مع أصدقائك وعائلتك (تغيير الجو مع الأصدقاء والأقارب) ، وترك الجد بين الحين والآخر من أبرز ما يجلب السعادة ، من أسباب النجاح ( الحياة الافضل) هى أن تقوم بعمل أعمال مختلفة و تنوع فى أعمالك حتى لو كانت الأعمال مفيدة لابد أن تنوع فيها.. التنويع في العمل حتى لو كنت تراه مناسبا لك ، الإنسان إذا غير من روتينه سوف يحس بسعادة وراحة، وإذا لم يفعل ذلك واستمر على نفس الروتين سيتسبب له ذلك في ضيق وهموم . النمطية تجعل الانسان يتممل من الاعمال و ليس متطور",
         questions: [
           {
-            id: 'p1-59',
-            num: '59',
-            text: 'الأسباب المؤدية للبطالة كما يفهم من الفقرة (.........):',
-            options: ['سببين', 'سبب واحد', 'ثلاثة أسباب', 'سبعة أسباب'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: سبب واحد).'
-          },
-          {
-            id: 'p1-60',
-            num: '60',
-            text: 'أنسب عنوان لمضمون النص:',
-            options: [
-              'الآثار الاقتصادية للبطالة في ألمانيا والنمسا',
-              'البطالة في بعض دول أوربا منها ألمانيا والنمسا (البطالة في بعض الدول الغربية) (البطالة في بعض دول أوروبا الغربية وأسبابها وانتشارها)',
-              'الآثار الاجتماعية للبطالة في ألمانيا والنمسا',
-              'أخطار البطالة في أوربا'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: البطالة في بعض دول أوربا منها ألمانيا والنمسا...).'
-          },
-          {
-            id: 'p1-61',
-            num: '61',
-            text: 'يتضح من الفقرة (أن البطالة في ألمانيا ......):',
-            options: [
-              'في زيادة مستمرة (في تزايد مستمر)',
-              'في تناقص مستمر',
-              'تناقص حاد',
-              'تزايد حاد'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: في زيادة مستمرة / في تزايد مستمر).'
-          },
-          {
-            id: 'p1-62',
-            num: '62',
-            text: 'نستنتج أن اسم ألمانيا الغربية:',
-            options: [
-              'جزء من اسم ألمانيا الاتحادية',
-              'هي ألمانيا الاتحادية',
-              'دولة مستقلة',
-              'وسط ألمانيا الشرقية'
-            ],
-            correct: 1,
-            note: 'الإجابة المعتمدة وفق مفتاح التصحيح هي (ب: هي ألمانيا الاتحادية)، مع ملاحظة امتداد الإطار الأحمر بجانب الخيارين أ وب في الصورة.'
-          },
-          {
-            id: 'p1-63',
-            num: '63',
-            text: 'نستنتج أن ما ذكر في الفقرة (أن نسبة البطالة كانت ٨٪) .........:',
-            options: ['عام ١٩٩٤', 'عام ١٩٩٦', 'عام ١٩٩٨', 'عام ١٩٩٧'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر هي (د: عام ١٩٩٧). تنبيه: يتكرر مضمون هذا السؤال في السؤال 69 بصياغة خيارات تجمع النسبة والسنة معاً.'
-          },
-          {
-            id: 'p1-64',
-            num: '64',
-            text: 'يتضح من الفقرة (أن البطالة في عام ١٩٩٤ كانت .........):',
-            options: ['١٠٪', '٥٪', '٨٪', '٩٪'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: ١٠٪).'
-          },
-          {
-            id: 'p1-65',
-            num: '65',
-            text: 'رواتب الألمان كانت......... // مرتب الفرد الألماني.........:',
-            options: [
-              'في انخفاض منذ ٥ سنوات',
-              'في ارتفاع منذ ٥ سنوات',
-              'لم تتأثر',
-              'ثابتة نسبياً'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: في انخفاض منذ ٥ سنوات).'
-          },
-          {
-            id: 'p1-66',
-            num: '66',
-            text: 'وفقاً لما ورد بالفقرة (ستصبح الصناعة بالنسبة للزراعة في ألمانيا / يتنبأ الخبراء في المستقبل بأن .........) // أي الآتي صحيح حسب ما في النص .........:',
-            options: [
-              'الزراعة مماثلة للصناعة',
-              'الزراعة مناقضة للصناعة',
-              'الصناعة مماثلة للزراعة في تدني الأجور',
-              'الصناعة مناقضة للزراعة'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: الصناعة مماثلة للزراعة في تدني الأجور).'
-          },
-          {
-            id: 'p1-67',
-            num: '67',
-            text: 'علاقة الفقرة (بالفقرة .........):',
-            options: [
-              'توسيع لما فيها (توسيع لمضمونها) (توسع ما تدل عليه)',
-              'شارحة لما بعدها',
-              'تسويغ لما فيها',
-              'تعليل'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: توسيع لما فيها...).'
-          },
-          {
-            id: 'p1-68',
-            num: '68',
-            text: 'وفقاً لما ورد بالفقرة (٥) عند توفر فرص عمل في الدول الغربية تكون (إذا زادت فرص العمل في الخارج) .........:',
-            options: [
-              'الآثار إيجابية على العملة المحلية',
-              'آثار سلبية على العمالة المحلية',
-              'الآثار إيجابية على العمالة المحلية',
-              'آثار سلبية على العمالة الأجنبية'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: آثار سلبية على العمالة المحلية).'
-          },
-          {
-            id: 'p1-69',
-            num: '69 (مكرر)',
-            text: 'نستنتج أن ما ذكر في الفقرة (أن نسبة البطالة كانت.........):',
-            options: [
-              '١٠٪ عام ١٩٩٤',
-              '٣٪ عام ١٩٩٦',
-              '٨٪ عام ١٩٩٨',
-              'تدنت ٨٪ عام ١٩٩٧'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر هي (أ: ١٠٪ عام ١٩٩٤). تنبيه: السؤال 69 يعيد فكرة السؤال 63 لكنه يجمع النسبة والسنة في الخيارات ويختار سنة 1994 (10%).'
-          },
-          {
-            id: 'p1-70',
-            num: '70',
-            text: 'سيتضح من الفقرة (أن البطالة في ازدياد).........:',
-            options: ['مستمر', 'حذر', 'حاد', 'مجهول'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: مستمر).'
-          },
-          {
-            id: 'p1-71',
-            num: '71',
-            text: 'أنسب عنوان للفقرة (٣).........:',
-            options: [
-              'تعريف البطالة',
-              'الآثار الاقتصادية للبطالة',
-              'توحد الألمانيتين',
-              'الآثار الاجتماعية للبطالة'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: توحد الألمانيتين).'
-          },
-          {
-            id: 'p1-72',
-            num: '72',
-            text: 'تفهم من الفقرة (أن النمسا ستكون مثل ألمانيا في .........):',
-            options: [
-              'انخفاض عدد المشروعات',
-              'انخفاض أجور العاملين',
-              'زيادة الدخل القومي',
-              'قلة عدد المصانع'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: انخفاض أجور العاملين).'
-          },
-          {
-            id: 'p1-73',
-            num: '73',
-            text: 'عدد الآثار المترتبة على البطالة كما يتضح من الفقرة (٥).........:',
-            options: ['خمسة', 'ستة', 'سبعة', 'ثمانية'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: سبعة).'
-          },
-          {
-            id: 'p1-74',
-            num: '74',
-            text: 'ستشبه الصناعة الزراعة في.........:',
-            options: [
-              'قلة الوظائف',
-              'زيادة أجور العاملين',
-              'زيادة الدخل القومي',
-              'قلة عدد المصانع'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: قلة الوظائف).'
-          },
-          {
-            id: 'p1-75',
-            num: '75',
-            text: 'سنة ١٩٩٧ كانت نسبة البطالة ٨٪ وهو ضعف ما كانت عليه قبل......... سنوات:',
-            options: ['٣ (٣٠)', '٤', '٥', '٦'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر على الخيار الأول في الصورة هي (أ: ٣ / ٣٠).'
+            uid: "q1",
+            globalNum: 1,
+            paperNum: "س٦٢",
+            text: "علاقة ( من أبرز ما يجلب السعادة ... ) بما قبلها : // ( من ) في بداية تدل على // كلمة «من» في بداية القطعة تفيد :",
+            options: ["التبعيض", "التخصيص (السببية)", "الابتداء", "التنويع"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p2-andalus',
-        navLabel: '2. حضارة الأندلس (61–74)',
-        title: 'القطعة الثانية: (٢) قطعة حضارة الأندلس والقس أبو ألفاريز',
-        imageName: '1000134770.jpg',
-        passage: `مع منتصف القرن التاسع الميلادي حين كانت الأنظار تشرئب لرؤية الأنوار العربية في الأندلس؛ كانت أعظم أحلام البُسطاء في أوروبا أن يتلقى أبناؤهم تعليمهم في جامعة قرطبة على أيدي المسلمين الذين أشعلوا سراج الحضارة وأضاءوا بعلومهم ومؤلفاتهم ظلام أوروبا الدامس.
-وكان الشباب والطلاب والمثقفون في أوروبا يلتهمون اللغة العربية التهاماً، لا لأنها لغة المنتصر الظافر الذي أحكم بقبضة سيفه سلطان التعليم بلغته، وحصره على لغته قومه وثقافتهم، بل لأنها لغة الحضارة القائمة فما من سبيل إلى اللحاق بركبها غير التمكن منها.
-حينئذٍ كان الأب (بول ألفاريز)، أحد قساوسة ذلك العصر، ينظر إلى شباب أوروبا الذي يتسرب من ثقافته بنظرة حسيرة، واضعاً رأسه بين كفيه، مثل غيره من المتعصبين لقومياتهم الذين لا يريدون أن يلتفتوا إلى طبيعة التاريخ ومسيرة الحضارة، فكتب ذلك الأب ما نصه:
-«إن المسيحيين يحبون قراءة قصائد العرب ورواياتهم، ويدرسون علماء الدين والفلاسفة العرب، لا بقصد مجادلتهم، وإنما لاكتساب لغة عربية صحيحة ورشيقة. وأين هو الشخص العادي الذي يقرأ دراسات الكتاب المقدس باللاتينية، أو يدرس سير الأنبياء والقديسين؟ يا للخسارة! إن جميع الشباب المسيحيين الموهوبين يقرؤون الكتب العربية ويدرسونها بحماس، يجمعون مكتبات هائلة بتكلفة ضخمة، ويحتقرون الآداب المسيحية كونها غير جديرة بالاهتمام. لقد نسوا لغتهم هم... حتى إنه مقابل كل من يستطيع كتابة خطاب باللاتينية لصديق، يوجد ألف يستطيعون التعبير عن أنفسهم بلغة عربية أنيقة».
-فهل يحق لنا اليوم ونحن في مطلع قرن الواحد العشرين أن نتقمص شخصية الأب ألفاريز، ونقول لشبابنا اليوم في عالمنا العربي: يا للخسارة..؟!
-صحيح أن من حق أنفسنا علينا، ومن حق الحضارة القائمة اليوم أن نلجأ إلى لغتها ننهل منها ما يخدم مستقبلنا، كما فعل شباب أوروبا ذلك من قبل، فكانت اللغة العربية وحضارتها القائمة وقوداً لنار حضارتهم الغربية، التي اشتعلت فيما بعد فأضاءت جنبات المعمورة.`,
+        id: 2,
+        shortTitle: "٢. المركبات العضوية",
+        title: "القسم الثاني: قطعة المركبات العضوية (المواد العضوية)",
+        passage: "المواد العضوية مواد تحتوي على كربون....ولكن ليس كل مادة تحتوي على الكربون مادة عضوية (ذكر امثلة) هذه المواد ليست عضوية لأنها لا تحترق....\n\nنص اخر:\nالكيمياء العضوية هي التي تدرس المواد العضوية التي تحتوي علي الكربون وبعض المركبات الصخرية الأرضية تحتوي علي كربون ولكن ليست عضوية كالكربون إلى آخره. وتحترق",
         questions: [
           {
-            id: 'p2-61',
-            num: '61',
-            text: 'اعتماد الحضارة يكون قائم على:',
-            options: ['القوة', 'الحماسة', 'العلم', 'الابتكار'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: العلم).'
+            uid: "q2",
+            globalNum: 2,
+            paperNum: "س٨٠",
+            text: "ما الذي لا ينتمي للمركبات العضوية // المواد الغير عضوية:",
+            options: ["المواد الارضية", "الصخور", "التفحيم", "المواد التي لا تحترق"],
+            correct: 3
           },
           {
-            id: 'p2-62',
-            num: '62',
-            text: 'معنى (تشرئب) من الفقرة الأولى:',
-            options: ['تبحث', 'تتطلع', 'تتراءى', 'تخرج'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: تتطلع).'
+            uid: "q3",
+            globalNum: 3,
+            paperNum: "س٨١",
+            text: "الكيمياء العضوية تهتم بجميع ما يلي ماعدا : // أي الآتي لا تدرسه الكيمياء العضوية",
+            options: ["المواد الأرضية", "المواد الصخرية", "المواد المحترقة", "المواد التي لا تحترق"],
+            correct: 3
           },
           {
-            id: 'p2-63',
-            num: '63',
-            text: 'تدل جملة (واضعاً رأسه بين كفيه) على:',
-            options: ['الحزن', 'التفاؤل', 'الغضب', 'التفكير العميق'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: الحزن).'
+            uid: "q4",
+            globalNum: 4,
+            paperNum: "س٨٢",
+            text: "أسلوب الكاتب في النص:",
+            options: ["علمي", "أدبي", "علمي أدبي"],
+            correct: 0
           },
           {
-            id: 'p2-64',
-            num: '64',
-            text: 'من خلال الفقرة (الحضارة الإسلامية كانت سائدة من):',
-            options: ['١١ قرن', '١٣ قرن', '٩ قرون', '٢٠ قرن'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: ١١ قرن).'
-          },
-          {
-            id: 'p2-65',
-            num: '65',
-            text: 'المثل المشابه للجملة ((يلتهمون اللغة العربية التهاماً)) هو:',
-            options: [
-              'العلم نور',
-              'أحرص من نملة',
-              'التعليم في الصغر كالنقش على الحجر',
-              'من جد وجد'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: أحرص من نملة).'
-          },
-          {
-            id: 'p2-66',
-            num: '66',
-            text: 'الفقرة الأخيرة تدل على.........:',
-            options: [
-              'الدعوة للتأمل في حالنا اليوم',
-              'حلول لضعف لغتنا',
-              'أسباب المشكلة',
-              'تلخيص للفقرتين السابقتين'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: الدعوة للتأمل في حالنا اليوم).'
-          },
-          {
-            id: 'p2-67',
-            num: '67',
-            text: 'الضمير في كلمة (وحضارتها القائمة) يعود على.... // الضمير في (القائمة) في الفقرة (يعود على....):',
-            options: [
-              'حضارة الشرقية',
-              'الحضارة الغربية',
-              'الإسلامية (الحضارة الإسلامية)',
-              'الحضارة العربية'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: الإسلامية / الحضارة الإسلامية).'
-          },
-          {
-            id: 'p2-68',
-            num: '68',
-            text: 'الكاتب في أول جملة من الفقرة (استخدم الاستفهام ليدل على ......... // الفائدة من الاستفهام في نهاية الفقرة الثالثة .........):',
-            options: ['التوبيخ', 'التقرير', 'التحسر', 'التفاؤل'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: التحسر).'
-          },
-          {
-            id: 'p2-69',
-            num: '69',
-            text: 'الضمير في كلمة ((فأضاءت)) في الفقرة (يعود على .........):',
-            options: [
-              'الحضارة العربية',
-              'الحضارة الأوروبية',
-              'لغة الحضارة الموجودة',
-              'لغة الحضارة السابقة'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: الحضارة الأوروبية).'
-          },
-          {
-            id: 'p2-70',
-            num: '70',
-            text: 'أنسب عنوان للقطعة.........:',
-            options: [
-              'المسلمون في الأندلس',
-              'القس بول فاري والحضارة العربية في الأندلس',
-              'الشباب الأوربي واللغة العربية',
-              'حالنا بالأمس وحالنا اليوم'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: حالنا بالأمس وحالنا اليوم).'
-          },
-          {
-            id: 'p2-71',
-            num: '71',
-            text: '(حضارتها القائمة) أي ......:',
-            options: ['الماضية', 'الموجودة', 'المعروفة', 'الفاعلة'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: الموجودة).'
-          },
-          {
-            id: 'p2-72',
-            num: '72',
-            text: 'كان القس يحارب العربية لأنه ......:',
-            options: [
-              'خائف على حضارته',
-              'يعارضها',
-              'غير محب للتطور',
-              'يكره الآخرين'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: خائف على حضارته).'
-          },
-          {
-            id: 'p2-73',
-            num: '73',
-            text: 'كانت اللغة الأجنبية غير جديرة بالاهتمام بالنسبة للشباب الأوروبي .........:',
-            options: [
-              'لأنها لغة ركيكة',
-              'لصعوبة تعلمها',
-              'لقلة مصادرها',
-              'لأنه لم يجد فيها ما يرتقي بعلمه ويشبع ذاته'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: لأنه لم يجد فيها ما يرتقي بعلمه ويشبع ذاته).'
-          },
-          {
-            id: 'p2-74',
-            num: '74',
-            text: 'في الفقرة (دعوة إلى .........):',
-            options: ['اليأس', 'التفاؤل', 'التشاؤم', 'الجهاد'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: التفاؤل).'
+            uid: "q5",
+            globalNum: 5,
+            paperNum: "س٨٣",
+            text: "المواد العضوية تتميز بوجود عنصر :",
+            options: ["الكربون", "الصخور", "الأحجار", "الغازات"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p3-arabic3',
-        navLabel: '3. اللغة العربية (3) (90–95)',
-        title: 'القطعة الثالثة: (٩) اللغة العربية (٣)',
-        imageName: '1000134773.jpg',
-        passage: `تتميز اللغة العربية بأصالة ماضيها؛ فهي من أقدم اللغات في العالم اكتسبت اللغة العربية الجمال والإبداع من جمال حروفها عندما تُنطق وتُسمع وتُكتب فاللغة العربية هي لغة مرنة تعايشت مع كل الأزمان ومختلف الأجناس، ومن جمالها أيضاً أن المرء يستطيع أن يعبر عما بداخله بشكل صريح ومباشر.
-من التحديات التي تعرقل انتشار اللغة العربية بعدما ساهمت في نهضة أوروبا سابقاً هو مجال البحوث العلمية، فعند كتابة البحث العلمي تستخدم لغات أخرى غير العربية، مما يعرقل دورها في الانتشار بين ثقافات العالم الأخرى، كما أن التقدم التكنولوجي الحديث يعتمد على اللغة الإنجليزية عند تأسيس تطبيقاته، فأدى ذلك إلى قلة الاهتمام بالعربية، والإقبال على تعلم الإنجليزية، كما ساهم الانفتاح على اللغات الأخرى دخول مصطلحات أجنبية بدل الكلمات العربية.`,
+        id: 3,
+        shortTitle: "٣. ملوحة المياه",
+        title: "القسم الثالث: قطعة ملوحة المياه والبحر الميت",
+        passage: "٧٠ % من الأرض مغطى بالماء لكن نسبة كبيرة منها مالحة وغير صالحة للشرب لذلك حاول الانسان استغلال هذه المياه و ابتكار طرق لتحليتها ، و أنقى مياه هي مياه الأمطار و الجليد . و قد حاول الإنسان استغلال هذه المياه . من العوامل المؤثرة في ملوحة المياه هي التركيب الكيميائي و تباين المناخ . البحر الميت أكثرهم ملوحة وترتب على ذلك أنه أكثرهم كثافة",
         questions: [
           {
-            id: 'p3-90',
-            num: '90',
-            text: 'تكتسب اللغة العربية مرونتها من:',
-            options: ['فصاحتها', 'بلاغتها', 'تعايشها', 'جمالها'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: تعايشها).'
+            uid: "q6",
+            globalNum: 6,
+            paperNum: "س٦٩",
+            text: "وفقا للنص أي من الآتي من أسباب ملوحة المياه؟ // ما هو الشيء الذي يسبب زيادة الملح في البحيرات المائية",
+            options: ["الكثافة", "التركيز", "التطابق في الزمن", "اختلاف الطقس (تباين الطقس)"],
+            correct: 1,
+            note: "المعتمد في نموذج الإجابة (المربع الأحمر في الورقة): ب) التركيز (ويُعد تباين المناخ/الطقس أيضاً من العوامل المذكورة علمياً في النص)."
           },
           {
-            id: 'p3-91',
-            num: '91',
-            text: 'لماذا تعتبر اللغة العربية نافعة؟ // لماذا اللغة العربية لغة مرنة؟',
-            options: [
-              'لتعايشها عبر الزمن (لتعايشها مع الأزمان والأجناس)',
-              'فصاحتها',
-              'تناقلها عبر الأجيال',
-              'لجمالها'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: لتعايشها عبر الزمن / لتعايشها مع الأزمان والأجناس).'
+            uid: "q7",
+            globalNum: 7,
+            paperNum: "س٧٠",
+            text: "يترتب على زيادة الملوحة",
+            options: ["زيادة الكثافة"],
+            correct: 0
           },
           {
-            id: 'p3-92',
-            num: '92',
-            text: 'الضمير في كلمة «متحدثيها» تعود على:',
-            options: ['اللغة العربية', 'الأجناس', 'الحروف', 'الثقافات'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: اللغة العربية).'
-          },
-          {
-            id: 'p3-93',
-            num: '93',
-            text: 'أبرز مؤكد على قوة اللغة العربية؟ // ما هو الشيء الذي يثبت أن اللغة العربية مهمة؟',
-            options: [
-              'الأكثر انتشاراً (وسعة انتشارها)',
-              'أنها لغة أم',
-              'مرونتها',
-              'إقرار المستشرق (ما قاله المستشرق عنها)'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: مرونتها).'
-          },
-          {
-            id: 'p3-94',
-            num: '94',
-            text: 'ما يؤكد قوة اللغة العربية هو: // السبب لقوة اللغة العربية:',
-            options: [
-              'انتشارها (لانتشارها الكبير)',
-              'إقرار المستشرقين (قول المستشرق)',
-              'كونها لغة أماً',
-              'تعايشها عبر الزمن'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: تعايشها عبر الزمن).'
-          },
-          {
-            id: 'p3-95',
-            num: '95',
-            text: 'ماذا تحتاج اللغة لكي تواكب التطور:',
-            options: ['استخدامها في كتابة البحوث العلمية'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: استخدامها في كتابة البحوث العلمية)، وهو الخيار الوحيد الظاهر في الصورة.'
+            uid: "q8",
+            globalNum: 8,
+            paperNum: "س٧١",
+            text: "علاقة (نسبة كبيرة من المياه مالحة و غير صالحة للشرب) بجملة (حاول الانسان استغلال هذه المياه و ابتكار طرق لتحليتها) .......",
+            options: ["تعليل", "نتيجة", "تفسير"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p4-reflection-night',
-        navLabel: '4. نصوص التأمل والأدب (79–81)',
-        title: 'القطعة الرابعة: نص تأملي في المقهى ونص «أقبل الليل وانسدلت ستائره السمراء»',
-        imageName: '1000134768.jpg',
-        passage: `• النص الأول (تأملي):
-خرجت في مدينة وكنت أفكر وأنا جالس على أحد المقاهي أشرب قهوتي والجو ممطر وضوء الشارع الخافت من حولي ولا يمكن اغتيال الوقت ونظرت إلى مقهى الحي الهادئ ولم يبقَ إلا بقايا على الطاولات التي خلفها الناس ورائهم وآثار التجمعات وآثار العطور ..... (باقي النص جمل سلبية فيها يأس أو تشاؤم)
-
-• النص الثاني (١٣):
-أقبل الليل وانسدلت ستائره السمراء كنت أسبح في ظلماء الليل ودجى الأراضي ورأيت الخيل يسبح في السماء وابتهلت إلى ربي ليفك كربي وشكوت بثي إلى الله...... لو بيدي لأخذت من نوره لأضعه في حياتي (يتحدث عن أنه كان يائس وحزين وقرر أنه يسترجع سعادته فذهب إلى غابة وركب حصان وأخذ أوراق الشجر عمل منها سيوف وقتل به الحزن)`,
+        id: 4,
+        shortTitle: "٤. تعليم الأطفال",
+        title: "القسم الرابع: قطعة تعليم الأطفال والاعتذار",
+        passage: "تعليم الأطفال بالمواقف الحياتية أفضل من تعليمهم بالتوبيخ الصوتي والنصح لان المواقف لا تنسى (الطفل الذي يتعلم بالنصيحة و التوبيخ قد ينسى ما يتعلمه اما الذي يتعلم بالأفعال يتعلم أفضل ) (طريقة النصح مع الأطفال لا تفيد لأن الأطفال يتعلموا من الرؤية والتقليد)\n\nإذا أخطأ شخص واعترف بخطئه واعتذر فعامله كأنه لم يفعل الخطأ ، الاعتذار ثقيل على النفس ولكنه ليس عيب",
         questions: [
           {
-            id: 'p4-79',
-            num: '79',
-            text: 'النص يعتبر:',
-            options: ['علمي', 'تفاعلي', 'علمي أدبي', 'تأملي'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: تأملي).'
+            uid: "q9",
+            globalNum: 9,
+            paperNum: "س٨٤",
+            text: "طريقة النصيحة و التوبيخ :",
+            options: [
+              "الطريقه الامثل للتربية",
+              "غير مفيد للطفل ( لا تنفع ابد او تقريبا مضره دائما)",
+              "ليس الطريقة الامثل",
+              "قد تنفع مع بعض الأطفال"
+            ],
+            correct: 2
           },
           {
-            id: 'p4-80',
-            num: '80',
-            text: 'العبارة الأقرب لمعنى النص:',
-            options: ['لا جديد تحت الشمس', 'الوقت كالسيف', '.........'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: لا جديد تحت الشمس).'
+            uid: "q10",
+            globalNum: 10,
+            paperNum: "س٥٨",
+            text: "أفضل طريقة لتعليم الأطفال // أفضل طريقة للتعامل مع الأطفال",
+            options: ["التكرار (الأقوال)", "الأفعال", "التشجيع", "التوجيه"],
+            correct: 1
           },
           {
-            id: 'p4-81',
-            num: '81',
-            text: 'ما أسلوب الكاتب في النص ..؟ // نوع النص // مضمون النص // ما مضمون القطعة:',
-            options: ['التمني', 'واقعي (الواقعية)', 'علمي إرشادي', 'بلاغي أدبي'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: بلاغي أدبي).'
+            uid: "q11",
+            globalNum: 11,
+            paperNum: "س٨٦",
+            text: "أي الاتي ضد صفات المعتذر // أي الآتي عكس ما ورد في النص // ابعد صفة عن المعترف بخطأه:",
+            options: ["البغض (الغفلة)", "الحقد", "التكبر", "الغضب"],
+            correct: 2
+          },
+          {
+            uid: "q12",
+            globalNum: 12,
+            paperNum: "س٨٧",
+            text: "الاعتذار يعتبر :",
+            options: ["خفيف على النفس ( سهل على النفس)", "ثقيل على النفس", "محبب للقلوب"],
+            correct: 1
+          },
+          {
+            uid: "q13",
+            globalNum: 13,
+            paperNum: "س٨٨",
+            text: "لقبول الاعتذار يجب ؟ // إذا أخطأ الشخص وعلم خطئه يجب عليه :",
+            options: ["الإقرار به"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p5-glasses-gems-births-mars',
-        navLabel: '5. النظارات والأحجار والمواليد والمريخ (62–75)',
-        title: 'القطعة الخامسة: النظارات الشمسية، الأحجار الكريمة، المواليد والوفيات، والكوكب الأحمر',
-        imageName: '1000134765.jpg',
-        passage: `• (٢٨٥) النظارات:
-النظارات الشمسية تحمي العين من الأشعة لكن التعود عليها يمنع الجسم آليته الطبيعية في الدفاع عن نفسه من الأشعة الضارة.
-(صيغة أخرى: النظارات الشمسية تحمي العين من الأشعة فوق البنفسجية لكنها تمنع العين من القيام بآليتها التي تحمي العين).
-
-• (٢٨٦) قطعة الأحجار الكريمة:
-الأحجار الكريمة إما أحجار كريمة نفيسة أو نصف نفيسة، وما يضفي على الأحجار الكريمة الطبيعية قيمتها هو في الحقيقة أسرار تكوينها، وتعدد ألوانها، وتنوع بريقها، وشفافيتها، ودرجة صلابتها، وندرتها، وخواصها الكيميائية البصرية الضوئية والفيزيائية، ما جعل هذه الأحجار تحظى بأهمية تاريخية فائقة على مر العصور، حيث ترسخت لدى الأمم القديمة والحديثة الاعتقادات القوية بوجود طاقة عجيبة للأحجار الكريمة، فكان ولا يزال ينظر إليها بوصفها رمز السلطة والعنفوان والسيادة، فرُصعت بها تيجان الحكام وأسلحتهم.
-
-• (٢٨٧) المواليد والوفيات (صيغة مشابهة):
-في مطلع الستينات بدأت فرنسا تلاحظ قلة عدد المواليد وبريطانيا وهولندا أيضاً، وفي عام ١٩٧٦ قاموا بعمل إحصائية توضح عدد السكان. ولكي نعادل بين أعداد الأموات والأحياء يجب على العائلة أن يكون لديها أكثر من طفلين (ولكي نوازن يجب أن يكون لكل عائلة ٣ أطفال).
-
-• (٢٨٨) الكوكب الأحمر:
-رواد فضاء قاموا بتجربة قضوا خمسمائة وعشرون يوماً على القمر تم وضعهم في كبسولات بحجم ست حافلات ولم تتركز الصعوبة في الفترة الزمنية التي قضوها وإنما كانوا يعتمدون على الأغذية المعلبة والكبسولات الغذائية وكانوا يتواصلون مع أسرهم عبر البريد الإلكتروني بفارق زمني يصل إلى أربعين دقيقة وكانوا يبقون فترات طويلة بدون اغتسال ولكنهم في النهاية توصلوا إلى معلومات ستفيدهم في التخطيط لرحلتهم القادمة للكوكب الأحمر.`,
+        id: 5,
+        shortTitle: "٥. التواضع والتكبر",
+        title: "القسم الخامس: قطعة التواضع والتكبر",
+        passage: "كثيراً ما يخطئ الناس في التفريق بين التواضع وصغر النفس، وبين الكبر وعلو الهمة، فيحسبون المتذلل المتملق الدنيء متواضعاً، ويسمون الرجل إذا رفع بنفسه عن الدنايا، وعرف حقيقة منزلته من المجتمع الإنساني متكبرا وما التواضع إلا الأدب، ولا الكبر إلا سوء الأدب؛ فالرجل الذي يلقاك متبسماً متهللاً، ويقبل عليك بوجهه، ويصغي إليك إذا حدثته، ويزورك مهنئاً ومعزياً ليس صغير النفس كما يظنون، بل هو عظيمها؛ لأنه وجد التواضع أليق بعظمة نفسه؛ فتواضع، والأدب أرفع لشأنه؛ فتأدب)",
         questions: [
           {
-            id: 'p5-62',
-            num: '62',
-            text: 'كل مما يلي يحمل معنى آليته ما عدا ......... // جميع ما يلي هو مرادف لكمة (آليتها) ما عدا:',
-            options: ['عادته', 'فكرته (فكرتها)', 'طريقته (طريقتها) قدرته'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: فكرته / فكرتها).'
+            uid: "q14",
+            globalNum: 14,
+            paperNum: "س٩٣",
+            text: "أنسب عنوان للنص :",
+            options: ["الاعتزاز بالنفس", "المعادلة الظالمة"],
+            correct: 0
           },
           {
-            id: 'p5-63',
-            num: '63',
-            text: 'يفهم من النص أن النظارة .................:',
-            options: [
-              'دائماً ما تنفع ونادراً ما تضر',
-              'تلبس في حالة الإرهاق',
-              'تلبس عند الحاجة إليها',
-              'ليس لها فائدة مرجوة'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: تلبس عند الحاجة إليها).'
+            uid: "q15",
+            globalNum: 15,
+            paperNum: "س٩٤",
+            text: "الضمير في كلمة ( عظيمها ) يعود على :",
+            options: ["الرجل", "النفس"],
+            correct: 1
           },
           {
-            id: 'p5-64',
-            num: '64',
-            text: 'ما الذي كان يحدد قيمة الحجر الكريم؟',
-            options: ['وفرته (شيوعه)', 'ندرته (قلته)', 'كثرته', 'غموض تكوينها'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: ندرته / قلته).'
+            uid: "q16",
+            globalNum: 16,
+            paperNum: "س٩٥",
+            text: "عظم النفس يكون بـ :",
+            options: ["التكبر", "التواضع"],
+            correct: 1
           },
           {
-            id: 'p5-65',
-            num: '65',
-            text: 'كانت الأحجار الكريمة رمز لـ:',
-            options: ['للسلطة (السيادة)', 'للبساطة', 'للتواضع', 'للتجارة'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: للسلطة / السيادة).'
+            uid: "q17",
+            globalNum: 17,
+            paperNum: "س٩٦",
+            text: "النفس تعظم بـ :",
+            options: ["التذلل", "الغنى", "التكبر", "التواضع"],
+            correct: 3
           },
           {
-            id: 'p5-66',
-            num: '66',
-            text: 'ما الذي يجعل الأحجار الكريمة كريمة:',
-            options: ['لمعانها', 'غالباً', 'جمالاً', 'منتشراً'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: لمعانها).'
+            uid: "q18",
+            globalNum: 18,
+            paperNum: "س٩٧",
+            text: "معنى (الدنايا ) :",
+            options: ["الدعاوى", "الرشاوى", "الرزايا"],
+            correct: 2
           },
           {
-            id: 'p5-67',
-            num: '67',
-            text: 'ما الشيء الذي يجعلها كريمة:',
-            options: ['بيئته (بيئتها)', 'مصادره (مصدرها)', 'لمعانه (لامع)', 'وفرته'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: لمعانه / لامع).'
+            uid: "q19",
+            globalNum: 19,
+            paperNum: "س٩٨",
+            text: "العلاقة بين (التكبر) و (علو النفس)",
+            options: ["ترادف", "تضاد", "امتزاج", "تخصيص"],
+            correct: 1
           },
           {
-            id: 'p5-68',
-            num: '68',
-            text: 'نعرف الأحجار الكريمة من حيث أنها:',
-            options: ['غالية', 'جميلة', 'لامعة'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: لامعة).'
+            uid: "q20",
+            globalNum: 20,
+            paperNum: "س٩٩",
+            text: "العلاقة بين (الدنايا) و (الرزايا ) :",
+            options: ["تلازم", "تباين", "تضاد"],
+            correct: 0
           },
           {
-            id: 'p5-69',
-            num: '69',
-            text: 'يتحدث النص عن:',
-            options: ['القيمة', 'المقارنة', 'السعر'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: القيمة).'
-          },
-          {
-            id: 'p5-70',
-            num: '70',
-            text: 'لتكوين الحجر الكريم أثر في قيمته من حيث: // المعادن نفيسة بسبب أسرار تكوينها وذلك بسبب:',
-            options: ['أسبابه', 'بيئته', 'غموضه', 'مصدره'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: غموضه).'
-          },
-          {
-            id: 'p5-71',
-            num: '71',
-            text: 'كيف نوازن بين نسبة المواليد والأموات؟',
-            options: [
-              'طفل ونص للعائلة الواحدة',
-              'أكثر من طفلين لكل عائلة',
-              'أكثر من ثلاثة أطفال للعائلة',
-              'أربعة أطفال لكل عائلتين (أربعة أطفال لعائلتين)'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: أربعة أطفال لكل عائلتين).'
-          },
-          {
-            id: 'p5-72',
-            num: '72',
-            text: 'الفرق بين نقص عدد المواليد وأول إحصائية قاموا بها؟',
-            options: ['عقدين', '٣ عقود', '٤ عقود', '٥ عقود'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: عقدين) (من مطلع الستينات إلى عام ١٩٧٦).'
-          },
-          {
-            id: 'p5-73',
-            num: '73',
-            text: 'مدة التجربة كانت تقريباً حوالي سنة و......... // لبث رواد الفضاء في الفضاء سنة و.........:',
-            options: ['ثلاثة شهور', 'خمسة شهور', 'سبعة شهور', 'ثمانية شهور'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: خمسة شهور) (٥٢٠ يوماً تعادل سنة و٥ أشهر تقريباً).'
-          },
-          {
-            id: 'p5-74',
-            num: '74',
-            text: 'واجهت رواد الفضاء عدة تجارب صعبة عدا... // كل ما في الخيارات سيء لرواد الفضاء ما عدا..',
-            options: [
-              'الفارق الزمني في التواصل',
-              'الاعتماد على الأغذية المعلبة',
-              'الاغتسال على فترات طويلة',
-              'البعد عن الأرض فترة طويلة'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: البعد عن الأرض فترة طويلة).'
-          },
-          {
-            id: 'p5-75',
-            num: '75',
-            text: 'ما الفائدة المستخلصة من الرحلة؟',
-            options: [
-              'الدوران حول الكوكب الأحمر',
-              'استخدام الإنترنت في الفضاء (الوصول للكوكب الأحمر)',
-              'لتجربة البدلة',
-              'التخطيط للرحلة المقبلة (التخطيط لرحلة أخرى في المستقبل) (التخطيط لرحلة فضائية أخرى)'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: التخطيط للرحلة المقبلة...).'
+            uid: "q21",
+            globalNum: 21,
+            paperNum: "س١٠٠",
+            text: "علاقة (المتذلل) و (الدنئ) :",
+            options: ["تلازم"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p6-warming-anger-fish',
-        navLabel: '6. الاحتباس والغضب والصيد (92–96)',
-        title: 'القطعة السادسة: الاحتباس الحراري، الغضب، ولا تعطني سمكة',
-        imageName: '1000134763.jpg',
-        passage: `• (٢١) الاحتباس الحراري:
-شخص كان يقوم بعمل بحث عن البحر وقت الغروب بدا لي بوضوح تام بعض المفارقات عن تأثير الإنسان على السخونة فالإنسان يقوم بعمل سلوكيات ينتج عنها بعض الغازات. فقرر أن يقوم بعمل بحث عن الاحتباس الحراري -الدفيئة- الذي يؤثر في المناخ، واكتشف أن الإنسان هو السبب فيه. العلماء قاموا بعمل بحث ووجدوا أن هذه الغازات تؤثر بمقدار ٢ واط لكل متر مربع على سطح الأرض أي أنها بمعدل مصباحين مشتعلين ليلاً ونهاراً. والغازات الدفيئة الرئيسة الناجمة عن النشاط البشري هي ثاني أوكسيد الكربون والميثان وأوكسيد النيتروجين والكربون الهالوجيني.
-
-• (٢٢) الغضب:
-الغضب هو حالة طارئة من يكبتها ينجُ من أيام حزن كثيرة ((الغضب هو حالة عابرة إن استطاع الإنسان أن يتمالك نفسه نجا من أيام حزن كثيرة)).
-
-• (٢٣) المثل:
-لا تعطني سمكة ولكن علمني كيف اصطاد (لا تعطي غيرك السمك بل علمه كيف يصطاده).`,
+        id: 6,
+        shortTitle: "٦. سعيد والشركة",
+        title: "القسم السادس: قطعة سعيد والشركة",
+        passage: "قال سعيد : اشتريت بيت بمليون ريال بالتقسيط على ١٠ سنوات وبعد خمس سنوات ظهرت تصدعات وتشقق في الجدران لذا قمت بالمطالبة بفسخ العقد، لكن الشركة رفضت ذلك لأن التصدعات ظهرت بعد إتمام التعاقد فقد تكون بسبب أعمال البناء في المنازل المجاورة او بسبب التربة\n\nنص آخر:\nتعاقد سعيد مع شركة ليشتري منزل بمليون ريال بالتقسيط على ١٠ سنوات ، وبعد الاتفاق بينهم واتمام التعاقد . بعد خمس سنوات من التعاقد ظهرت تصدعات وتشقق في الجدران فذهب سعيد يطالب بفسخ العقد مع الشركة وذلك بحجة التصدعات وطلب منهم أن يعيدوا له أمواله ويأخذون البيت ، لكن الشركة رفضت ذلك لأن التصدعات ظهرت بعد إتمام التعاقد فقد تكون بسبب أعمال البناء في المنازل المجاورة",
         questions: [
           {
-            id: 'p6-92',
-            num: '92',
-            text: 'جملة (تؤثر بمقدار ٢ واط لكل متر مربع) تدل على:',
+            uid: "q22",
+            globalNum: 22,
+            paperNum: "س٥٦",
+            text: "سبب خلاف سعيد و شركه العقار يعود الي؟ // ما هو السبب الرئيسي للخلاف بين الشركة و سعيد؟",
             options: [
-              'خطر تلك الظاهرة (يوضح مدى خطورة الموضوع)',
-              'إمكانية الاستفادة من تلك الظاهرة',
-              'دقة وتقدم البحث العلمي',
-              'خطورة الإنسان على البيئة (الموارد الطبيعية تستنزف)'
+              "بسبب تصدع الجدران",
+              "سعيد يريد الاكتفاء بخمس سنين و يترك البيت",
+              "سعيد يريدعدم دفع مبلغ الخمس سنين و يترك البيت",
+              "يأخذ سعيد أمواله ويعيد لهم البيت"
             ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: خطر تلك الظاهرة / يوضح مدى خطورة الموضوع).'
+            correct: 0
           },
           {
-            id: 'p6-93',
-            num: '93',
-            text: 'معنى (مفارقات): // المقصود بالمفارقات هنا:',
-            options: ['اختلافات (مخالفة)', 'تناقضات (متناقضات)', 'مصادفات', 'مضادات'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: تناقضات / متناقضات).'
+            uid: "q23",
+            globalNum: 23,
+            paperNum: "س٥٧",
+            text: "سبب الخلاف بين سعيد والشركة",
+            options: ["تصدع الجدران", "المطالبة بفسخ العقد", "سعر البيت باهظ الثمن"],
+            correct: 0
           },
           {
-            id: 'p6-94',
-            num: '94',
-            text: 'تدل (دفيئة) بالنسبة (للاحتباس الحراري) على:',
+            uid: "q24",
+            globalNum: 24,
+            paperNum: "س٥٨",
+            text: "ماذا كان يريد سعيد؟",
             options: [
-              'مصطلح لنفس الكلمة (مصطلح لها) (مصطلح آخر للاحتباس الحراري)',
-              'تدل على طريقة عملها (تبين طريقة عملها)',
-              'تحديد لأسبابه',
-              'يعدد خصائص الاحتباس'
+              "فسخ العقد",
+              "الاكتفاء بالمبلغ المدفوع و اخذ الشركة للعقار",
+              "اكتفاء الشركة بمبلغ الذي دفعه سعيد وأن يأخذ العقار",
+              "اصلاح الشركة للبيت"
             ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: مصطلح لنفس الكلمة...).'
+            correct: 2,
+            note: "المعتمد في نموذج الإجابة (المربع الأحمر في الورقة): جـ) اكتفاء الشركة بمبلغ الذي دفعه سعيد وأن يأخذ العقار."
           },
           {
-            id: 'p6-95',
-            num: '95',
-            text: 'الفكرة التي لم يذكرها النص؟',
-            options: [
-              'الغضب يزيل السعادة',
-              'أيام الحزن كثيرة',
-              'الغضب نزوة عابرة',
-              'الغضب يؤدي إلى عواقب وخيمة (الغضب له عواقب وخيمة)'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: أيام الحزن كثيرة).'
+            uid: "q25",
+            globalNum: 25,
+            paperNum: "س٥٩",
+            text: "علاقة جملة ( لأنه ..... ) بما بعدها",
+            options: ["تعليل", "تفصيل", "إجمال"],
+            correct: 0
           },
           {
-            id: 'p6-96',
-            num: '96',
-            text: 'يستفاد من النص؟ // المستفاد من النص:',
-            options: [
-              'مهارة الصيد ليست سهلة',
-              'تعلم المهارات مهم',
-              'أكل السمك مفيد',
-              'ضرورة تعلم مهارة الصيد'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: تعلم المهارات مهم).'
+            uid: "q26",
+            globalNum: 26,
+            paperNum: "س٦٠",
+            text: "علاقة (بعد خمس سنوات ظهرت تصدع..) بما بعدها // (بعد خمس سنوات من التعاقد ظهر تصدع بالجدران. ولذا طالب سعيد بفسخ العقد ) علاقة ( بعد خمس سنوات من التعاقد .....) بما بعدها",
+            options: ["تعليل", "تفصيل", "اجمال", "نتيجة"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p7-ambition',
-        navLabel: '7. علو الهمة والإرادة (97–100)',
-        title: 'القطعة السابعة: (٢٤) علو الهمة والإرادة',
-        imageName: '1000134758.jpg',
-        passage: `علو الهمة والإرادة يوصل للنجاح .... الأشياء التي تتمناها لن تحصل عليها إلا بمشقة وتعب وإن الجسر إلى الأشياء الجميلة صعب وليس سهل وفيه مشقة..... ونفسُ الشريف لها غايتان.. ورود المنايا ونيلُ المنى.`,
+        id: 7,
+        shortTitle: "٧. الفقير والغني",
+        title: "القسم السابع: قطعة الفقير والغني",
+        passage: "ليس من خلة يمدح بها الغني إلا ذمّ بها الفقير، فإن كان شجاعا قيل أهوج، وإن كان وقورًا قيل بليد، وإن كان لسنا قيل مهذارُ . واذا كان صموتا وصفوه بأنه عيّيًا .\n\nنص آخر:\nوَجدت الفقر رأس كل بلاء، وجالبا إلى صاحبه كل مقت، وهو معدن النميمة. ووجدت الرجل إذا افتقر اتّهَمَه من كان له مؤتمنًا وأساء به الظن من كان يظن فيه حسنًا: فإن أذنب غيره كان هو للتهمة موضعًا. وليس من خُلة هي للغني مَدح إلا وهي للفقر ذم، فإن كان شجاعا قيل: أهوج، وإن كان جوادًا سُمي مبذرًا، وإن كان حليمًا سمي ضعيفًا، وإن كان وقورًا سمي بليدًا، وإن كان مؤثرًا سمي مفسدًا، وإن كان لَسِنًا سمي مِهذارًا، وإن كان صموتًا سمي عَيِيًّا.",
         questions: [
           {
-            id: 'p7-97',
-            num: '97',
-            text: 'ما هي العبارة التي تدل على معنى النص: // أفضل عنوان للنص:',
-            options: [
-              'الحياة كلها بلاء',
-              'الأماني البعيدة صعبة المنال',
-              'الكرم يحتاج إلى بذل',
-              'الراحة لا تدرك بالراحة'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: الأماني البعيدة صعبة المنال).'
+            uid: "q27",
+            globalNum: 27,
+            paperNum: "س٩٨",
+            text: "ما معنى (خلة ) ؟",
+            options: ["حاجة", "فرجه", "خصلة (صفة)"],
+            correct: 2
           },
           {
-            id: 'p7-98',
-            num: '98',
-            text: 'أسلوب النص:',
-            options: ['تحفيز', 'إقناع', 'تخويف'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: تحفيز).'
+            uid: "q28",
+            globalNum: 28,
+            paperNum: "س٩٩",
+            text: "الجملة الأولى :",
+            options: ["تحذير", "استدراك", "سبب", "تبرير"],
+            correct: 2
           },
           {
-            id: 'p7-99',
-            num: '99',
-            text: 'أي الكلمات الآتية يمكن أن نستبدل بها كلمة (الهمة):',
-            options: ['الأمل', 'النجاح', 'العزيمة'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: العزيمة).'
-          },
-          {
-            id: 'p7-100',
-            num: '100',
-            text: 'علاقة جملة (ورود المنايا ....) بما قبلها:',
-            options: ['توضيح', 'نتيجة', 'سبب'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: توضيح).'
+            uid: "q29",
+            globalNum: 29,
+            paperNum: "س١٠٠",
+            text: "على من يعود « لا يغضب » بالنص :",
+            options: ["حليما", "متسامحاً", "غير قوي", "متعجل"],
+            correct: 2
           }
         ]
       },
       {
-        id: 'p8-attempt-brazil-friends-sponge',
-        navLabel: '8. المحاولة والبرازيل والأصدقاء والإسفنج (76–89)',
-        title: 'القطعة الثامنة: المحاولة، البحث العلمي في البرازيل، الأصدقاء، والإسفنج',
-        imageName: '1000134760.jpg',
-        passage: `• (٢٨٩) شرف المحاولة (الخبرات السابقة ٢):
-تناسَ فشلك ولا تجلد نفسك فالفشل مكسب فأنت أحسن من غيرك يكفيك شرف المحاولة.
-(نص آخر: تناسى أخطاء الماضي ولا تجعلها عبئاً عليك في المستقبل بل يكون في هذه الأخطاء مكاسب لك ويكفي لك شرف المحاولة).
-
-• (٢٩٠) البحث العلمي في مجال الزراعة (الزراعة في البرازيل):
-للبحث العلمي دور مهم في مجال الزراعة إلا أنه لم يلقَ الاهتمام والدعم اللازم من القطاع الخاص، ولم يهتم به سوى القطاع العام وهو الذي كان مسؤولاً عنه. ومع التقدم الصناعي زادت معاناة المجال الزراعي حيث ذهب سكان القرى نحو المدن ليستقروا فيها بحثاً عن الحياة المدنية. في البرازيل اهتمت الدولة بالبحث العلمي في مجال الزراعة ودعمت عديد من الأفكار البحثية المتطورة الأمر الذي عاد عليهم بمكاسب كبيرة.
-
-• (٢٩١) قطعة الأصدقاء:
-من أعظم نعم الله على الإنسان أن يرزقه بصديق يجده في السراء والضراء، يتضاعف الفرح معه ويخف الهم بتقاسمه معه ومن متع الحياة أن ترزق بصداقات تتبادل فيها جملاً راقية عذبة من التواصل المعنوي الجميل فما أنبل ذلك الخل الوفي! (من نعم الله إن وهب فينا الصداقة والود بين الأصحاب الإنسان يبني علاقة مع الأشخاص الذين حوله بسبب الطبيعة الفطرية له. وما أجمل أن يكون لديك صديق تتكلمون بجمل راقية عذبة. فما أجمل الخل!).
-
-• (٢٩٢) قطعة الإسفنج (التفاعل):
-عندما تقرأ كتاباً لا تكن كالإسفنجة تمتلئ بالمعلومات وحسب (لا تصبح كالإسفنج فقط تمتلئ من غير فائدة)، بل شارك الكاتب أفكارك توافقه تارة وتعارضه تارة وكن متفاعلاً مع النص.`,
+        id: 8,
+        shortTitle: "٨. المدينة المنورة",
+        title: "القسم الثامن: قطعة المدينة المنورة",
+        passage: "تنظّم الجامعة الإسلامية، «مهرجان الثقافات والشعوب» في نسخته الحادية عشرة (يقام منذ عقد) بمشاركة أكثر من ٨٨ جنسية من طلاب الجامعة، ويستمر لمدة ١٠ أيام.\nويعدّ المهرجان ظاهرة ثقافية فريدة تنظّمها الجامعة الإسلامية سنوياً، ويحظى بمشاركة واسعة من طلاب الجامعة من مختلف الجنسيات، يقدّمون خلاله أبرز ثقافات وتراث وأزياء وتقاليد بلدانهم من خلال أركان مخصصة في المعرض لكل دولة مشاركة، ويوفر المحفل فرصة للتعرّف على مختلف الدول وثقافات الشعوب تحت سقف واحد، ويسعى إلى تعزيز لغة الحوار وتنمية روح التعايش والتعارف، ونشر السلام والمحبة بين مختلف الشعوب والثقافات، وتنمية مبادئ العمل الجماعي بين المشاركين في إبراز ثقافاتهم. وهذا المهرجات يقام منذ عقد من الزمن",
         questions: [
           {
-            id: 'p8-76',
-            num: '76',
-            text: 'فالفشل مكسب يقصد به؟',
-            options: ['الفشل تجربة', 'المحاولة شرف', 'النجاح محاولة', 'الفشل محاولة'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: المحاولة شرف).'
+            uid: "q30",
+            globalNum: 30,
+            paperNum: "س٨١",
+            text: "الفعالية كانت : // المهرجان يعتبر // يعد الملتقى :",
+            options: ["طلابية", "أكاديمية", "إدارية", "فردية"],
+            correct: 0
           },
           {
-            id: 'p8-77',
-            num: '77',
-            text: 'الفعل (تناسَ) في أي زمن؟ // ما نوع كلمة (تناسَ)؟',
-            options: ['الماضي القريب', 'الماضي البعيد', 'حال', 'مستقبل'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: مستقبل) لأن فعل الأمر يدل على الاستقبال.'
+            uid: "q31",
+            globalNum: 31,
+            paperNum: "س٨٢",
+            text: "عمر الفعالية: // منذ كم عام يقام هذا المهرجان // من متى و هذه الفعاليه موجوده؟",
+            options: ["١٠ سنوات", "٥ سنوات", "١٥ سنة", "٢٠ سنة"],
+            correct: 0
           },
           {
-            id: 'p8-78',
-            num: '78',
-            text: 'تأثير البحوث على الأراضي الريفية: // البحث العلمي يحقق....... // تأثير البحث العلمي:',
-            options: [
-              'سلبي غير مباشر',
-              'سلبي مباشر',
-              'إيجابي مباشر (مكاسب مباشرة)',
-              'إيجابي غير مباشر (مكاسب غير مباشرة)'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: إيجابي مباشر / مكاسب مباشرة).'
+            uid: "q32",
+            globalNum: 32,
+            paperNum: "س٨٣",
+            text: "عدد الدول المشاركة تقريبا: // كم دولة تشارك في المهرجان تقريبا // كم يبلغ عدد الدول او الجنسيات المشاركه تقريبا : // كان كم عدد البلدان المشاركه تقريبا",
+            options: ["سبعون", "ستين", "ثمانون", "تسعين"],
+            correct: 3
           },
           {
-            id: 'p8-79',
-            num: '79',
-            text: 'أي الآتي غير صحيح وفقاً لمعنى النص؟',
-            options: [
-              'أن البحوث العلمية حققت مكاسب',
-              'لم يهمل القطاع الخاص البحث العلمي',
-              'اهتم القطاع العام بالبحث العلمي',
-              'لم يهتم القطاع الخاص بالبحث العلمي'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: لم يهمل القطاع الخاص البحث العلمي).'
+            uid: "q33",
+            globalNum: 33,
+            paperNum: "س٨٤",
+            text: "أين يقام المهرجان : // كان الحفل يقام في // اقيمت الفعالية في :",
+            options: ["المنطقة الغربية", "المنطقة الشمالية", "المنطقة الجنوبية", "المنطقة الشرقية"],
+            correct: 0
           },
           {
-            id: 'p8-80',
-            num: '80',
-            text: 'ذهب) الواردة بالنص تعني..........:',
-            options: ['الرحيل', 'الهجرة', 'المشي', 'الميل'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: الهجرة).'
-          },
-          {
-            id: 'p8-81',
-            num: '81',
-            text: 'أي من الآتي لا يمكن أن نبدأ به جملة (من نعم الله .......) // أي من الآتي لا يمكن أن نبدأ به جملة (من عظمة الله .......):',
-            options: ['إن', 'بات', 'لعل', 'لكن'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: لكن) لأنها حرف استدراك لا يُبتدأ به الكلام.'
-          },
-          {
-            id: 'p8-82',
-            num: '82',
-            text: 'مرجع الضميرين (بتقاسمه معه):',
-            options: [
-              'الصديق الصديق',
-              'الصديق المهم',
-              'المهم المهم',
-              'الهم الصديق'
-            ],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: الهم الصديق).'
-          },
-          {
-            id: 'p8-83',
-            num: '83',
-            text: 'الأسلوب في الجملة الأخيرة:',
-            options: ['استفهام', 'تعجب', 'نهي', 'نفي'],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: تعجب).'
-          },
-          {
-            id: 'p8-84',
-            num: '84',
-            text: 'نوع النص:',
-            options: ['اجتماعي', 'اقتصادي', 'سياسي', 'ديني'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: اجتماعي).'
-          },
-          {
-            id: 'p8-85',
-            num: '85',
-            text: 'معنى (التواصل الروحي):',
-            options: ['التآلف', 'الحوار', 'النقاش', 'الكلام'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: التآلف).'
-          },
-          {
-            id: 'p8-86',
-            num: '86',
-            text: 'المقصود بـ (الإسفنجة) في السياق: // يمكن استبدال كلمة (كالإسفنج) بـ:',
-            options: ['سلبياً', 'غافلاً', 'كسولاً', 'خاملاً'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: خاملاً).'
-          },
-          {
-            id: 'p8-87',
-            num: '87',
-            text: 'استخدم النص أسلوب:',
-            options: ['تشبيه', 'نداء', 'تعجب'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: تشبيه).'
-          },
-          {
-            id: 'p8-88',
-            num: '88',
-            text: 'معنى (متفاعلاً مع النص): // لكي تتفاعل مع النص يجب:',
-            options: ['تفهمه', 'تحفظه', 'تستوعبه', 'مناقشته'],
-            correct: 3,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (د: مناقشته).'
-          },
-          {
-            id: 'p8-89',
-            num: '89',
-            text: 'متفاعل مع النص معناها:',
-            options: ['إدراك للنص', 'فهم للنص'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: إدراك للنص).'
+            uid: "q34",
+            globalNum: 34,
+            paperNum: "س٨٥",
+            text: "الفاعلية مرتبطة بالتراث // يعرض الملتقى التراث",
+            options: ["الانساني", "العمراني", "الصناعي", "الاقتصادي ( التكنولوجي )"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p9-sun-planets',
-        navLabel: '9. الشمس والكواكب (60–65)',
-        title: 'القطعة التاسعة: (٤) الشمس والكواكب',
-        imageName: '1000134755.jpg',
-        passage: `الشمس هي النجم المركزي للمجموعة الشمسية. تعد في التصنيف النجمي نجماً من نوع القزم الأصفر وتدور حولها الأرض وسبع كواكب أخرى وخمس كواكب قزمة على الأقل، وترتيبها كالتالي حسب بعدها عن الشمس من الأقرب للأبعد: عطارد، الزهرة، الأرض، المريخ، المشتري، زحل، أورانوس، نبتون والعديد من الكويكبات والمذنبات والسدم. تعد الشمس أقرب النجوم إلى الأرض. الشمس مصدر الدفء والضياء على الأرض وبدون الشمس تنمحي الحياة على الأرض. فالطاقة الشمسية لازمة للحياة النباتية والحيوانية.
-
-عُطارد هو أصغر كواكب المجموعة الشمسية وأقربها إلى الشمس، كوكب الزُهرة هو ثاني كواكب المجموعة الشمسية وهو كوكب ترابي شبيه بكوكب الأرض من حيث الحجم والتركيب، والزهرة أقرب إلى الشمس من الأرض ويبعد عنها نحو ١٠٨ مليون كم. ويدور الزهرة أيضاً في حركة رجعية أو في الاتجاه المعاكس لاتجاه معظم الكواكب الأخرى في النظام الشمسي، حيث تدور ستة من الكواكب في اتجاه عقارب الساعة بينما يدور كوكب الزُهرة وأورانوس فقط عكس اتجاه عقارب الساعة. وتبدو الشمس للمراقب على كوكب الزهرة وكأنها تشرق من الغرب وتغرب في الشرق. المريخ أو الكوكب الأحمر هو الكوكب الرابع من حيث البعد عن الشمس في النظام الشمسي، وأما لقب الكوكب الأحمر فسببه لون الكوكب المائل إلى الحمرة أو الاحمرار بفعل نسبة غبار أكسيد الحديد الثلاثي العالية على سطحه وفي جوه.
-
-أورانوس هو سابع الكواكب بعداً عن الشمس، وثالث أضخم كواكب المجموعة الشمسية، والرابع من حيث الكتلة. وتم اكتشافه سنة ١٧٨١م. على الرغم من أنه ليس بعيداً عن الشمس مثل نبتون، إلا أن أورانوس يحتل لقب أبرد كوكب على الرغم من أن أورانوس أقرب إلى الشمس بمليار ميل من نبتون. يحمل أورانوس الرقم القياسي لأبرد درجة حرارة تم قياسها على الإطلاق في النظام الشمسي: درجة حرارة شديدة البرودة -٢٢٤ درجة مئوية. كوكب نبتون ويطلق عليه الكوكب الأزرق هو أحد كواكب النظام الشمسي وهو رابع أكبر الكواكب الثمانية، وهو ثامن كواكب المجموعة الشمسية وأبعدها عن الشمس في النظام الشمسي وهو رابع أكبر كوكب نسبةً إلى قطره وثالث أكبر كوكب نسبةً إلى كتلته. تبلغ كتلة نبتون ١٧ مرة كتلة الأرض. وهو أكبر قليلاً من توأمه القريب أورانوس الذي يعادل ١٥ مرة كتلة الأرض. تم اكتشافه في ٢٣ سبتمبر عام ١٨٤٦. بلوتو هو أبعد كوكب في المجموعة الشمسية.`,
+        id: 9,
+        shortTitle: "٩. قطعة النحاس",
+        title: "القسم التاسع: قطعة النحاس",
+        passage: "النواقل عبارة عن مواد تسمح للتيار الكهربائي بالتدفق من خلالها ، المواد التي تمنع تدفق التيار الكهربائي تسمى عوازل . تستخدم مادة النحاس في النواقل لمرونة تشكيلها وقدرتها على توصيل الطاقة\n\nنص آخر:\nالنواقل هي المواد الموصلة للتيار الكهربائي، والعوازل هي مواد لا توصل التيار الكهربائي، والنحاس من المواد الموصلة للتيار الكهربائي، وهو من المواد المرنة التي يسهل تشكيلها",
         questions: [
           {
-            id: 'p9-60',
-            num: '60',
-            text: 'يتضح من النص أن كوكب الزهرة:',
-            options: [
-              'يلي عطارد ويغرب من الغرب بعد الغروب',
-              'يسبق الأرض ويسطع من الغرب بعد الغروب'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: يسبق الأرض ويسطع من الغرب بعد الغروب).'
-          },
-          {
-            id: 'p9-61',
-            num: '61',
-            text: 'أي الآتي صحيح وفقاً لما جاء في الفقرة:',
-            options: [
-              'الزهرة تسبق عطارد وهي تغرب بعد الغروب',
-              'الزهرة تسبق الأرض وهي تسطع بعد الغروب',
-              'الزهرة تلي الأرض وهي تشرق بعد الغروب',
-              'الزهرة تلي عطارد وهي تشرق بعد الغروب'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: الزهرة تسبق الأرض وهي تسطع بعد الغروب).'
-          },
-          {
-            id: 'p9-62',
-            num: '62',
-            text: 'نستنتج من الفقرة (١)؟',
-            options: [
-              'الزهرة تسبق عطارد من حيث قربها للشمس وتسطع الشمس بعد الغروب فيه',
-              'الزهرة تسبق عطارد من حيث قربها للشمس وتسطع الشمس بعد الشروق فيه',
-              'الزهرة تسبق الأرض من حيث قربها للشمس وتسطع الشمس بعد الغروب فيه',
-              'الزهرة تسبق الأرض من حيث قربها للشمس وتسطع الشمس بعد الشروق فيه'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: الزهرة تسبق الأرض من حيث قربها للشمس وتسطع الشمس بعد الغروب فيه).'
-          },
-          {
-            id: 'p9-63',
-            num: '63',
-            text: 'يتضح من النص: // نستنتج من الفقرة الأخيرة أن:',
-            options: [
-              'البعد عن الشمس هو السبب في برودة كوكب نبتون (نبتون شديد البرودة بسبب بعده عن الشمس)',
-              'بلوتو الكوكب الثامن في المجموعة الشمسية'
-            ],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: البعد عن الشمس هو السبب في برودة كوكب نبتون / نبتون شديد البرودة بسبب بعده عن الشمس).'
-          },
-          {
-            id: 'p9-64',
-            num: '64',
-            text: 'نستنتج من الفقرة الثانية أن:',
-            options: [
-              'الزهرة يغرب من المغرب',
-              'كوكب أورانوس اكتشف بعد نبتون',
-              'عطارد أقرب الكواكب للشمس'
-            ],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: عطارد أقرب الكواكب للشمس).'
-          },
-          {
-            id: 'p9-65',
-            num: '65',
-            text: 'نستنتج من الفقرة الثالثة أن:',
-            options: [
-              'بلوتو الكوكب الثامن في المجموعة الشمسية',
-              'كوكب أورانوس أبرد الكواكب'
-            ],
-            correct: 1,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ب: كوكب أورانوس أبرد الكواكب).'
+            uid: "q35",
+            globalNum: 35,
+            paperNum: "س١٠٠",
+            text: "(تشكيلها) تعود على :",
+            options: ["النحاس", "الموصلة (الناقل)", "الكهرباء", "المرنة"],
+            correct: 0
           }
         ]
       },
       {
-        id: 'p10-weight-of-thinking',
-        navLabel: '10. ثقل التفكير (61–64)',
-        title: 'القطعة العاشرة: (٤) قطعة ثقل التفكير وعدم تضخيم المشاكل',
-        imageName: '1000134753.jpg',
-        passage: `...... ثقل التفكير ...... إعمال العقل بالجهد و...... الإحساس، فالإنسان يضن به كما يضن بماله (نضب له كما نضب لمالنا) .............؛ وتفكيرنا هذا منطقي (إطلاقاً كالإحساس الإنسان يضن به كما يضن بماله).
-
-في بعض الأحيان، نجد أنفسنا نتعامل مع مشاكل تافهة كما لو كانت مشاكل كبيرة. ننفق جهداً ووقتاً في محاولة حل هذه المشاكل، بينما يمكن حلها بسهولة.
-أسباب تضخيم المشاكل:
-١. القلق والتوتر: عندما نتعامل مع مشاكل، يمكن أن يؤدي القلق والتوتر إلى تضخيم المشاكل.
-٢. النظرة السلبية: عندما ننظر إلى المشاكل من منظور سلبي، يمكن أن يؤدي ذلك إلى تضخيم المشاكل.
-٣. النقص في الخبرة: عندما لا نمتلك الخبرة الكافية في التعامل مع المشاكل، يمكن أن يؤدي ذلك إلى تضخيم المشاكل.
-
-خلاصة:
-عدم تضخيم المشاكل هو أمر هام جداً في التعامل مع المشاكل. يجب أن نستخدم عقلنا في التعامل مع المشاكل، وليس عواطفنا. يجب أن نحلل المشكلة بدقة قبل محاولة حلها، وينظر إلى المشكلة من منظور إيجابي.`,
+        id: 10,
+        shortTitle: "١٠. رائحة الليمون",
+        title: "القسم العاشر: قطعة عن رائحة الليمون",
+        passage: "يُعد الليمون من المواد العضوية، فهو مفيد للجسم، وغني بفيتامين (ج)، ويساعد على تنقية الدم، والتخلص من السموم، ومحاربة الأمراض. كما أنه يقوي جهاز المناعة في جسم الإنسان، ومفيد لمرضى القلب؛ لغناه بالبوتاسيوم، ويُعد الليمون أحد المهدئات الطبيعية للأعصاب، فضلاً عن وجود دراسات تؤكد أن مجرد شمّ رائحته ترفع من معنويات الشخص.",
         questions: [
           {
-            id: 'p10-61',
-            num: '61',
-            text: 'معنى (يضن):',
-            options: ['يمسك (يتمسك)', 'يحسب (يحتسب)', 'يصرف', 'يعمل'],
-            correct: 0,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (أ: يمسك / يتمسك).'
+            uid: "q36",
+            globalNum: 36,
+            paperNum: "س٥٦",
+            text: "العنوان الأنسب للنص:",
+            options: [
+              "أثر بعض الأغذية على الصحة",
+              "حاجة الجسم للفيتامينات",
+              "المهدئات الطبيعية للأعصاب",
+              "محاربة الأمراض"
+            ],
+            correct: 0
           },
           {
-            id: 'p10-62',
-            num: '62',
-            text: 'الضمير في كلمة (يضن به) تعود على:',
-            options: ['العقل', 'الثقل', 'الإحساس', 'الإنسان'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: الإحساس).'
+            uid: "q37",
+            globalNum: 37,
+            paperNum: "س٥٧",
+            text: "الضمير الهاء في (لغناه) يقصد به :",
+            options: ["جهاز", "الليمون", "جسم", "القلب"],
+            correct: 1
           },
           {
-            id: 'p10-63',
-            num: '63',
-            text: 'علاقة جملة (وتفكيرنا هذا منطقي) بما قبلها:',
-            options: ['تعليل', 'سببية', 'حكماً', 'نتيجة'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: حكماً).'
+            uid: "q38",
+            globalNum: 38,
+            paperNum: "س٥٨",
+            text: "حسب النص ، العلاقة بين شم الليمون وارتفاع المعنويات ، علاقة :",
+            options: ["تمثيلية", "توكيدية", "سببية", "علاجية"],
+            correct: 2
           },
           {
-            id: 'p10-64',
-            num: '64',
-            text: 'علاقة (الجهد العقلي) بـ (حجم المشكلة):',
-            options: ['طردية', 'سبب', 'نتيجة', 'تكاملية'],
-            correct: 2,
-            note: 'الإجابة المؤطرة بالمربع الأحمر في الصورة هي (ج: نتيجة).'
+            uid: "q39",
+            globalNum: 39,
+            paperNum: "س٥٩",
+            text: "ما علاقة ( تناول الليمون) بـ ( النشاط )",
+            options: ["تأكيد", "تعليل", "استدراك", "نتيجة"],
+            correct: 1
+          },
+          {
+            uid: "q40",
+            globalNum: 40,
+            paperNum: "س٦٠",
+            text: "فوائد الليمون بشكل عام :",
+            options: ["السلامة من الأمراض", "أنه غني بالفيتامينات", "يقي الجسم من السموم", "صحة القلب"],
+            correct: 0
+          },
+          {
+            uid: "q41",
+            globalNum: 41,
+            paperNum: "س٦١",
+            text: "فائدة الليمون من عموم النص :",
+            options: ["يحتوي على فيتامينات", "يزيد الدم", "يقلل السموم", "المحافظة على الصحة"],
+            correct: 3
+          },
+          {
+            uid: "q42",
+            globalNum: 42,
+            paperNum: "س٦٢",
+            text: "علاقة (كما أنه يقوي المناعة ) بما قبلها :",
+            options: ["تبرير", "توكيد", "إضافة", "تعليل"],
+            correct: 2
+          },
+          {
+            uid: "q43",
+            globalNum: 43,
+            paperNum: "س٦٣",
+            text: "يفهم من النص أن قوة المناعة تخضع .......",
+            options: ["لطبيعة الغذاء", "لهدوء الاعصاب", "لغنى بالفيتامينات", "لصحة القلب"],
+            correct: 2
+          },
+          {
+            uid: "q44",
+            globalNum: 44,
+            paperNum: "س٦٤",
+            text: "علاقة (لغناه بالبوتاسيوم ...) بما قبلها",
+            options: ["تعليل (سبب)"],
+            correct: 0
+          },
+          {
+            uid: "q45",
+            globalNum: 45,
+            paperNum: "س٦٥",
+            text: "جملة ( فضلاً عن وجود دراسات تؤكد أن مجرد شمّ رائحته ترفع من معنويات الشخص) تعتبر ........... // (واثبتت دراسات أن الليمون يهدئ من الاعصاب ) تدل على انها.............. عبارة ( الليمون عند استنشاقه يشعر الإنسان بـ ..... ) تدل على : // عبارة (شم الليمون يرفع المعنويات .. ) تعتبر",
+            options: ["رأي", "برهانًا", "نظريةً", "حقيقة"],
+            correct: 2
           }
         ]
       }
     ];
 
-    const appState = {
-      answers: {}, // { questionId: optionIndex }
-      instantGrading: false,
-      submitted: false,
-      selectedPassageId: 'ALL',
-      statusFilter: 'all',
-      openPassages: {},
-      elapsedSeconds: 0
+    const totalQuestions = quizData.reduce((acc, s) => acc + s.questions.length, 0);
+    const arabicLetters = ['أ', 'ب', 'جـ', 'د'];
+
+    // Application State
+    let state = {
+      currentSectionIndex: 0,
+      quizMode: 'instant', // 'instant' | 'exam'
+      viewAll: false,
+      userAnswers: {}, // { [uid]: optionIndex }
+      isSubmitted: false,
+      reviewFilter: 'all' // 'all' | 'wrong'
     };
 
-    const ALL_QUESTIONS_FLAT = PASSAGES_DATA.flatMap(p =>
-      p.questions.map(q => ({ ...q, passageId: p.id, passageTitle: p.title }))
-    );
-
-    let timerInterval = null;
-
-    function startTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        appState.elapsedSeconds++;
-        const mins = String(Math.floor(appState.elapsedSeconds / 60)).padStart(2, '0');
-        const secs = String(appState.elapsedSeconds % 60).padStart(2, '0');
-        document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
-      }, 1000);
+    // Load saved state from localStorage
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Unable to read from localStorage", e);
+      }
     }
 
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      document.getElementById('toastText').textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    // Save current state to localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Unable to write to localStorage", e);
+      }
     }
 
-    function hideToast() {
-      document.getElementById('toastBox').classList.add('hidden');
+    // Initialize UI
+    function initApp() {
+      loadSavedState();
+      document.getElementById('total-count').textContent = totalQuestions;
+      syncModeButtons();
+      syncViewAllButton();
+      updateProgress();
+      renderTabs();
+
+      if (state.isSubmitted) {
+        showResultsScreen();
+      } else {
+        renderQuizSections();
+      }
     }
 
-    function initNavigation() {
-      const navContainer = document.getElementById('passageNavButtons');
-      navContainer.innerHTML = '';
+    function syncModeButtons() {
+      const instantBtn = document.getElementById('mode-instant');
+      const examBtn = document.getElementById('mode-exam');
+      if (state.quizMode === 'instant') {
+        instantBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition-all bg-softRose-600 text-white shadow-2xs";
+        examBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-warmBeige-700 hover:text-warmBeige-900 transition-all";
+      } else {
+        examBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition-all bg-softRose-600 text-white shadow-2xs";
+        instantBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-warmBeige-700 hover:text-warmBeige-900 transition-all";
+      }
+    }
 
-      PASSAGES_DATA.forEach(p => {
-        appState.openPassages[p.id] = true; // حفظ نص كل قطعة بوضوح فوق الأسئلة التابعة لها
+    function syncViewAllButton() {
+      const btn = document.getElementById('toggle-view-btn');
+      const navGroup = document.getElementById('nav-buttons-group');
+      if (state.viewAll) {
+        btn.textContent = "عرض قطعة واحدة";
+        btn.className = "px-3 py-2 rounded-xl text-xs font-bold border border-softRose-300 bg-softRose-50 text-softRose-800 hover:bg-softRose-100 transition-all";
+        if (navGroup) navGroup.classList.add('hidden');
+      } else {
+        btn.textContent = "عرض الكل دفعة واحدة";
+        btn.className = "px-3 py-2 rounded-xl text-xs font-bold border border-warmBeige-300 bg-white text-warmBeige-800 hover:bg-warmBeige-100 transition-all";
+        if (navGroup) navGroup.classList.remove('hidden');
+      }
+    }
+
+    function setQuizMode(mode) {
+      state.quizMode = mode;
+      saveState();
+      syncModeButtons();
+      showToast(mode === 'instant' ? "تم تفعيل التصحيح الفوري أثناء الحل" : "تم تفعيل وضع الاختبار النهائي (التصحيح بعد التسليم)");
+      if (!state.isSubmitted) {
+        renderQuizSections();
+      }
+    }
+
+    function toggleViewAll() {
+      state.viewAll = !state.viewAll;
+      saveState();
+      syncViewAllButton();
+      if (state.isSubmitted) {
+        state.isSubmitted = false;
+        document.getElementById('results-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+      }
+      renderTabs();
+      renderQuizSections();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Horizontal Section Tabs
+    function renderTabs() {
+      const tabsContainer = document.getElementById('section-tabs');
+      tabsContainer.innerHTML = '';
+
+      quizData.forEach((sec, idx) => {
+        const answeredCount = sec.questions.filter(q => state.userAnswers[q.uid] !== undefined).length;
+        const isComplete = answeredCount === sec.questions.length;
+        const isActive = !state.viewAll && idx === state.currentSectionIndex && !state.isSubmitted;
 
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.pid = p.id;
-        btn.onclick = () => selectPassage(p.id);
-        btn.textContent = p.navLabel;
-        btn.className = 'passage-nav-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition';
-        navContainer.appendChild(btn);
-      });
+        btn.onclick = () => {
+          state.isSubmitted = false;
+          state.viewAll = false;
+          state.currentSectionIndex = idx;
+          saveState();
+          syncViewAllButton();
+          document.getElementById('results-screen').classList.add('hidden');
+          document.getElementById('quiz-screen').classList.remove('hidden');
+          renderTabs();
+          renderQuizSections();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
 
-      document.getElementById('totalCount').textContent = ALL_QUESTIONS_FLAT.length;
-    }
+        let cls = "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ";
+        if (isActive) {
+          cls += "bg-softRose-600 text-white border-softRose-600 shadow-2xs";
+        } else if (isComplete) {
+          cls += "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100";
+        } else {
+          cls += "bg-white text-warmBeige-800 border-warmBeige-200 hover:bg-warmBeige-50";
+        }
 
-    function selectPassage(passageId) {
-      appState.selectedPassageId = passageId;
-      if (passageId !== 'ALL') {
-        appState.openPassages[passageId] = true;
-      }
-
-      const allBtn = document.getElementById('allPassagesBtn');
-      allBtn.className =
-        passageId === 'ALL'
-          ? 'px-3 py-1 rounded-xl text-xs font-extrabold bg-plum-700 text-white transition'
-          : 'px-3 py-1 rounded-xl text-xs font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition';
-
-      document.querySelectorAll('.passage-nav-btn').forEach(btn => {
-        const isActive = btn.dataset.pid === passageId;
-        btn.className = isActive
-          ? 'passage-nav-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-plum-700 text-white transition'
-          : 'passage-nav-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition';
-      });
-
-      renderContent();
-    }
-
-    function applyStatusFilter(status) {
-      appState.statusFilter = status;
-      document.querySelectorAll('.filter-chip').forEach(btn => {
-        const isActive = btn.dataset.filter === status;
-        btn.className = isActive
-          ? 'filter-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-plum-700 text-white transition'
-          : 'filter-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition';
-      });
-      renderContent();
-    }
-
-    function toggleMode() {
-      appState.instantGrading = !appState.instantGrading;
-      document.getElementById('modeBtn').textContent = appState.instantGrading
-        ? 'الوضع: التصحيح الفوري'
-        : 'الوضع: التصحيح بعد التسليم';
-      updateStats();
-      renderContent();
-      showToast(
-        appState.instantGrading
-          ? 'تم تفعيل التصحيح الفوري: ستظهر الإجابة الصحيحة فور اختيارك.'
-          : 'تم التحويل إلى وضع التصحيح بعد التسليم.'
-      );
-    }
-
-    function toggleAllTexts() {
-      const anyOpen = Object.values(appState.openPassages).some(Boolean);
-      const next = !anyOpen;
-      PASSAGES_DATA.forEach(p => {
-        appState.openPassages[p.id] = next;
-      });
-      renderContent();
-      showToast(next ? 'تم إظهار جميع النصوص.' : 'تم طيّ جميع النصوص.');
-    }
-
-    function toggleSingleText(passageId) {
-      appState.openPassages[passageId] = !appState.openPassages[passageId];
-      renderContent();
-    }
-
-    function chooseOption(questionId, optionIndex) {
-      appState.answers[questionId] = optionIndex;
-      updateStats();
-      if (appState.submitted) {
-        renderBreakdown();
-      }
-      renderContent();
-    }
-
-    function updateStats() {
-      const total = ALL_QUESTIONS_FLAT.length;
-      const answered = Object.keys(appState.answers).length;
-      document.getElementById('answeredCount').textContent = answered;
-      document.getElementById('totalCount').textContent = total;
-      const pct = total ? Math.round((answered / total) * 100) : 0;
-      document.getElementById('progressFill').style.width = `${pct}%`;
-
-      const scorePill = document.getElementById('liveScorePill');
-      if (appState.submitted || appState.instantGrading) {
-        let correct = 0;
-        let checked = 0;
-        ALL_QUESTIONS_FLAT.forEach(q => {
-          if (appState.answers[q.id] !== undefined) {
-            checked++;
-            if (appState.answers[q.id] === q.correct) correct++;
-          }
-        });
-        const denom = appState.submitted ? total : Math.max(checked, 1);
-        const sPct = !appState.submitted && checked === 0 ? 0 : Math.round((correct / denom) * 100);
-        document.getElementById('liveScoreVal').textContent = `${correct} / ${appState.submitted ? total : checked} (${sPct}%)`;
-        scorePill.classList.remove('hidden');
-      } else {
-        scorePill.classList.add('hidden');
-      }
-    }
-
-    function submitExam() {
-      appState.submitted = true;
-      PASSAGES_DATA.forEach(p => {
-        appState.openPassages[p.id] = true;
-      });
-      updateStats();
-      renderBreakdown();
-      renderContent();
-      const panel = document.getElementById('resultsPanel');
-      panel.classList.remove('hidden');
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast('تم تسليم الاختبار وإظهار التحليل التفصيلي حسب كل قطعة.');
-    }
-
-    function renderBreakdown() {
-      const total = ALL_QUESTIONS_FLAT.length;
-      let totalCorrect = 0;
-      let totalWrong = 0;
-      const grid = document.getElementById('breakdownGrid');
-      grid.innerHTML = '';
-
-      PASSAGES_DATA.forEach(p => {
-        let pCorrect = 0;
-        p.questions.forEach(q => {
-          if (appState.answers[q.id] === q.correct) {
-            pCorrect++;
-          } else {
-            totalWrong++;
-          }
-        });
-        totalCorrect += pCorrect;
-        const pPct = Math.round((pCorrect / p.questions.length) * 100);
-
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-sand-200 bg-sand-50 p-4 flex flex-col justify-between gap-2';
-        card.innerHTML = `
-          <div>
-            <div class="text-[11px] font-bold text-slate-500 mb-0.5">${p.imageName}</div>
-            <div class="text-sm font-extrabold text-slate-900">${p.title}</div>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t border-sand-200">
-            <span class="text-xs font-bold text-slate-700">${pCorrect} من ${p.questions.length}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
-              pPct >= 80
-                ? 'bg-plum-100 text-plum-900'
-                : pPct >= 50
-                ? 'bg-amberwarm-100 text-amberwarm-700'
-                : 'bg-rose-100 text-rose-800'
-            }">${pPct}%</span>
-          </div>
+        btn.className = cls;
+        btn.innerHTML = `
+          <span>${sec.shortTitle}</span>
+          <span class="px-1.5 py-0.2 rounded-md text-[11px] ${isActive ? 'bg-white/20 text-white' : 'bg-warmBeige-100 text-warmBeige-700'}">
+            ${answeredCount}/${sec.questions.length}
+          </span>
         `;
-        grid.appendChild(card);
+        tabsContainer.appendChild(btn);
       });
-
-      const overallPct = Math.round((totalCorrect / total) * 100);
-      document.getElementById('finalScoreText').textContent = `${totalCorrect} / ${total} (${overallPct}%)`;
-      document.getElementById('wrongTotalBadge').textContent = totalWrong;
-
-      let remark = 'نتيجة متميزة! استيعابك للنصوص والعلاقات السياقية عالٍ جداً.';
-      if (overallPct < 50) {
-        remark = 'يُنصح بمراجعة القطع والأخطاء المحددة باللون الأحمر لتعزيز الفهم والاستيعاب.';
-      } else if (overallPct < 80) {
-        remark = 'أداء جيد جداً، وبمراجعة الأخطاء ستصلين إلى الدرجة الكاملة بإذن الله.';
-      }
-      document.getElementById('finalRemarkText').textContent = remark;
     }
 
-    function matchesSearchAndStatus(question, passage, searchQuery) {
-      const userAns = appState.answers[question.id];
-      const hasAns = userAns !== undefined;
-      const isCorrect = hasAns && userAns === question.correct;
+    // Render Either Single Section or All 10 Sections
+    function renderQuizSections() {
+      const wrapper = document.getElementById('sections-wrapper');
+      const sectionsToRender = state.viewAll ? quizData : [quizData[state.currentSectionIndex]];
 
-      if (appState.statusFilter === 'unanswered' && hasAns) return false;
-      if (appState.statusFilter === 'correct' && !isCorrect) return false;
-      if (appState.statusFilter === 'wrong' && (!hasAns || isCorrect)) return false;
+      wrapper.innerHTML = sectionsToRender.map(sec => {
+        const answeredInSec = sec.questions.filter(q => state.userAnswers[q.uid] !== undefined).length;
 
-      if (searchQuery) {
-        const combined = `${passage.title} ${passage.passage} ${question.num} ${question.text} ${question.options.join(' ')} ${question.note}`.toLowerCase();
-        if (!combined.includes(searchQuery.toLowerCase())) return false;
-      }
-      return true;
-    }
+        const questionsHtml = sec.questions.map(q => {
+          const selectedOpt = state.userAnswers[q.uid];
+          const hasAnswered = selectedOpt !== undefined;
+          const showFeedback = state.quizMode === 'instant' && hasAnswered;
 
-    function renderContent() {
-      const container = document.getElementById('examContainer');
-      const searchQuery = (document.getElementById('searchBox')?.value || '').trim();
-      container.innerHTML = '';
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            const isSelected = selectedOpt === optIdx;
+            const isCorrect = q.correct === optIdx;
 
-      let shownCount = 0;
-      const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+            let btnStyle = "border-warmBeige-200 bg-warmBeige-50/60 hover:bg-warmBeige-100 text-warmBeige-900";
+            let badgeStyle = "bg-white border-warmBeige-300 text-warmBeige-700";
+            let statusIcon = "";
 
-      PASSAGES_DATA.forEach(passage => {
-        if (appState.selectedPassageId !== 'ALL' && appState.selectedPassageId !== passage.id) return;
-
-        const filteredQuestions = passage.questions.filter(q =>
-          matchesSearchAndStatus(q, passage, searchQuery)
-        );
-        if (!filteredQuestions.length) return;
-
-        shownCount += filteredQuestions.length;
-        const showPassageText = !!appState.openPassages[passage.id];
-
-        const section = document.createElement('section');
-        section.className = 'rounded-3xl bg-white border border-sand-200 shadow-sm overflow-hidden print-block';
-
-        section.innerHTML = `
-          <div class="bg-plum-50/75 border-b border-sand-200 p-5 sm:p-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-sand-200">${passage.imageName}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-plum-100 text-plum-900">${filteredQuestions.length} سؤال</span>
-                </div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-plum-900">${passage.title}</h2>
-              </div>
-              <button type="button" onclick="toggleSingleText('${passage.id}')" class="no-print self-start md:self-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-plum-800 border border-sand-200 hover:bg-sand-50 transition">
-                ${showPassageText ? 'طيّ نص القطعة' : 'عرض نص القطعة'}
-              </button>
-            </div>
-            ${
-              showPassageText
-                ? `<div class="mt-4 rounded-2xl bg-white border border-sand-200 p-4 sm:p-5 text-slate-800 passage-text whitespace-pre-line">${passage.passage}</div>`
-                : ''
-            }
-          </div>
-        `;
-
-        const qList = document.createElement('div');
-        qList.className = 'divide-y divide-sand-200/80';
-
-        filteredQuestions.forEach(q => {
-          const userAns = appState.answers[q.id];
-          const reveal = appState.submitted || (appState.instantGrading && userAns !== undefined);
-          const isRight = userAns === q.correct;
-
-          let statusPill = '';
-          if (reveal) {
-            if (userAns === undefined) {
-              statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amberwarm-100 text-amberwarm-700">غير مجاب</span>';
-            } else if (isRight) {
-              statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-plum-100 text-plum-900">صحيح</span>';
-            } else {
-              statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">خاطئ</span>';
-            }
-          }
-
-          const optionsMarkup = q.options
-            .map((opt, idx) => {
-              const isSelected = userAns === idx;
-              const isCorrect = idx === q.correct;
-
-              let cardStyle = 'border-sand-200 bg-white text-slate-800 hover:border-plum-700/50 hover:bg-sand-50';
-              let badgeStyle = 'bg-sand-100 text-slate-700';
-
-              if (reveal) {
-                if (isCorrect) {
-                  cardStyle = 'border-plum-700 bg-plum-50 text-plum-900 font-bold ring-1 ring-plum-700';
-                  badgeStyle = 'bg-plum-700 text-white';
-                } else if (isSelected && !isCorrect) {
-                  cardStyle = 'border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-500';
-                  badgeStyle = 'bg-rose-600 text-white';
-                } else {
-                  cardStyle = 'border-sand-200 bg-sand-50/50 text-slate-500';
-                }
-              } else if (isSelected) {
-                cardStyle = 'border-plum-700 bg-plum-50 text-plum-900 font-bold ring-2 ring-plum-700/20';
-                badgeStyle = 'bg-plum-700 text-white';
+            if (showFeedback) {
+              if (isCorrect) {
+                btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-500";
+                badgeStyle = "bg-emerald-600 border-emerald-600 text-white";
+                statusIcon = `<span class="mr-auto text-emerald-700 font-extrabold text-xs sm:text-sm shrink-0">✓ صحيح</span>`;
+              } else if (isSelected && !isCorrect) {
+                btnStyle = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-500";
+                badgeStyle = "bg-rose-600 border-rose-600 text-white";
+                statusIcon = `<span class="mr-auto text-rose-700 font-extrabold text-xs sm:text-sm shrink-0">✕ خطأ</span>`;
+              } else {
+                btnStyle = "border-warmBeige-200 bg-white opacity-70 text-warmBeige-700";
               }
+            } else if (isSelected) {
+              btnStyle = "border-softRose-500 bg-softRose-50 text-softRose-900 font-bold ring-1 ring-softRose-500";
+              badgeStyle = "bg-softRose-600 border-softRose-600 text-white";
+            }
 
-              return `
-                <button type="button" onclick="chooseOption('${q.id}', ${idx})" class="w-full text-right rounded-2xl border p-3.5 transition flex items-center gap-3 ${cardStyle}">
-                  <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeStyle}">${arabicLetters[idx]}</span>
-                  <span class="text-sm sm:text-base leading-relaxed flex-1">${opt}</span>
-                  ${reveal && isCorrect ? '<span class="text-xs font-extrabold text-plum-800 bg-white px-2 py-0.5 rounded-lg border border-plum-700/25">المعتمدة</span>' : ''}
-                  ${reveal && isSelected && !isCorrect ? '<span class="text-xs font-extrabold text-rose-700 bg-white px-2 py-0.5 rounded-lg border border-rose-200">اختيارك</span>' : ''}
-                </button>
-              `;
-            })
-            .join('');
+            return `
+              <button
+                type="button"
+                onclick="selectAnswer('${q.uid}', ${optIdx})"
+                class="w-full text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 ${btnStyle}"
+              >
+                <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-extrabold ${badgeStyle}">
+                  ${arabicLetters[optIdx] || (optIdx + 1)}
+                </span>
+                <span class="text-sm sm:text-base leading-snug">${opt}</span>
+                ${statusIcon}
+              </button>
+            `;
+          }).join('');
 
-          const noteBlock = reveal
-            ? `
-              <div class="rounded-2xl bg-sand-50 border border-sand-200 p-3.5 sm:p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <div class="font-extrabold text-slate-900 mb-1">
-                  الإجابة الصحيحة: <span class="text-plum-700">(${arabicLetters[q.correct]}) ${q.options[q.correct]}</span>
-                </div>
-                <p>${q.note}</p>
-              </div>
-            `
+          const noteHtml = (showFeedback && q.note)
+            ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed">
+                 <strong>توضيح:</strong> ${q.note}
+               </div>`
             : '';
 
-          const article = document.createElement('article');
-          article.className = 'p-5 sm:p-6 space-y-3.5 print-block';
-          article.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="flex items-start gap-2.5 flex-1">
-                <span class="px-2.5 py-1 rounded-xl bg-plum-700 text-white text-xs font-extrabold shrink-0 mt-0.5">س ${q.num}</span>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">${q.text}</h3>
+          return `
+            <div class="bg-white rounded-2xl border border-warmBeige-200 p-5 shadow-2xs transition-all">
+              <div class="flex items-start gap-2.5 mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-softRose-50 border border-softRose-200 text-softRose-800 font-extrabold text-xs shrink-0">
+                  س ${q.globalNum} (${q.paperNum})
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-warmBeige-900 leading-relaxed">
+                  ${q.text}
+                </h3>
               </div>
-              <div class="flex items-center gap-2">${statusPill}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${optionsHtml}
+              </div>
+              ${noteHtml}
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${optionsMarkup}</div>
-            ${noteBlock}
           `;
-          qList.appendChild(article);
-        });
+        }).join('');
 
-        section.appendChild(qList);
-        container.appendChild(section);
-      });
+        return `
+          <div class="space-y-4">
+            <!-- Passage Card -->
+            <div class="bg-white rounded-2xl border border-warmBeige-200 shadow-xs overflow-hidden">
+              <div class="bg-warmBeige-100 px-5 py-3.5 border-b border-warmBeige-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-softRose-600 text-white text-xs font-bold mb-1">
+                    القطعة ${sec.id} من ${quizData.length}
+                  </span>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-warmBeige-900">${sec.title}</h2>
+                </div>
+                <div class="text-xs font-bold text-warmBeige-800 bg-white px-3 py-1.5 rounded-lg border border-warmBeige-200">
+                  المجاب في القسم: <span class="text-softRose-700">${answeredInSec} / ${sec.questions.length}</span>
+                </div>
+              </div>
+              <div class="p-5 sm:p-6 bg-warmBeige-50/70">
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-warmBeige-200">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-softRose-50 text-softRose-800 border border-softRose-200 text-xs font-bold mb-2.5">
+                    نص القطعة
+                  </div>
+                  <div class="passage-text text-base sm:text-lg text-warmBeige-900 whitespace-pre-line font-medium">
+                    ${sec.passage}
+                  </div>
+                </div>
+              </div>
+            </div>
 
-      if (shownCount === 0) {
-        container.innerHTML = `
-          <div class="rounded-3xl bg-white border border-sand-200 p-10 text-center space-y-1.5">
-            <p class="text-base font-extrabold text-slate-900">لا توجد أسئلة مطابقة لخيارات التصفية أو البحث الحالية.</p>
-            <p class="text-sm text-slate-600">جرّبي مسح نص البحث أو اختيار عرض جميع الأسئلة.</p>
+            <!-- Section Questions -->
+            <div class="space-y-4">
+              ${questionsHtml}
+            </div>
           </div>
         `;
+      }).join('');
+
+      // Update Prev/Next button states
+      if (!state.viewAll) {
+        document.getElementById('prev-section-btn').disabled = state.currentSectionIndex === 0;
+        document.getElementById('next-section-btn').disabled = state.currentSectionIndex === quizData.length - 1;
       }
     }
 
-    function resetExam() {
-      appState.answers = {};
-      appState.submitted = false;
-      appState.elapsedSeconds = 0;
-      document.getElementById('timerDisplay').textContent = '00:00';
-      document.getElementById('searchBox').value = '';
-      document.getElementById('resultsPanel').classList.add('hidden');
-      selectPassage('ALL');
-      applyStatusFilter('all');
-      updateStats();
-      renderContent();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('تمت إعادة تعيين الاختبار والعداد الزمني.');
+    function selectAnswer(uid, optionIndex) {
+      state.userAnswers[uid] = optionIndex;
+      saveState();
+      updateProgress();
+      renderTabs();
+      renderQuizSections();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initNavigation();
-      updateStats();
-      renderContent();
-      startTimer();
-    });
+    function changeSection(delta) {
+      const nextIndex = state.currentSectionIndex + delta;
+      if (nextIndex >= 0 && nextIndex < quizData.length) {
+        state.currentSectionIndex = nextIndex;
+        saveState();
+        renderTabs();
+        renderQuizSections();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const percent = Math.round((answeredCount / totalQuestions) * 100);
+      document.getElementById('answered-count').textContent = answeredCount;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+    }
+
+    function submitQuiz() {
+      state.isSubmitted = true;
+      saveState();
+      showResultsScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showResultsScreen() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const breakdownHtml = quizData.map(sec => {
+        let secCorrect = 0;
+        sec.questions.forEach(q => {
+          const ans = state.userAnswers[q.uid];
+          if (ans === undefined) {
+            unansweredCount++;
+          } else if (ans === q.correct) {
+            correctCount++;
+            secCorrect++;
+          } else {
+            wrongCount++;
+          }
+        });
+
+        const isFull = secCorrect === sec.questions.length;
+        return `
+          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-warmBeige-200">
+            <span class="font-bold text-warmBeige-800 truncate">${sec.shortTitle}</span>
+            <span class="font-extrabold px-2 py-0.5 rounded-md ${isFull ? 'bg-emerald-50 text-emerald-700' : 'bg-warmBeige-100 text-warmBeige-800'}">
+              ${secCorrect} / ${sec.questions.length}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+
+      document.getElementById('score-percentage').textContent = `${percentage}%`;
+      document.getElementById('stat-total').textContent = totalQuestions;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-unanswered').textContent = unansweredCount;
+      document.getElementById('wrong-filter-count').textContent = wrongCount + unansweredCount;
+      document.getElementById('section-breakdown').innerHTML = breakdownHtml;
+
+      let msg = "";
+      if (percentage >= 90) msg = "ممتاز جداً! أداء متفوق وإتقان رائع لجميع القطع.";
+      else if (percentage >= 75) msg = "جيد جداً! مستوى متميز مع بعض النقاط البسيطة للمراجعة.";
+      else if (percentage >= 50) msg = "جيد، يمكنك تصفية الأخطاء أدناه لمراجعتها وتثبيت الإجابات.";
+      else msg = "تحتاج إلى مزيد من التدريب، راجع القطع والإجابات الصحيحة أدناه.";
+
+      document.getElementById('score-message').textContent = msg;
+
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+      renderTabs();
+      setReviewFilter(state.reviewFilter || 'all');
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      saveState();
+
+      const allBtn = document.getElementById('filter-all');
+      const wrongBtn = document.getElementById('filter-wrong');
+
+      if (filter === 'all') {
+        allBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-softRose-600 text-white shadow-xs transition";
+        wrongBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition";
+      } else {
+        wrongBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 text-white shadow-xs transition";
+        allBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-warmBeige-100 text-warmBeige-800 border border-warmBeige-300 hover:bg-warmBeige-200 transition";
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-container');
+      let html = '';
+
+      quizData.forEach(sec => {
+        const filteredQuestions = sec.questions.filter(q => {
+          if (state.reviewFilter === 'all') return true;
+          const ans = state.userAnswers[q.uid];
+          return ans === undefined || ans !== q.correct;
+        });
+
+        if (filteredQuestions.length === 0) return;
+
+        const questionsHtml = filteredQuestions.map(q => {
+          const userAns = state.userAnswers[q.uid];
+          const isUnanswered = userAns === undefined;
+          const isRight = userAns === q.correct;
+
+          let statusBadge = '';
+          if (isUnanswered) {
+            statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">لم تتم الإجابة</span>`;
+          } else if (isRight) {
+            statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">إجابة صحيحة ✓</span>`;
+          } else {
+            statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">إجابة خاطئة ✕</span>`;
+          }
+
+          const optionsHtml = q.options.map((opt, idx) => {
+            const isCorrectOpt = idx === q.correct;
+            const isUserOpt = idx === userAns;
+
+            let optClass = "border-warmBeige-200 bg-warmBeige-50/50 text-warmBeige-700";
+            let label = "";
+
+            if (isCorrectOpt) {
+              optClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+              label = `<span class="mr-auto text-xs font-extrabold text-emerald-700 shrink-0">الإجابة الصحيحة</span>`;
+            } else if (isUserOpt && !isCorrectOpt) {
+              optClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold";
+              label = `<span class="mr-auto text-xs font-extrabold text-rose-700 shrink-0">إجابتك</span>`;
+            }
+
+            return `
+              <div class="p-3 rounded-xl border flex items-center gap-2.5 text-sm ${optClass}">
+                <span class="w-6 h-6 rounded-md bg-white border border-current/20 flex items-center justify-center text-xs font-bold shrink-0">
+                  ${arabicLetters[idx] || (idx + 1)}
+                </span>
+                <span>${opt}</span>
+                ${label}
+              </div>
+            `;
+          }).join('');
+
+          const noteHtml = q.note
+            ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
+                 <strong>ملاحظة التصحيح:</strong> ${q.note}
+               </div>`
+            : '';
+
+          return `
+            <div class="bg-white rounded-xl border border-warmBeige-200 p-4 sm:p-5 space-y-3 print-break">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-softRose-50 border border-softRose-200 text-softRose-800 font-bold text-xs shrink-0">
+                    س ${q.globalNum} (${q.paperNum})
+                  </span>
+                  <h4 class="font-bold text-warmBeige-900 text-base">${q.text}</h4>
+                </div>
+                ${statusBadge}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                ${optionsHtml}
+              </div>
+              ${noteHtml}
+            </div>
+          `;
+        }).join('');
+
+        html += `
+          <div class="bg-warmBeige-100/70 rounded-2xl border border-warmBeige-200 p-4 sm:p-6 space-y-4">
+            <h3 class="text-lg font-extrabold text-warmBeige-900 border-b border-warmBeige-200 pb-2.5">${sec.title}</h3>
+            <div class="space-y-3">
+              ${questionsHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center">
+            <p class="text-lg font-extrabold text-emerald-800">ممتاز! لا توجد أي أخطاء لعرضها، جميع إجاباتك صحيحة.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function confirmResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetQuiz() {
+      state.userAnswers = {};
+      state.isSubmitted = false;
+      state.currentSectionIndex = 0;
+      state.reviewFilter = 'all';
+      saveState();
+
+      closeResetModal();
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      updateProgress();
+      renderTabs();
+      renderQuizSections();
+      showToast("تم مسح الإجابات وإعادة الاختبار من البداية");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    window.onload = initApp;
   </script>
 </body>
 </html>
