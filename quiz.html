@@ -1,1225 +1,516 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الاختبار التفاعلي لاستيعاب المقروء (45 سؤالاً)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-            serif: ['Amiri', 'serif'],
-          },
-          colors: {
-            warmBeige: {
-              50: '#FAF7F2',
-              100: '#F3ECE1',
-              200: '#E7DCCB',
-              300: '#D6C5AC',
-              700: '#6D5D4B',
-              800: '#4E4134',
-              900: '#2F261E',
-            },
-            softRose: {
-              50: '#FDF5F6',
-              100: '#FAE8EB',
-              200: '#F4CFD5',
-              500: '#C96A7B',
-              600: '#B05263',
-              700: '#913E4D',
-              800: '#74303D',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>اختبار استيعاب المقروء التفاعلي — الدفعة الثالثة (وسن الزهراني)</title>
   <style>
+    :root {
+      --bg: #fbf6f2;
+      --surface: #ffffff;
+      --surface-soft: #fdf2f4;
+      --text: #2b2225;
+      --muted: #6c5b60;
+      --border: #ecd9de;
+      --accent: #c96b84;
+      --accent-dark: #a64d66;
+      --accent-soft: #fce8ee;
+      --ok-bg: #eaf7ee;
+      --ok-border: #2e8b57;
+      --ok-text: #1b5e38;
+      --bad-bg: #fdecec;
+      --bad-border: #c93b3b;
+      --bad-text: #8f1d1d;
+      --shadow: 0 8px 24px rgba(92, 54, 65, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      background-color: #FAF7F2;
-      color: #2F261E;
-      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #fdf8f5 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.8;
     }
-    .passage-text {
-      font-family: 'Amiri', 'Cairo', serif;
-      line-height: 2.05;
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .creator-name {
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    select.section-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-wrap {
+      height: 10px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #e38ca3);
+      transition: width 0.25s ease;
+    }
+
+    .passage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .passage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .passage-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .passage-box {
+      background: #fff9fa;
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 1rem;
+      color: #2f2628;
+    }
+
+    .passage-box.collapsed {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .passage-sub {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 2px 9px;
+      border-radius: 8px;
+      margin: 8px 0 4px;
     }
+
+    .question-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      background: #fff;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .question-item.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .question-item.incorrect {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      color: var(--accent-dark);
+      margin-left: 4px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      background: var(--surface);
+      font-size: 0.94rem;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--accent-dark);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .option-label.opt-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .option-label.opt-wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+      font-weight: 700;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-text); }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(201, 107, 132, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .result-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+
+    .result-panel.show { display: block; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
     @media print {
-      header, .no-print {
+      .toolbar, .progress-card, .btn-secondary, .btn-primary, .nav-footer {
         display: none !important;
       }
-      body {
-        background-color: #ffffff !important;
-      }
-      .print-break {
-        break-inside: avoid;
-      }
+      .passage-box.collapsed { display: block !important; }
+      body { background: #fff; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-warmBeige-50 text-warmBeige-900 selection:bg-softRose-600 selection:text-white">
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">استيعاب المقروء — الدفعة الثالثة</span>
+        <span class="badge">تصحيح فوري ودقيق</span>
+      </div>
+      <h1>اختبار استيعاب المقروء التفاعلي</h1>
+      <div class="creator-name">وسن الزهراني</div>
+      <p class="subtitle">جميع القطع والأسئلة كاملة من الصور المرفقة مع تصحيح فوري عند اختيار الإجابة على كل سؤال، ومراجعة شاملة للأخطاء.</p>
+    </header>
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-warmBeige-200 shadow-xs">
-    <div class="max-w-5xl mx-auto px-4 py-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-softRose-600 text-white flex items-center justify-center font-extrabold text-lg shadow-xs">
-            ق
-          </div>
-          <div>
-            <h1 class="text-base sm:text-xl font-extrabold text-warmBeige-900 leading-tight">اختبار استيعاب المقروء التفاعلي</h1>
-            <p class="text-xs text-warmBeige-700">10 قطع متكاملة • 45 سؤالاً شاملاً مع التصحيح والتفسير</p>
-          </div>
-        </div>
-
-        <!-- Mode & Layout Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Correction Mode -->
-          <div class="flex items-center bg-warmBeige-100 p-1 rounded-xl border border-warmBeige-200 text-xs">
-            <button id="mode-instant" onclick="setQuizMode('instant')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition-all bg-softRose-600 text-white shadow-2xs">
-              تصحيح فوري
-            </button>
-            <button id="mode-exam" onclick="setQuizMode('exam')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-warmBeige-700 hover:text-warmBeige-900 transition-all">
-              اختبار نهائي
-            </button>
-          </div>
-
-          <!-- View All vs Single Section Toggle -->
-          <button id="toggle-view-btn" onclick="toggleViewAll()" class="px-3 py-2 rounded-xl text-xs font-bold border border-warmBeige-300 bg-white text-warmBeige-800 hover:bg-warmBeige-100 transition-all">
-            عرض الكل دفعة واحدة
-          </button>
+    <section class="toolbar">
+      <div class="control-group">
+        <span class="control-label">وضع التصحيح</span>
+        <div class="segmented" id="modeSwitch">
+          <button type="button" data-mode="instant" class="active">تصحيح فوري</button>
+          <button type="button" data-mode="exam">اختبار نهائي</button>
         </div>
       </div>
 
-      <!-- Progress Bar -->
-      <div class="mt-3">
-        <div class="flex justify-between items-center text-xs font-semibold text-warmBeige-700 mb-1">
-          <span>التقدم المحفوظ تلقائياً: <strong id="answered-count" class="text-softRose-700">0</strong> من <strong id="total-count">45</strong> سؤالاً</span>
-          <span id="progress-percent" class="text-softRose-700 font-extrabold">0%</span>
-        </div>
-        <div class="w-full h-2.5 bg-warmBeige-200 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-softRose-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section Navigation Tabs -->
-    <div id="tabs-bar" class="bg-warmBeige-100/80 border-t border-warmBeige-200">
-      <div id="section-tabs" class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <!-- Tabs injected via JS -->
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
-
-    <!-- Results & Comprehensive Report Screen -->
-    <section id="results-screen" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-warmBeige-200 shadow-sm p-6 sm:p-8 text-center print-break">
-        <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-softRose-50 text-softRose-700 border-4 border-softRose-200 mb-4">
-          <span id="score-percentage" class="text-2xl sm:text-3xl font-extrabold">0%</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-warmBeige-900 mb-2">التقرير الشامل لنتيجة الاختبار</h2>
-        <p id="score-message" class="text-warmBeige-700 text-sm sm:text-base mb-6">تم تصحيح جميع الأسئلة الـ 45 بدقة.</p>
-
-        <!-- Summary Metrics -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mb-6">
-          <div class="bg-warmBeige-50 border border-warmBeige-200 rounded-xl p-3.5">
-            <div class="text-xs text-warmBeige-700 mb-1">إجمالي الأسئلة</div>
-            <div id="stat-total" class="text-xl font-extrabold text-warmBeige-900">45</div>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
-            <div class="text-xs text-emerald-700 mb-1">إجابات صحيحة</div>
-            <div id="stat-correct" class="text-xl font-extrabold text-emerald-700">0</div>
-          </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
-            <div class="text-xs text-rose-700 mb-1">إجابات خاطئة</div>
-            <div id="stat-wrong" class="text-xl font-extrabold text-rose-700">0</div>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
-            <div class="text-xs text-amber-700 mb-1">غير مجابة</div>
-            <div id="stat-unanswered" class="text-xl font-extrabold text-amber-700">0</div>
-          </div>
-        </div>
-
-        <!-- Section Breakdown Mini Table -->
-        <div class="max-w-3xl mx-auto mb-6 text-right bg-warmBeige-50 rounded-xl border border-warmBeige-200 p-4">
-          <h3 class="text-sm font-extrabold text-warmBeige-900 mb-3">ملخص الأداء حسب القطع العشر:</h3>
-          <div id="section-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <!-- Breakdown injected via JS -->
-          </div>
-        </div>
-
-        <!-- Review Filters & Export/Print Actions -->
-        <div class="no-print flex flex-wrap items-center justify-center gap-2.5">
-          <button onclick="setReviewFilter('all')" id="filter-all" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-softRose-600 text-white shadow-xs transition">
-            عرض جميع الأسئلة (45)
-          </button>
-          <button onclick="setReviewFilter('wrong')" id="filter-wrong" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
-            تصفية الأخطاء للمراجعة (<span id="wrong-filter-count">0</span>)
-          </button>
-          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition flex items-center gap-1.5">
-            <span>طباعة / تصدير النتيجة PDF</span>
-          </button>
-          <button onclick="confirmResetModal()" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-warmBeige-100 text-warmBeige-800 border border-warmBeige-300 hover:bg-warmBeige-200 transition">
-            إعادة الاختبار
-          </button>
+      <div class="control-group">
+        <span class="control-label">طريقة العرض</span>
+        <div class="segmented" id="viewSwitch">
+          <button type="button" data-view="paged" class="active">قسم بقسم</button>
+          <button type="button" data-view="all">عرض الكل</button>
         </div>
       </div>
 
-      <!-- Detailed Question-by-Question Review -->
-      <div id="review-container" class="space-y-6">
-        <!-- Review cards injected via JS -->
+      <div class="control-group">
+        <label class="control-label" for="sectionSelect">الانتقال إلى القسم</label>
+        <select id="sectionSelect" class="section-select"></select>
       </div>
     </section>
 
-    <!-- Active Quiz Screen -->
-    <section id="quiz-screen" class="space-y-6">
-      <!-- Dynamic Sections Container -->
-      <div id="sections-wrapper" class="space-y-8">
-        <!-- Active section(s) injected via JS -->
+    <div class="progress-card">
+      <div class="progress-meta">
+        <span id="progressText">تمت الإجابة عن 0 من 0 سؤالاً (0%)</span>
+        <span id="scorePreview">الدرجة الفورية: 0 من 0</span>
       </div>
-
-      <!-- Bottom Navigation & Submit Bar -->
-      <div class="no-print bg-white rounded-2xl border border-warmBeige-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
-        <div id="nav-buttons-group" class="flex items-center gap-2">
-          <button id="prev-section-btn" onclick="changeSection(-1)" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-warmBeige-100 text-warmBeige-800 border border-warmBeige-300 hover:bg-warmBeige-200 disabled:opacity-40 disabled:cursor-not-allowed transition">
-            → القطعة السابقة
-          </button>
-          <button id="next-section-btn" onclick="changeSection(1)" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-warmBeige-800 text-white hover:bg-warmBeige-900 disabled:opacity-40 disabled:cursor-not-allowed transition">
-            القطعة التالية ←
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <button onclick="confirmResetModal()" class="px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-warmBeige-50 text-warmBeige-700 border border-warmBeige-200 hover:bg-warmBeige-100 transition">
-            مسح الإجابات
-          </button>
-          <button onclick="submitQuiz()" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base bg-softRose-600 hover:bg-softRose-700 text-white shadow-sm transition flex items-center justify-center gap-2">
-            <span>إنهاء الاختبار وعرض التقرير</span>
-            <span>✓</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Custom Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-warmBeige-200 shadow-xl space-y-4">
-      <h3 class="text-lg font-extrabold text-warmBeige-900">تأكيد إعادة الاختبار</h3>
-      <p class="text-sm text-warmBeige-700 leading-relaxed">هل ترغب في مسح جميع إجاباتك المحفوظة والبدء في الاختبار من جديد؟</p>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-warmBeige-100 text-warmBeige-800 hover:bg-warmBeige-200 transition">
-          إلغاء
-        </button>
-        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
-          نعم، امسح الإجابات
-        </button>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
       </div>
     </div>
-  </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-warmBeige-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-lg transition-all">
+    <main id="quizContainer"></main>
+
+    <div class="nav-footer" id="navFooter">
+      <button type="button" class="btn-secondary" id="prevBtn">القسم السابق</button>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn-secondary" id="resetBtn">إعادة ضبط الإجابات</button>
+        <button type="button" class="btn-primary" id="submitBtn">اعتماد وتسليم الاختبار</button>
+      </div>
+      <button type="button" class="btn-secondary" id="nextBtn">القسم التالي</button>
+    </div>
+
+    <section class="result-panel" id="resultPanel">
+      <h2 style="margin-top:0; color:var(--accent-dark);">تقرير نتيجة الاختبار</h2>
+      <p id="resultSummary"></p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statScore">0 / 0</div>
+          <div class="stat-label">الدرجة الكلية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statPercent">0%</div>
+          <div class="stat-label">النسبة المئوية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statCorrect">0</div>
+          <div class="stat-label">إجابات صحيحة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statWrong">0</div>
+          <div class="stat-label">إجابات خاطئة / متروكة</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <button type="button" class="btn-primary" id="filterWrongBtn">عرض الأخطاء فقط</button>
+        <button type="button" class="btn-secondary" id="showAllBtn">إظهار جميع الأسئلة</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </section>
   </div>
 
   <script>
-    const STORAGE_KEY = 'reading_comprehension_45_state_v1';
-
-    // Complete 10 Sections & 45 Questions Dataset
-    const quizData = [
+    const SECTIONS = [
       {
-        id: 1,
-        shortTitle: "١. تنويع المحادثات",
-        title: "القسم الأول: قطعة تنويع المحادثات والروتين",
-        passage: "تنويع المحادثات مع أصدقائك وعائلتك (تغيير الجو مع الأصدقاء والأقارب) ، وترك الجد بين الحين والآخر من أبرز ما يجلب السعادة ، من أسباب النجاح ( الحياة الافضل) هى أن تقوم بعمل أعمال مختلفة و تنوع فى أعمالك حتى لو كانت الأعمال مفيدة لابد أن تنوع فيها.. التنويع في العمل حتى لو كنت تراه مناسبا لك ، الإنسان إذا غير من روتينه سوف يحس بسعادة وراحة، وإذا لم يفعل ذلك واستمر على نفس الروتين سيتسبب له ذلك في ضيق وهموم . النمطية تجعل الانسان يتممل من الاعمال و ليس متطور",
-        questions: [
-          {
-            uid: "q1",
-            globalNum: 1,
-            paperNum: "س٦٢",
-            text: "علاقة ( من أبرز ما يجلب السعادة ... ) بما قبلها : // ( من ) في بداية تدل على // كلمة «من» في بداية القطعة تفيد :",
-            options: ["التبعيض", "التخصيص (السببية)", "الابتداء", "التنويع"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 2,
-        shortTitle: "٢. المركبات العضوية",
-        title: "القسم الثاني: قطعة المركبات العضوية (المواد العضوية)",
-        passage: "المواد العضوية مواد تحتوي على كربون....ولكن ليس كل مادة تحتوي على الكربون مادة عضوية (ذكر امثلة) هذه المواد ليست عضوية لأنها لا تحترق....\n\nنص اخر:\nالكيمياء العضوية هي التي تدرس المواد العضوية التي تحتوي علي الكربون وبعض المركبات الصخرية الأرضية تحتوي علي كربون ولكن ليست عضوية كالكربون إلى آخره. وتحترق",
-        questions: [
-          {
-            uid: "q2",
-            globalNum: 2,
-            paperNum: "س٨٠",
-            text: "ما الذي لا ينتمي للمركبات العضوية // المواد الغير عضوية:",
-            options: ["المواد الارضية", "الصخور", "التفحيم", "المواد التي لا تحترق"],
-            correct: 3
-          },
-          {
-            uid: "q3",
-            globalNum: 3,
-            paperNum: "س٨١",
-            text: "الكيمياء العضوية تهتم بجميع ما يلي ماعدا : // أي الآتي لا تدرسه الكيمياء العضوية",
-            options: ["المواد الأرضية", "المواد الصخرية", "المواد المحترقة", "المواد التي لا تحترق"],
-            correct: 3
-          },
-          {
-            uid: "q4",
-            globalNum: 4,
-            paperNum: "س٨٢",
-            text: "أسلوب الكاتب في النص:",
-            options: ["علمي", "أدبي", "علمي أدبي"],
-            correct: 0
-          },
-          {
-            uid: "q5",
-            globalNum: 5,
-            paperNum: "س٨٣",
-            text: "المواد العضوية تتميز بوجود عنصر :",
-            options: ["الكربون", "الصخور", "الأحجار", "الغازات"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 3,
-        shortTitle: "٣. ملوحة المياه",
-        title: "القسم الثالث: قطعة ملوحة المياه والبحر الميت",
-        passage: "٧٠ % من الأرض مغطى بالماء لكن نسبة كبيرة منها مالحة وغير صالحة للشرب لذلك حاول الانسان استغلال هذه المياه و ابتكار طرق لتحليتها ، و أنقى مياه هي مياه الأمطار و الجليد . و قد حاول الإنسان استغلال هذه المياه . من العوامل المؤثرة في ملوحة المياه هي التركيب الكيميائي و تباين المناخ . البحر الميت أكثرهم ملوحة وترتب على ذلك أنه أكثرهم كثافة",
-        questions: [
-          {
-            uid: "q6",
-            globalNum: 6,
-            paperNum: "س٦٩",
-            text: "وفقا للنص أي من الآتي من أسباب ملوحة المياه؟ // ما هو الشيء الذي يسبب زيادة الملح في البحيرات المائية",
-            options: ["الكثافة", "التركيز", "التطابق في الزمن", "اختلاف الطقس (تباين الطقس)"],
-            correct: 1,
-            note: "المعتمد في نموذج الإجابة (المربع الأحمر في الورقة): ب) التركيز (ويُعد تباين المناخ/الطقس أيضاً من العوامل المذكورة علمياً في النص)."
-          },
-          {
-            uid: "q7",
-            globalNum: 7,
-            paperNum: "س٧٠",
-            text: "يترتب على زيادة الملوحة",
-            options: ["زيادة الكثافة"],
-            correct: 0
-          },
-          {
-            uid: "q8",
-            globalNum: 8,
-            paperNum: "س٧١",
-            text: "علاقة (نسبة كبيرة من المياه مالحة و غير صالحة للشرب) بجملة (حاول الانسان استغلال هذه المياه و ابتكار طرق لتحليتها) .......",
-            options: ["تعليل", "نتيجة", "تفسير"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 4,
-        shortTitle: "٤. تعليم الأطفال",
-        title: "القسم الرابع: قطعة تعليم الأطفال والاعتذار",
-        passage: "تعليم الأطفال بالمواقف الحياتية أفضل من تعليمهم بالتوبيخ الصوتي والنصح لان المواقف لا تنسى (الطفل الذي يتعلم بالنصيحة و التوبيخ قد ينسى ما يتعلمه اما الذي يتعلم بالأفعال يتعلم أفضل ) (طريقة النصح مع الأطفال لا تفيد لأن الأطفال يتعلموا من الرؤية والتقليد)\n\nإذا أخطأ شخص واعترف بخطئه واعتذر فعامله كأنه لم يفعل الخطأ ، الاعتذار ثقيل على النفس ولكنه ليس عيب",
-        questions: [
-          {
-            uid: "q9",
-            globalNum: 9,
-            paperNum: "س٨٤",
-            text: "طريقة النصيحة و التوبيخ :",
-            options: [
-              "الطريقه الامثل للتربية",
-              "غير مفيد للطفل ( لا تنفع ابد او تقريبا مضره دائما)",
-              "ليس الطريقة الامثل",
-              "قد تنفع مع بعض الأطفال"
-            ],
-            correct: 2
-          },
-          {
-            uid: "q10",
-            globalNum: 10,
-            paperNum: "س٥٨",
-            text: "أفضل طريقة لتعليم الأطفال // أفضل طريقة للتعامل مع الأطفال",
-            options: ["التكرار (الأقوال)", "الأفعال", "التشجيع", "التوجيه"],
-            correct: 1
-          },
-          {
-            uid: "q11",
-            globalNum: 11,
-            paperNum: "س٨٦",
-            text: "أي الاتي ضد صفات المعتذر // أي الآتي عكس ما ورد في النص // ابعد صفة عن المعترف بخطأه:",
-            options: ["البغض (الغفلة)", "الحقد", "التكبر", "الغضب"],
-            correct: 2
-          },
-          {
-            uid: "q12",
-            globalNum: 12,
-            paperNum: "س٨٧",
-            text: "الاعتذار يعتبر :",
-            options: ["خفيف على النفس ( سهل على النفس)", "ثقيل على النفس", "محبب للقلوب"],
-            correct: 1
-          },
-          {
-            uid: "q13",
-            globalNum: 13,
-            paperNum: "س٨٨",
-            text: "لقبول الاعتذار يجب ؟ // إذا أخطأ الشخص وعلم خطئه يجب عليه :",
-            options: ["الإقرار به"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 5,
-        shortTitle: "٥. التواضع والتكبر",
-        title: "القسم الخامس: قطعة التواضع والتكبر",
-        passage: "كثيراً ما يخطئ الناس في التفريق بين التواضع وصغر النفس، وبين الكبر وعلو الهمة، فيحسبون المتذلل المتملق الدنيء متواضعاً، ويسمون الرجل إذا رفع بنفسه عن الدنايا، وعرف حقيقة منزلته من المجتمع الإنساني متكبرا وما التواضع إلا الأدب، ولا الكبر إلا سوء الأدب؛ فالرجل الذي يلقاك متبسماً متهللاً، ويقبل عليك بوجهه، ويصغي إليك إذا حدثته، ويزورك مهنئاً ومعزياً ليس صغير النفس كما يظنون، بل هو عظيمها؛ لأنه وجد التواضع أليق بعظمة نفسه؛ فتواضع، والأدب أرفع لشأنه؛ فتأدب)",
-        questions: [
-          {
-            uid: "q14",
-            globalNum: 14,
-            paperNum: "س٩٣",
-            text: "أنسب عنوان للنص :",
-            options: ["الاعتزاز بالنفس", "المعادلة الظالمة"],
-            correct: 0
-          },
-          {
-            uid: "q15",
-            globalNum: 15,
-            paperNum: "س٩٤",
-            text: "الضمير في كلمة ( عظيمها ) يعود على :",
-            options: ["الرجل", "النفس"],
-            correct: 1
-          },
-          {
-            uid: "q16",
-            globalNum: 16,
-            paperNum: "س٩٥",
-            text: "عظم النفس يكون بـ :",
-            options: ["التكبر", "التواضع"],
-            correct: 1
-          },
-          {
-            uid: "q17",
-            globalNum: 17,
-            paperNum: "س٩٦",
-            text: "النفس تعظم بـ :",
-            options: ["التذلل", "الغنى", "التكبر", "التواضع"],
-            correct: 3
-          },
-          {
-            uid: "q18",
-            globalNum: 18,
-            paperNum: "س٩٧",
-            text: "معنى (الدنايا ) :",
-            options: ["الدعاوى", "الرشاوى", "الرزايا"],
-            correct: 2
-          },
-          {
-            uid: "q19",
-            globalNum: 19,
-            paperNum: "س٩٨",
-            text: "العلاقة بين (التكبر) و (علو النفس)",
-            options: ["ترادف", "تضاد", "امتزاج", "تخصيص"],
-            correct: 1
-          },
-          {
-            uid: "q20",
-            globalNum: 20,
-            paperNum: "س٩٩",
-            text: "العلاقة بين (الدنايا) و (الرزايا ) :",
-            options: ["تلازم", "تباين", "تضاد"],
-            correct: 0
-          },
-          {
-            uid: "q21",
-            globalNum: 21,
-            paperNum: "س١٠٠",
-            text: "علاقة (المتذلل) و (الدنئ) :",
-            options: ["تلازم"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 6,
-        shortTitle: "٦. سعيد والشركة",
-        title: "القسم السادس: قطعة سعيد والشركة",
-        passage: "قال سعيد : اشتريت بيت بمليون ريال بالتقسيط على ١٠ سنوات وبعد خمس سنوات ظهرت تصدعات وتشقق في الجدران لذا قمت بالمطالبة بفسخ العقد، لكن الشركة رفضت ذلك لأن التصدعات ظهرت بعد إتمام التعاقد فقد تكون بسبب أعمال البناء في المنازل المجاورة او بسبب التربة\n\nنص آخر:\nتعاقد سعيد مع شركة ليشتري منزل بمليون ريال بالتقسيط على ١٠ سنوات ، وبعد الاتفاق بينهم واتمام التعاقد . بعد خمس سنوات من التعاقد ظهرت تصدعات وتشقق في الجدران فذهب سعيد يطالب بفسخ العقد مع الشركة وذلك بحجة التصدعات وطلب منهم أن يعيدوا له أمواله ويأخذون البيت ، لكن الشركة رفضت ذلك لأن التصدعات ظهرت بعد إتمام التعاقد فقد تكون بسبب أعمال البناء في المنازل المجاورة",
-        questions: [
-          {
-            uid: "q22",
-            globalNum: 22,
-            paperNum: "س٥٦",
-            text: "سبب خلاف سعيد و شركه العقار يعود الي؟ // ما هو السبب الرئيسي للخلاف بين الشركة و سعيد؟",
-            options: [
-              "بسبب تصدع الجدران",
-              "سعيد يريد الاكتفاء بخمس سنين و يترك البيت",
-              "سعيد يريدعدم دفع مبلغ الخمس سنين و يترك البيت",
-              "يأخذ سعيد أمواله ويعيد لهم البيت"
-            ],
-            correct: 0
-          },
-          {
-            uid: "q23",
-            globalNum: 23,
-            paperNum: "س٥٧",
-            text: "سبب الخلاف بين سعيد والشركة",
-            options: ["تصدع الجدران", "المطالبة بفسخ العقد", "سعر البيت باهظ الثمن"],
-            correct: 0
-          },
-          {
-            uid: "q24",
-            globalNum: 24,
-            paperNum: "س٥٨",
-            text: "ماذا كان يريد سعيد؟",
-            options: [
-              "فسخ العقد",
-              "الاكتفاء بالمبلغ المدفوع و اخذ الشركة للعقار",
-              "اكتفاء الشركة بمبلغ الذي دفعه سعيد وأن يأخذ العقار",
-              "اصلاح الشركة للبيت"
-            ],
-            correct: 2,
-            note: "المعتمد في نموذج الإجابة (المربع الأحمر في الورقة): جـ) اكتفاء الشركة بمبلغ الذي دفعه سعيد وأن يأخذ العقار."
-          },
-          {
-            uid: "q25",
-            globalNum: 25,
-            paperNum: "س٥٩",
-            text: "علاقة جملة ( لأنه ..... ) بما بعدها",
-            options: ["تعليل", "تفصيل", "إجمال"],
-            correct: 0
-          },
-          {
-            uid: "q26",
-            globalNum: 26,
-            paperNum: "س٦٠",
-            text: "علاقة (بعد خمس سنوات ظهرت تصدع..) بما بعدها // (بعد خمس سنوات من التعاقد ظهر تصدع بالجدران. ولذا طالب سعيد بفسخ العقد ) علاقة ( بعد خمس سنوات من التعاقد .....) بما بعدها",
-            options: ["تعليل", "تفصيل", "اجمال", "نتيجة"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 7,
-        shortTitle: "٧. الفقير والغني",
-        title: "القسم السابع: قطعة الفقير والغني",
-        passage: "ليس من خلة يمدح بها الغني إلا ذمّ بها الفقير، فإن كان شجاعا قيل أهوج، وإن كان وقورًا قيل بليد، وإن كان لسنا قيل مهذارُ . واذا كان صموتا وصفوه بأنه عيّيًا .\n\nنص آخر:\nوَجدت الفقر رأس كل بلاء، وجالبا إلى صاحبه كل مقت، وهو معدن النميمة. ووجدت الرجل إذا افتقر اتّهَمَه من كان له مؤتمنًا وأساء به الظن من كان يظن فيه حسنًا: فإن أذنب غيره كان هو للتهمة موضعًا. وليس من خُلة هي للغني مَدح إلا وهي للفقر ذم، فإن كان شجاعا قيل: أهوج، وإن كان جوادًا سُمي مبذرًا، وإن كان حليمًا سمي ضعيفًا، وإن كان وقورًا سمي بليدًا، وإن كان مؤثرًا سمي مفسدًا، وإن كان لَسِنًا سمي مِهذارًا، وإن كان صموتًا سمي عَيِيًّا.",
-        questions: [
-          {
-            uid: "q27",
-            globalNum: 27,
-            paperNum: "س٩٨",
-            text: "ما معنى (خلة ) ؟",
-            options: ["حاجة", "فرجه", "خصلة (صفة)"],
-            correct: 2
-          },
-          {
-            uid: "q28",
-            globalNum: 28,
-            paperNum: "س٩٩",
-            text: "الجملة الأولى :",
-            options: ["تحذير", "استدراك", "سبب", "تبرير"],
-            correct: 2
-          },
-          {
-            uid: "q29",
-            globalNum: 29,
-            paperNum: "س١٠٠",
-            text: "على من يعود « لا يغضب » بالنص :",
-            options: ["حليما", "متسامحاً", "غير قوي", "متعجل"],
-            correct: 2
-          }
-        ]
-      },
-      {
-        id: 8,
-        shortTitle: "٨. المدينة المنورة",
-        title: "القسم الثامن: قطعة المدينة المنورة",
-        passage: "تنظّم الجامعة الإسلامية، «مهرجان الثقافات والشعوب» في نسخته الحادية عشرة (يقام منذ عقد) بمشاركة أكثر من ٨٨ جنسية من طلاب الجامعة، ويستمر لمدة ١٠ أيام.\nويعدّ المهرجان ظاهرة ثقافية فريدة تنظّمها الجامعة الإسلامية سنوياً، ويحظى بمشاركة واسعة من طلاب الجامعة من مختلف الجنسيات، يقدّمون خلاله أبرز ثقافات وتراث وأزياء وتقاليد بلدانهم من خلال أركان مخصصة في المعرض لكل دولة مشاركة، ويوفر المحفل فرصة للتعرّف على مختلف الدول وثقافات الشعوب تحت سقف واحد، ويسعى إلى تعزيز لغة الحوار وتنمية روح التعايش والتعارف، ونشر السلام والمحبة بين مختلف الشعوب والثقافات، وتنمية مبادئ العمل الجماعي بين المشاركين في إبراز ثقافاتهم. وهذا المهرجات يقام منذ عقد من الزمن",
-        questions: [
-          {
-            uid: "q30",
-            globalNum: 30,
-            paperNum: "س٨١",
-            text: "الفعالية كانت : // المهرجان يعتبر // يعد الملتقى :",
-            options: ["طلابية", "أكاديمية", "إدارية", "فردية"],
-            correct: 0
-          },
-          {
-            uid: "q31",
-            globalNum: 31,
-            paperNum: "س٨٢",
-            text: "عمر الفعالية: // منذ كم عام يقام هذا المهرجان // من متى و هذه الفعاليه موجوده؟",
-            options: ["١٠ سنوات", "٥ سنوات", "١٥ سنة", "٢٠ سنة"],
-            correct: 0
-          },
-          {
-            uid: "q32",
-            globalNum: 32,
-            paperNum: "س٨٣",
-            text: "عدد الدول المشاركة تقريبا: // كم دولة تشارك في المهرجان تقريبا // كم يبلغ عدد الدول او الجنسيات المشاركه تقريبا : // كان كم عدد البلدان المشاركه تقريبا",
-            options: ["سبعون", "ستين", "ثمانون", "تسعين"],
-            correct: 3
-          },
-          {
-            uid: "q33",
-            globalNum: 33,
-            paperNum: "س٨٤",
-            text: "أين يقام المهرجان : // كان الحفل يقام في // اقيمت الفعالية في :",
-            options: ["المنطقة الغربية", "المنطقة الشمالية", "المنطقة الجنوبية", "المنطقة الشرقية"],
-            correct: 0
-          },
-          {
-            uid: "q34",
-            globalNum: 34,
-            paperNum: "س٨٥",
-            text: "الفاعلية مرتبطة بالتراث // يعرض الملتقى التراث",
-            options: ["الانساني", "العمراني", "الصناعي", "الاقتصادي ( التكنولوجي )"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 9,
-        shortTitle: "٩. قطعة النحاس",
-        title: "القسم التاسع: قطعة النحاس",
-        passage: "النواقل عبارة عن مواد تسمح للتيار الكهربائي بالتدفق من خلالها ، المواد التي تمنع تدفق التيار الكهربائي تسمى عوازل . تستخدم مادة النحاس في النواقل لمرونة تشكيلها وقدرتها على توصيل الطاقة\n\nنص آخر:\nالنواقل هي المواد الموصلة للتيار الكهربائي، والعوازل هي مواد لا توصل التيار الكهربائي، والنحاس من المواد الموصلة للتيار الكهربائي، وهو من المواد المرنة التي يسهل تشكيلها",
-        questions: [
-          {
-            uid: "q35",
-            globalNum: 35,
-            paperNum: "س١٠٠",
-            text: "(تشكيلها) تعود على :",
-            options: ["النحاس", "الموصلة (الناقل)", "الكهرباء", "المرنة"],
-            correct: 0
-          }
-        ]
-      },
-      {
-        id: 10,
-        shortTitle: "١٠. رائحة الليمون",
-        title: "القسم العاشر: قطعة عن رائحة الليمون",
-        passage: "يُعد الليمون من المواد العضوية، فهو مفيد للجسم، وغني بفيتامين (ج)، ويساعد على تنقية الدم، والتخلص من السموم، ومحاربة الأمراض. كما أنه يقوي جهاز المناعة في جسم الإنسان، ومفيد لمرضى القلب؛ لغناه بالبوتاسيوم، ويُعد الليمون أحد المهدئات الطبيعية للأعصاب، فضلاً عن وجود دراسات تؤكد أن مجرد شمّ رائحته ترفع من معنويات الشخص.",
-        questions: [
-          {
-            uid: "q36",
-            globalNum: 36,
-            paperNum: "س٥٦",
-            text: "العنوان الأنسب للنص:",
-            options: [
-              "أثر بعض الأغذية على الصحة",
-              "حاجة الجسم للفيتامينات",
-              "المهدئات الطبيعية للأعصاب",
-              "محاربة الأمراض"
-            ],
-            correct: 0
-          },
-          {
-            uid: "q37",
-            globalNum: 37,
-            paperNum: "س٥٧",
-            text: "الضمير الهاء في (لغناه) يقصد به :",
-            options: ["جهاز", "الليمون", "جسم", "القلب"],
-            correct: 1
-          },
-          {
-            uid: "q38",
-            globalNum: 38,
-            paperNum: "س٥٨",
-            text: "حسب النص ، العلاقة بين شم الليمون وارتفاع المعنويات ، علاقة :",
-            options: ["تمثيلية", "توكيدية", "سببية", "علاجية"],
-            correct: 2
-          },
-          {
-            uid: "q39",
-            globalNum: 39,
-            paperNum: "س٥٩",
-            text: "ما علاقة ( تناول الليمون) بـ ( النشاط )",
-            options: ["تأكيد", "تعليل", "استدراك", "نتيجة"],
-            correct: 1
-          },
-          {
-            uid: "q40",
-            globalNum: 40,
-            paperNum: "س٦٠",
-            text: "فوائد الليمون بشكل عام :",
-            options: ["السلامة من الأمراض", "أنه غني بالفيتامينات", "يقي الجسم من السموم", "صحة القلب"],
-            correct: 0
-          },
-          {
-            uid: "q41",
-            globalNum: 41,
-            paperNum: "س٦١",
-            text: "فائدة الليمون من عموم النص :",
-            options: ["يحتوي على فيتامينات", "يزيد الدم", "يقلل السموم", "المحافظة على الصحة"],
-            correct: 3
-          },
-          {
-            uid: "q42",
-            globalNum: 42,
-            paperNum: "س٦٢",
-            text: "علاقة (كما أنه يقوي المناعة ) بما قبلها :",
-            options: ["تبرير", "توكيد", "إضافة", "تعليل"],
-            correct: 2
-          },
-          {
-            uid: "q43",
-            globalNum: 43,
-            paperNum: "س٦٣",
-            text: "يفهم من النص أن قوة المناعة تخضع .......",
-            options: ["لطبيعة الغذاء", "لهدوء الاعصاب", "لغنى بالفيتامينات", "لصحة القلب"],
-            correct: 2
-          },
-          {
-            uid: "q44",
-            globalNum: 44,
-            paperNum: "س٦٤",
-            text: "علاقة (لغناه بالبوتاسيوم ...) بما قبلها",
-            options: ["تعليل (سبب)"],
-            correct: 0
-          },
-          {
-            uid: "q45",
-            globalNum: 45,
-            paperNum: "س٦٥",
-            text: "جملة ( فضلاً عن وجود دراسات تؤكد أن مجرد شمّ رائحته ترفع من معنويات الشخص) تعتبر ........... // (واثبتت دراسات أن الليمون يهدئ من الاعصاب ) تدل على انها.............. عبارة ( الليمون عند استنشاقه يشعر الإنسان بـ ..... ) تدل على : // عبارة (شم الليمون يرفع المعنويات .. ) تعتبر",
-            options: ["رأي", "برهانًا", "نظريةً", "حقيقة"],
-            correct: 2
-          }
-        ]
-      }
-    ];
-
-    const totalQuestions = quizData.reduce((acc, s) => acc + s.questions.length, 0);
-    const arabicLetters = ['أ', 'ب', 'جـ', 'د'];
-
-    // Application State
-    let state = {
-      currentSectionIndex: 0,
-      quizMode: 'instant', // 'instant' | 'exam'
-      viewAll: false,
-      userAnswers: {}, // { [uid]: optionIndex }
-      isSubmitted: false,
-      reviewFilter: 'all' // 'all' | 'wrong'
-    };
-
-    // Load saved state from localStorage
-    function loadSavedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-        }
-      } catch (e) {
-        console.warn("Unable to read from localStorage", e);
-      }
-    }
-
-    // Save current state to localStorage
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Unable to write to localStorage", e);
-      }
-    }
-
-    // Initialize UI
-    function initApp() {
-      loadSavedState();
-      document.getElementById('total-count').textContent = totalQuestions;
-      syncModeButtons();
-      syncViewAllButton();
-      updateProgress();
-      renderTabs();
-
-      if (state.isSubmitted) {
-        showResultsScreen();
-      } else {
-        renderQuizSections();
-      }
-    }
-
-    function syncModeButtons() {
-      const instantBtn = document.getElementById('mode-instant');
-      const examBtn = document.getElementById('mode-exam');
-      if (state.quizMode === 'instant') {
-        instantBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition-all bg-softRose-600 text-white shadow-2xs";
-        examBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-warmBeige-700 hover:text-warmBeige-900 transition-all";
-      } else {
-        examBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition-all bg-softRose-600 text-white shadow-2xs";
-        instantBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-warmBeige-700 hover:text-warmBeige-900 transition-all";
-      }
-    }
-
-    function syncViewAllButton() {
-      const btn = document.getElementById('toggle-view-btn');
-      const navGroup = document.getElementById('nav-buttons-group');
-      if (state.viewAll) {
-        btn.textContent = "عرض قطعة واحدة";
-        btn.className = "px-3 py-2 rounded-xl text-xs font-bold border border-softRose-300 bg-softRose-50 text-softRose-800 hover:bg-softRose-100 transition-all";
-        if (navGroup) navGroup.classList.add('hidden');
-      } else {
-        btn.textContent = "عرض الكل دفعة واحدة";
-        btn.className = "px-3 py-2 rounded-xl text-xs font-bold border border-warmBeige-300 bg-white text-warmBeige-800 hover:bg-warmBeige-100 transition-all";
-        if (navGroup) navGroup.classList.remove('hidden');
-      }
-    }
-
-    function setQuizMode(mode) {
-      state.quizMode = mode;
-      saveState();
-      syncModeButtons();
-      showToast(mode === 'instant' ? "تم تفعيل التصحيح الفوري أثناء الحل" : "تم تفعيل وضع الاختبار النهائي (التصحيح بعد التسليم)");
-      if (!state.isSubmitted) {
-        renderQuizSections();
-      }
-    }
-
-    function toggleViewAll() {
-      state.viewAll = !state.viewAll;
-      saveState();
-      syncViewAllButton();
-      if (state.isSubmitted) {
-        state.isSubmitted = false;
-        document.getElementById('results-screen').classList.add('hidden');
-        document.getElementById('quiz-screen').classList.remove('hidden');
-      }
-      renderTabs();
-      renderQuizSections();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Render Horizontal Section Tabs
-    function renderTabs() {
-      const tabsContainer = document.getElementById('section-tabs');
-      tabsContainer.innerHTML = '';
-
-      quizData.forEach((sec, idx) => {
-        const answeredCount = sec.questions.filter(q => state.userAnswers[q.uid] !== undefined).length;
-        const isComplete = answeredCount === sec.questions.length;
-        const isActive = !state.viewAll && idx === state.currentSectionIndex && !state.isSubmitted;
-
-        const btn = document.createElement('button');
-        btn.onclick = () => {
-          state.isSubmitted = false;
-          state.viewAll = false;
-          state.currentSectionIndex = idx;
-          saveState();
-          syncViewAllButton();
-          document.getElementById('results-screen').classList.add('hidden');
-          document.getElementById('quiz-screen').classList.remove('hidden');
-          renderTabs();
-          renderQuizSections();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        let cls = "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ";
-        if (isActive) {
-          cls += "bg-softRose-600 text-white border-softRose-600 shadow-2xs";
-        } else if (isComplete) {
-          cls += "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100";
-        } else {
-          cls += "bg-white text-warmBeige-800 border-warmBeige-200 hover:bg-warmBeige-50";
-        }
-
-        btn.className = cls;
-        btn.innerHTML = `
-          <span>${sec.shortTitle}</span>
-          <span class="px-1.5 py-0.2 rounded-md text-[11px] ${isActive ? 'bg-white/20 text-white' : 'bg-warmBeige-100 text-warmBeige-700'}">
-            ${answeredCount}/${sec.questions.length}
-          </span>
-        `;
-        tabsContainer.appendChild(btn);
-      });
-    }
-
-    // Render Either Single Section or All 10 Sections
-    function renderQuizSections() {
-      const wrapper = document.getElementById('sections-wrapper');
-      const sectionsToRender = state.viewAll ? quizData : [quizData[state.currentSectionIndex]];
-
-      wrapper.innerHTML = sectionsToRender.map(sec => {
-        const answeredInSec = sec.questions.filter(q => state.userAnswers[q.uid] !== undefined).length;
-
-        const questionsHtml = sec.questions.map(q => {
-          const selectedOpt = state.userAnswers[q.uid];
-          const hasAnswered = selectedOpt !== undefined;
-          const showFeedback = state.quizMode === 'instant' && hasAnswered;
-
-          const optionsHtml = q.options.map((opt, optIdx) => {
-            const isSelected = selectedOpt === optIdx;
-            const isCorrect = q.correct === optIdx;
-
-            let btnStyle = "border-warmBeige-200 bg-warmBeige-50/60 hover:bg-warmBeige-100 text-warmBeige-900";
-            let badgeStyle = "bg-white border-warmBeige-300 text-warmBeige-700";
-            let statusIcon = "";
-
-            if (showFeedback) {
-              if (isCorrect) {
-                btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-500";
-                badgeStyle = "bg-emerald-600 border-emerald-600 text-white";
-                statusIcon = `<span class="mr-auto text-emerald-700 font-extrabold text-xs sm:text-sm shrink-0">✓ صحيح</span>`;
-              } else if (isSelected && !isCorrect) {
-                btnStyle = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-500";
-                badgeStyle = "bg-rose-600 border-rose-600 text-white";
-                statusIcon = `<span class="mr-auto text-rose-700 font-extrabold text-xs sm:text-sm shrink-0">✕ خطأ</span>`;
-              } else {
-                btnStyle = "border-warmBeige-200 bg-white opacity-70 text-warmBeige-700";
-              }
-            } else if (isSelected) {
-              btnStyle = "border-softRose-500 bg-softRose-50 text-softRose-900 font-bold ring-1 ring-softRose-500";
-              badgeStyle = "bg-softRose-600 border-softRose-600 text-white";
-            }
-
-            return `
-              <button
-                type="button"
-                onclick="selectAnswer('${q.uid}', ${optIdx})"
-                class="w-full text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 ${btnStyle}"
-              >
-                <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-extrabold ${badgeStyle}">
-                  ${arabicLetters[optIdx] || (optIdx + 1)}
-                </span>
-                <span class="text-sm sm:text-base leading-snug">${opt}</span>
-                ${statusIcon}
-              </button>
-            `;
-          }).join('');
-
-          const noteHtml = (showFeedback && q.note)
-            ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed">
-                 <strong>توضيح:</strong> ${q.note}
-               </div>`
-            : '';
-
-          return `
-            <div class="bg-white rounded-2xl border border-warmBeige-200 p-5 shadow-2xs transition-all">
-              <div class="flex items-start gap-2.5 mb-4">
-                <span class="px-2.5 py-1 rounded-lg bg-softRose-50 border border-softRose-200 text-softRose-800 font-extrabold text-xs shrink-0">
-                  س ${q.globalNum} (${q.paperNum})
-                </span>
-                <h3 class="text-base sm:text-lg font-bold text-warmBeige-900 leading-relaxed">
-                  ${q.text}
-                </h3>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                ${optionsHtml}
-              </div>
-              ${noteHtml}
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="space-y-4">
-            <!-- Passage Card -->
-            <div class="bg-white rounded-2xl border border-warmBeige-200 shadow-xs overflow-hidden">
-              <div class="bg-warmBeige-100 px-5 py-3.5 border-b border-warmBeige-200 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-softRose-600 text-white text-xs font-bold mb-1">
-                    القطعة ${sec.id} من ${quizData.length}
-                  </span>
-                  <h2 class="text-lg sm:text-xl font-extrabold text-warmBeige-900">${sec.title}</h2>
-                </div>
-                <div class="text-xs font-bold text-warmBeige-800 bg-white px-3 py-1.5 rounded-lg border border-warmBeige-200">
-                  المجاب في القسم: <span class="text-softRose-700">${answeredInSec} / ${sec.questions.length}</span>
-                </div>
-              </div>
-              <div class="p-5 sm:p-6 bg-warmBeige-50/70">
-                <div class="bg-white rounded-xl p-4 sm:p-5 border border-warmBeige-200">
-                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-softRose-50 text-softRose-800 border border-softRose-200 text-xs font-bold mb-2.5">
-                    نص القطعة
-                  </div>
-                  <div class="passage-text text-base sm:text-lg text-warmBeige-900 whitespace-pre-line font-medium">
-                    ${sec.passage}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section Questions -->
-            <div class="space-y-4">
-              ${questionsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // Update Prev/Next button states
-      if (!state.viewAll) {
-        document.getElementById('prev-section-btn').disabled = state.currentSectionIndex === 0;
-        document.getElementById('next-section-btn').disabled = state.currentSectionIndex === quizData.length - 1;
-      }
-    }
-
-    function selectAnswer(uid, optionIndex) {
-      state.userAnswers[uid] = optionIndex;
-      saveState();
-      updateProgress();
-      renderTabs();
-      renderQuizSections();
-    }
-
-    function changeSection(delta) {
-      const nextIndex = state.currentSectionIndex + delta;
-      if (nextIndex >= 0 && nextIndex < quizData.length) {
-        state.currentSectionIndex = nextIndex;
-        saveState();
-        renderTabs();
-        renderQuizSections();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function updateProgress() {
-      const answeredCount = Object.keys(state.userAnswers).length;
-      const percent = Math.round((answeredCount / totalQuestions) * 100);
-      document.getElementById('answered-count').textContent = answeredCount;
-      document.getElementById('progress-percent').textContent = `${percent}%`;
-      document.getElementById('progress-bar').style.width = `${percent}%`;
-    }
-
-    function submitQuiz() {
-      state.isSubmitted = true;
-      saveState();
-      showResultsScreen();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function showResultsScreen() {
-      let correctCount = 0;
-      let wrongCount = 0;
-      let unansweredCount = 0;
-
-      const breakdownHtml = quizData.map(sec => {
-        let secCorrect = 0;
-        sec.questions.forEach(q => {
-          const ans = state.userAnswers[q.uid];
-          if (ans === undefined) {
-            unansweredCount++;
-          } else if (ans === q.correct) {
-            correctCount++;
-            secCorrect++;
-          } else {
-            wrongCount++;
-          }
-        });
-
-        const isFull = secCorrect === sec.questions.length;
-        return `
-          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-warmBeige-200">
-            <span class="font-bold text-warmBeige-800 truncate">${sec.shortTitle}</span>
-            <span class="font-extrabold px-2 py-0.5 rounded-md ${isFull ? 'bg-emerald-50 text-emerald-700' : 'bg-warmBeige-100 text-warmBeige-800'}">
-              ${secCorrect} / ${sec.questions.length}
-            </span>
-          </div>
-        `;
-      }).join('');
-
-      const percentage = Math.round((correctCount / totalQuestions) * 100);
-
-      document.getElementById('score-percentage').textContent = `${percentage}%`;
-      document.getElementById('stat-total').textContent = totalQuestions;
-      document.getElementById('stat-correct').textContent = correctCount;
-      document.getElementById('stat-wrong').textContent = wrongCount;
-      document.getElementById('stat-unanswered').textContent = unansweredCount;
-      document.getElementById('wrong-filter-count').textContent = wrongCount + unansweredCount;
-      document.getElementById('section-breakdown').innerHTML = breakdownHtml;
-
-      let msg = "";
-      if (percentage >= 90) msg = "ممتاز جداً! أداء متفوق وإتقان رائع لجميع القطع.";
-      else if (percentage >= 75) msg = "جيد جداً! مستوى متميز مع بعض النقاط البسيطة للمراجعة.";
-      else if (percentage >= 50) msg = "جيد، يمكنك تصفية الأخطاء أدناه لمراجعتها وتثبيت الإجابات.";
-      else msg = "تحتاج إلى مزيد من التدريب، راجع القطع والإجابات الصحيحة أدناه.";
-
-      document.getElementById('score-message').textContent = msg;
-
-      document.getElementById('quiz-screen').classList.add('hidden');
-      document.getElementById('results-screen').classList.remove('hidden');
-      renderTabs();
-      setReviewFilter(state.reviewFilter || 'all');
-    }
-
-    function setReviewFilter(filter) {
-      state.reviewFilter = filter;
-      saveState();
-
-      const allBtn = document.getElementById('filter-all');
-      const wrongBtn = document.getElementById('filter-wrong');
-
-      if (filter === 'all') {
-        allBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-softRose-600 text-white shadow-xs transition";
-        wrongBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition";
-      } else {
-        wrongBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 text-white shadow-xs transition";
-        allBtn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-warmBeige-100 text-warmBeige-800 border border-warmBeige-300 hover:bg-warmBeige-200 transition";
-      }
-
-      renderReviewList();
-    }
-
-    function renderReviewList() {
-      const container = document.getElementById('review-container');
-      let html = '';
-
-      quizData.forEach(sec => {
-        const filteredQuestions = sec.questions.filter(q => {
-          if (state.reviewFilter === 'all') return true;
-          const ans = state.userAnswers[q.uid];
-          return ans === undefined || ans !== q.correct;
-        });
-
-        if (filteredQuestions.length === 0) return;
-
-        const questionsHtml = filteredQuestions.map(q => {
-          const userAns = state.userAnswers[q.uid];
-          const isUnanswered = userAns === undefined;
-          const isRight = userAns === q.correct;
-
-          let statusBadge = '';
-          if (isUnanswered) {
-            statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">لم تتم الإجابة</span>`;
-          } else if (isRight) {
-            statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">إجابة صحيحة ✓</span>`;
-          } else {
-            statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">إجابة خاطئة ✕</span>`;
-          }
-
-          const optionsHtml = q.options.map((opt, idx) => {
-            const isCorrectOpt = idx === q.correct;
-            const isUserOpt = idx === userAns;
-
-            let optClass = "border-warmBeige-200 bg-warmBeige-50/50 text-warmBeige-700";
-            let label = "";
-
-            if (isCorrectOpt) {
-              optClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
-              label = `<span class="mr-auto text-xs font-extrabold text-emerald-700 shrink-0">الإجابة الصحيحة</span>`;
-            } else if (isUserOpt && !isCorrectOpt) {
-              optClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold";
-              label = `<span class="mr-auto text-xs font-extrabold text-rose-700 shrink-0">إجابتك</span>`;
-            }
-
-            return `
-              <div class="p-3 rounded-xl border flex items-center gap-2.5 text-sm ${optClass}">
-                <span class="w-6 h-6 rounded-md bg-white border border-current/20 flex items-center justify-center text-xs font-bold shrink-0">
-                  ${arabicLetters[idx] || (idx + 1)}
-                </span>
-                <span>${opt}</span>
-                ${label}
-              </div>
-            `;
-          }).join('');
-
-          const noteHtml = q.note
-            ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
-                 <strong>ملاحظة التصحيح:</strong> ${q.note}
-               </div>`
-            : '';
-
-          return `
-            <div class="bg-white rounded-xl border border-warmBeige-200 p-4 sm:p-5 space-y-3 print-break">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                  <span class="px-2.5 py-0.5 rounded-md bg-softRose-50 border border-softRose-200 text-softRose-800 font-bold text-xs shrink-0">
-                    س ${q.globalNum} (${q.paperNum})
-                  </span>
-                  <h4 class="font-bold text-warmBeige-900 text-base">${q.text}</h4>
-                </div>
-                ${statusBadge}
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                ${optionsHtml}
-              </div>
-              ${noteHtml}
-            </div>
-          `;
-        }).join('');
-
-        html += `
-          <div class="bg-warmBeige-100/70 rounded-2xl border border-warmBeige-200 p-4 sm:p-6 space-y-4">
-            <h3 class="text-lg font-extrabold text-warmBeige-900 border-b border-warmBeige-200 pb-2.5">${sec.title}</h3>
-            <div class="space-y-3">
-              ${questionsHtml}
-            </div>
-          </div>
-        `;
-      });
-
-      if (!html) {
-        html = `
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center">
-            <p class="text-lg font-extrabold text-emerald-800">ممتاز! لا توجد أي أخطاء لعرضها، جميع إجاباتك صحيحة.</p>
-          </div>
-        `;
-      }
-
-      container.innerHTML = html;
-    }
-
-    function confirmResetModal() {
-      const modal = document.getElementById('reset-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResetModal() {
-      const modal = document.getElementById('reset-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function resetQuiz() {
-      state.userAnswers = {};
-      state.isSubmitted = false;
-      state.currentSectionIndex = 0;
-      state.reviewFilter = 'all';
-      saveState();
-
-      closeResetModal();
-      document.getElementById('results-screen').classList.add('hidden');
-      document.getElementById('quiz-screen').classList.remove('hidden');
-      updateProgress();
-      renderTabs();
-      renderQuizSections();
-      showToast("تم مسح الإجابات وإعادة الاختبار من البداية");
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
-    window.onload = initApp;
-  </script>
-</body>
-</html>
-```
+        id: "p21-anaconda-madh",
+        title: "1. أفعى الأناكوندا والمدح والمزح",
+        passages: [
+          "(٢) أفعى الأناكوندا\nأفعى الأناكوندا أضخم وأثقل الأفاعي (هي الأكبر حجماً وبالتالي هي الأثقل وزنا ) (انها اثقل واطول افعى بين الأفاعي ) ، و هي نوعين نوع أصفر ونوع أخضر و تعيش قرب الأنهار والشواطئ تنصب مكامنها حتى تصطاد الفرائس اللي تتغذى عليها . أفعى
+ 
