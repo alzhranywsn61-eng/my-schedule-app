@@ -3,254 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار استيعاب المقروء التفاعلي — الدفعة الثالثة</title>
+  <title>اختبار استيعاب المقروء — النسخة الجديدة</title>
   <style>
-    :root {
-      --bg: #fbf6f2;
-      --surface: #ffffff;
-      --surface-soft: #fdf2f4;
-      --text: #2c2426;
-      --muted: #6d5e62;
-      --border: #ecd9de;
-      --accent: #c96b84;
-      --accent-dark: #a64d66;
-      --accent-soft: #fce8ee;
-      --ok-bg: #eaf7ee;
-      --ok-border: #2e8b57;
-      --ok-text: #1b5e38;
-      --bad-bg: #fdecec;
-      --bad-border: #c93b3b;
-      --bad-text: #8f1d1d;
-      --shadow: 0 8px 24px rgba(92, 54, 65, 0.06);
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
-      background: linear-gradient(180deg, #fdf8f5 0%, var(--bg) 100%);
-      color: var(--text);
+      padding: 16px;
+      font-family: "Tajawal", "Cairo", Tahoma, Arial, sans-serif;
+      background-color: #f9f4f0;
+      color: #262022;
       line-height: 1.8;
     }
-
-    .container {
-      max-width: 980px;
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
     }
-
-    header.hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow);
+    .top-box {
+      background: #ffffff;
+      border: 1px solid #e7d4da;
+      border-radius: 14px;
+      padding: 18px;
       margin-bottom: 16px;
     }
-
-    .hero-top {
+    .top-box h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      color: #9e4762;
+    }
+    .score-strip {
+      background: #fff0f4;
+      border: 1px solid #e7c2ce;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      font-weight: bold;
     }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    h1 {
-      margin: 4px 0 6px;
-      font-size: 1.5rem;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .control-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .segmented {
-      display: flex;
-      background: var(--surface-soft);
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .segmented button {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .segmented button.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    select.section-select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .progress-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-    }
-
-    .progress-meta {
+    .nav-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 18px;
     }
-
-    .progress-bar-wrap {
-      height: 10px;
-      background: var(--accent-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #e38ca3);
-      transition: width 0.25s ease;
-    }
-
-    .passage-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .passage-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .passage-title {
-      margin: 0;
-      font-size: 1.2rem;
-      color: var(--accent-dark);
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 8px 14px;
+    .sec-btn {
+      background: #ffffff;
+      border: 1px solid #dfb9c5;
+      color: #5a2b3a;
+      padding: 8px 12px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: bold;
       cursor: pointer;
     }
-
-    .btn-secondary:hover:not(:disabled) { background: var(--accent-soft); }
-    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .passage-box {
-      background: #fff9fa;
-      border-right: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 0.98rem;
+    .sec-btn.active {
+      background: #b85372;
+      color: #ffffff;
+      border-color: #b85372;
     }
-
-    .passage-box.collapsed { display: none; }
-
-    .passage-sub {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 2px 9px;
-      border-radius: 8px;
-      margin: 8px 0 4px;
-    }
-
-    .question-item {
-      border: 1px solid var(--border);
+    .section-card {
+      background: #ffffff;
+      border: 1px solid #e7d4da;
       border-radius: 14px;
-      padding: 15px;
-      margin-bottom: 14px;
-      background: #fff;
+      padding: 18px;
+      margin-bottom: 20px;
     }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: #9e4762;
+      border-bottom: 1px solid #f2e2e7;
+      padding-bottom: 8px;
+    }
+    .passage-text {
+      background: #fdf7f9;
+      border-right: 4px solid #b85372;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .passage-label {
+      font-weight: bold;
+      color: #9e4762;
+      margin-top: 8px;
+      display: block;
+    }
+    .q-box {
+      border: 1px solid #ebd9df;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+    .q-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: #fcf9fa;
+      border: 1px solid #dcc4cc;
+      color: #262022;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .choice-btn:hover {
+      background: #f9eaf0;
+      border-color: #b85372;
+    }
+    .choice-btn.is-right {
+      background: #dff3e6;
+      border-color: #267a48;
+      color: #154e2c;
+      font-weight: bold;
+    }
+    .choice-btn.is-wrong {
+      background: #fbe1e1;
+      border-color: #b83232;
+      color: #7d1717;
+      font-weight: bold;
+    }
+    .ans-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      display: none;
+    }
+    .ans-note.ok {
+      display: block;
+      background: #dff3e6;
+      color: #154e2c;
+    }
+    .ans-note.bad {
+      display: block;
+      background: #fbe1e1;
+      color: #7d1717;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .main-btn {
+      background: #b85372;
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .main-btn.alt {
+      background: #efe3e7;
+      color: #4a2330;
+    }
+    .summary-box {
+      display: none;
+      margin-top: 18px;
+      background: #ffffff;
+      border: 2px solid #b85372;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .summary-box.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-box">
+      <h1>اختبار استيعاب المقروء التفاعلي</h1>
+      <div>جميع القطع العشر والأسئلة الـ 58 كاملة مع تصحيح فوري عند الضغط على الخيار.</div>
+    </div>
 
-    .question-item.correct
- 
+    <div class="score-strip">
+      <span id="answeredCounter">المجاب عليها: 0 / 58</span>
+      <span id="scoreCounter">الدرجة: 0 / 58</span>
+      <span id="percentCounter">النسبة: 0%</span>
+    </div>
+
+    <div class="nav-bar" id="sectionTabs"></div>
+
+    <div id="questionsArea"></div>
+
+    <div class="action-row">
+      <button type="button" class="main-btn" id="finishBtn">عرض النتيجة النهائية</button>
+      <button type="button" class="main-btn alt" id="showAllSecBtn">عرض جميع الأقسام</button>
+      <button type="button" class="main-btn alt" id="clearAllBtn">مسح الإجابات</button>
+    </div>
+
+    <div class="summary-box" id="summaryBox"></div>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: "s1",
+        name: "1. الأناكوندا والمدح والمزح",
+        texts: [
+          { label: "قطعة (٢): أفعى الأناكوندا", body: "تُعدّ أفعى الأناكوندا من أضخم الأفاعي وأثقلها وزناً وحجماً، وهي من أكبر وأطول الأفاعي، وتضم نوعين: نوعاً أصفر ونوعاً أخضر (وهو الأكبر إطلاقاً). تعيش بالقرب من الأنهار والشواطئ وتنصب مكامنها لاصطياد فرائسها، وتلد صغارها بطول يبلغ نحو 700 مليمتر." },
+          { label: "قطعة (٣): المدح والمزح", body: "يربط النص بين الصدوق والمزح وبين الكذوب والمدح؛ فمدح الصدوق قد يشوبه الكذب، بينما مزاح الكذوب قد يظهر فيه الصدق، إذ يكشف أسلوب المزاح ما في نفوس الناس." }
+        ],
+        qs: [
+          { id: "q1", n: "٦٦", q: "ما العنوان المناسب للنص؟", opts: ["عملاقة الافاعي", "الأفاعي(عالم الثعابين) (أنواع الأفاعي )", "الأمازون", "الافتراس"], ans: 0, why: "يبرز النص ضخامة الأناكوندا ووزنها وحجمها." },
+          { id: "q2", n: "٦٧", q: "العلاقة بين أضخم وأثقل ؟ //العلاقة بين ( كبر حجمها ) و ( زيادة وزنها ) :", opts: ["سبب ونتيجة", "من العموم إلى الخصوص", "تشابه (تضاد)", "تجاوز"], ans: 1, why: "تخصيص دلالة الثقل والوزن بعد سعة وضخامة الحجم." },
+          { id: "q3", n: "٦٨", q: "حجم صغير الأفعى يساوي : .......// طول الأفعى ( ٧٠٠ ) ملي أي أنها تساوي :", opts: ["٧٠٠ سم", "٧٠ سم", "٧٠ ملي", "٧٠ إنش"], ans: 1, why: "700 ملم تساوي 70 سم." },
+          { id: "q4", n: "٦٩", q: "ما معنى مكامنها؟", opts: ["مكائنها", "تكاملها", "مكانئها", "أماكنها"], ans: 3, why: "المكامن هي أماكن الترقب والاختباء." },
+          { id: "q5", n: "٧٠", q: "(على الاطلاق ) تفيد // (على الاطلاق ) تفيد في النص على", opts: ["الأكبر في الأمازون", "العموم", "الانطلاق", "التسليم"], ans: 1, why: "تفيد العموم والشمول." },
+          { id: "q6", n: "٧١", q: "يفهم من النص ان الكذوب(الكذاب):", opts: ["قليل المزاح", "يحب المزاح"], ans: 1, why: "يربط النص بين المزاح والكذوب في إظهار ما في القلوب." },
+          { id: "q7", n: "٧٢", q: "يفهم من عموم النص :", opts: ["ظواهر الناس دليل على بواطنهم", "بواطن الناس دليل على ظواهرهم (طباع الناس دليل على ظواهرهم )", "بواطن الناس خير من ظواهرها", "ظواهر الناس خير من بواطنها"], ans: 0, why: "الظواهر الدالة على المزاح والأقوال تكشف بواطن الناس." },
+          { id: "q8", n: "٧٢", q: "يفهم من النص", opts: ["ظواهر الأمور دليل على بواطنها", "بواطن الأمور دليل على ظواهرها", "بواطن الأمور خير من ظواهرها", "ظواهر الأمور خير من بواطنها"], ans: 0, why: "ظواهر الأمور تعكس بواطنها." },
+          { id: "q9", n: "٧٤", q: "أسلوب النص يستخدم :", opts: ["التضاد", "التناظر(التشابه)"], ans: 1, why: "يقابل النص بين حالتين متناظرتين." },
+          { id: "q10", n: "٧٥", q: "النص يعتبر :", opts: ["حكمة", "مثل"], ans: 0, why: "عبارة جامعة لمعنى حياتي تُعد حكمة." },
+          { id: "q11", n: "٧٦", q: "النص يحث على ://هذا النص يفيد :", opts: ["المدح", "التيقظ (اليقظة)", "المجاملة", "المزاح"], ans: 1, why: "يدعو النص إلى اليقظة والانتباه." }
+        ]
+      },
+      {
+        id: "s2",
+        name: "2. صناعة الورق وأصغرا المرء",
+        texts: [
+          { label: "قطعة (٥): صناعة الورق", body: "يُصنع الورق أساساً من ألياف الخشب واللب، كما يُعاد تدوير الورق المستعمل وتصنيعه من جديد بخلط الألياف بالماء وتمريرها عبر غربال دقيق لتتشابك وتكوّن صفيحة رقيقة متماسكة بعد التجفيف، مما يحافظ على البيئة ويوفر الموارد." },
+          { label: "قطعة (٦): أصغرا المرء", body: "يُقاس المرء بقلبه ولسانه، فالرجال لا يُقاسون بالمكاييل المادية بل بقدرهم وقيمتهم، وأثر الكلمة الجارحة قد يكون أشد إيلاماً من الجرح الجسدي." }
+        ],
+        qs: [
+          { id: "q12", n: "١٥", q: "( هو) يعود على : // الضمير في ( اعادة استخدامه ) تعود على", opts: ["الورق", "المسترد", "الخشب", "تدويره"], ans: 0, why: "الضمير يعود على الورق." },
+          { id: "q13", n: "١٦", q: "معنى كلمة (المسترد ) :", opts: ["المستبدل", "المستخدم", "التالف"], ans: 1, why: "المسترد هو الورق المستخدم الذي يُعاد تدويره." },
+          { id: "q14", n: "١٧", q: "أي من الآتي لا يشارك ( اللب ) في المعنى :", opts: ["جمالي", "ثانوي", "أساسي", "جوهري"], ans: 1, why: "ثانوي يختلف عن الأساسي والجوهري." },
+          { id: "q15", n: "١٨", q: "أنسب عنوان للنص :", opts: ["صناعة الورق", "حماية البيئة", "استخدامات الورق", "إعادة تدوير الورق"], ans: 0, why: "يتناول النص صناعة الورق وتدويره." },
+          { id: "q16", n: "١٩", q: "نستفيد من القطعة// يهدف النص إلى :", opts: ["إعادة التدوير صديقة البيئة", "طريقة صناعة الورق", "استخدامات الخشب", "المحافظة على البيئة"], ans: 0, why: "يبرز النص أهمية إعادة التدوير للبيئة." },
+          { id: "q17", n: "٧٠", q: "نفهم من النص أن التدوير يعتبر :", opts: ["مصدر للدخل", "مكوناً أساسياً لصناعة الورق", "حفاظ على البيئة"], ans: 1, why: "أصبح جزءاً أساسياً في صناعة الورق." },
+          { id: "q18", n: "٧١", q: "لُقب قلبه ولسانه بأصغريه....", opts: ["لخطرهما", "لقوتهما", "لحجمهما", "لسعرهما"], ans: 2, why: "وُصفا بذلك لصغر حجمهما مقارنة ببقية الجسد." },
+          { id: "q19", n: "٢٧", q: "( يُكالون ) تعني", opts: ["يغضبون", "يُقاسون", "ينقلبون", "يزيدون"], ans: 1, why: "لا يُقاسون بالمكيال." },
+          { id: "q20", n: "٧٢", q: "الجملة التي تصف النص ...............", opts: ["لسان الفتى نصف وفؤاده نصف", "إنما الأمم بأخلاقها", "الصغائر بمرور الزمن تصير كبائر", "الكتب بساتين العقلاء"], ans: 0, why: "النص يركز على الفؤاد واللسان." },
+          { id: "q21", n: "٧٤", q: "يمكن أن نبدأ النص بـ ..........", opts: ["إنما( إن )", "متى", "حين", "منذ"], ans: 0, why: "إنما تفيد الحصر والتوكيد." },
+          { id: "q22", n: "٧٥", q: "ماذا نستنتج من النص :", opts: ["لسان الفتى نصف وفؤاده نصف", "جرح اللسان أشد من جرح السنان"], ans: 1, why: "أثر الكلام الجارح أعمق من الجرح الجسدي." }
+        ]
+      },
+      {
+        id: "s3",
+        name: "3. تنظيم الوقت والعادات",
+        texts: [
+          { label: "النص", body: "يتناول النص تنظيم الحياة والوقت والتخطيط وتحديد الأهداف وتغيير العادات السيئة، مبيناً أن كثيراً من المشكلات ينبع من عقل الإنسان ونفسه، وأن اكتشاف ذلك مبكراً يساعد على حلها." }
+        ],
+        qs: [
+          { id: "q23", n: "٨٥", q: "حسب النص فان الغرض من النص : // الفكرة الرئيسية من عموم النص : // يحث النص على :", opts: ["التخطيط للوقت", "الانجاز", "ترك العادات", "تفنيد المشكلات"], ans: 2, why: "يحث على التخلص من العادات السيئة مع تنظيم الوقت." },
+          { id: "q24", n: "٨٦", q: "معنى (تكمن) في النص :", opts: ["توهم", "توجد", "تحث"], ans: 1, why: "تكمن بمعنى توجد." },
+          { id: "q25", n: "٨٧", q: "كم عدد المحاور التي ذكرت في النص لتغير العادات السيئة؟/ كم عدد خطوات التخلص من العادات السيئة؟", opts: ["٢", "٣", "٤", "٥"], ans: 1, why: "ثلاثة محاور رئيسية في النص." },
+          { id: "q26", n: "٨٨", q: "مصادر المشكلات بالترتيب الي بالنص // العقل والنفس في النص ؟", opts: ["حسيان", "معنويان", "حسي ومعنوي", "معنوي وحسي"], ans: 1, why: "العقل والنفس أمران معنويان." },
+          { id: "q27", n: "٨٩", q: "علاقة ( لاكتشاف سرعة ... ) بما قبلها", opts: ["نتيجة", "سبب"], ans: 0, why: "اكتشاف السبب نتيجة للتخطيط والتنظيم." },
+          { id: "q28", n: "٩٠", q: "الضمير في ( إدارته ) يعود على :", opts: ["الوقت"], ans: 0, why: "يعود على الوقت." }
+        ]
+      },
+      {
+        id: "s4",
+        name: "4. زراعة الشاي وإنتاجه",
+        texts: [
+          { label: "النص", body: "يُزرع الشاي في التربة الحمضية والمناطق غزيرة الأمطار وعلى ارتفاعات متنوعة، ويُحصد غالباً يدوياً حفاظاً على جودة أوراقه، ويُنتج محصولان في الربيع والصيف. وهو من أكثر المشروبات استهلاكاً بعد الماء، وتبرز في إنتاجه الهند والصين وكينيا وسريلانكا وإندونيسيا وتركيا، وتختلف الدول الأكثر إنتاجاً عن الأكثر تصديراً." }
+        ],
+        qs: [
+          { id: "q29", n: "٧٩", q: "يفهم من النص أن أكثر دولتين لإنتاج الشاي هما ............", opts: ["تركيا والصين", "كينيا وملاوي", "سريلانكا واندونيسيا", "الهند والصين"], ans: 3, why: "الهند والصين من أبرز الدول المنتجة." },
+          { id: "q30", n: "٨٠", q: "علاقة جملة (نظرا لكثرة استخدامه يوميا) بما قبلها ............", opts: ["سبب", "نتيجة", "توضيح", "معارضة"], ans: 0, why: "تفيد بيان السبب." },
+          { id: "q31", n: "٨١", q: "معنى (عوّض) ............", opts: ["سد نقصا", "زاد عن الحد", "حقق فائضا", "تناقص"], ans: 0, why: "عوّض بمعنى سدّ نقصاً." },
+          { id: "q32", n: "٨٢", q: "يبلغ إجمالي الانتاج في عقد من الزمان ...........", opts: ["٢٥ مليون طن", "٣٠ مليون طن", "٣٥ مليون طن", "٤٠ مليون طن"], ans: 2, why: "3.5 مليون طن × 10 سنوات = 35 مليون طن." },
+          { id: "q33", n: "٨٢", q: "أي الآتي ترتيبه مخالف لما ورد في النص لمصدري الشاي // أي الآتي ترتيب خاطئ للدول المصدرة للشاي", opts: ["سريلانكا - تركيا - كينيا", "الصين - إندونيسيا -سيريلانكا ( الصين - اندونيسيا - كينيا)"], ans: 0, why: "يخالف ترتيب النص للدول المصدرة." }
+        ]
+      },
+      {
+        id: "s5",
+        name: "5. الزلازل ومقياس ريختر",
+        texts: [
+          { label: "النص", body: "الزلازل هزات قوية تصيب القشرة الأرضية وتنتشر على شكل موجات سيزمية باطنية (سريعة في باطن الأرض) وسطحية (بطيئة قرب السطح). وتُقاس شدتها بمقياس ريختر حيث تمثل كل درجة زيادة عشرة أضعاف سعة الاهتزاز مقارنة بالدرجة السابقة." }
+        ],
+        qs: [
+          { id: "q34", n: "٩٩", q: "من الفقرة (تنتشر الموجات السيزمية (الباطنية ) بسرعة أعلى في .............", opts: ["أعماق الأرض", "أعماق الأرض إذا كانت لا توجد عوائق", "فوق سطح القشرة الأرضية (فوق القشرة الأرضية)", "الفضاء الخارجي"], ans: 0, why: "تنتشر الموجات الباطنية بسرعة في أعماق الأرض." },
+          { id: "q35", n: "١٠٠", q: "الفقرة (تتحدث عن .........//عنوان الفقرة ( ٢ ) ما هو..... // يمكن ان يكون عنوان الفقرة (٢):", opts: ["أنواع الزلازل", "قياس الزلازل", "قوة الزلازل", "تدمير الزلازل"], ans: 1, why: "الفقرة الثانية تتناول قياس الزلازل بمقياس ريختر." }
+        ]
+      },
+      {
+        id: "s6",
+        name: "6. أبو حيان التوحيدي",
+        texts: [
+          { label: "النص", body: "يعرض النص أحوال أبي حيان التوحيدي وصراعه النفسي بين طموحه وواقعه، وخيبته عند اتصالـه برجال الدولة، وحدته وسخطه على عصره، ثم إحراقه كتبه احتجاجاً مع بقاء إرثه الأدبي والفلسفي." }
+        ],
+        qs: [
+          { id: "q36", n: "٧٤", q: "يهدف هذا النص إلى التعريف :", opts: ["بشخصية التوحيدي", "بمجتمع التوحيدي", "بمعاصري التوحيدي", "بظلم المجتمع للتوحيدي"], ans: 0, why: "يعرّف بشخصية التوحيدي وأحواله." },
+          { id: "q37", n: "٧٥", q: "وفقا لما ورد في الفقرة (العلاقة بين مطلع ( بداية ) الفقرة وآخر سطر من نفس الفقرة", opts: ["تنقض الأخرى(تضاد احداهما الأخرى)", "متشابهتان", "متطابقتان"], ans: 0, why: "مفارقة وتضاد بين اليأس والحدة وبين بقاء الأثر الفكري." },
+          { id: "q38", n: "٧٦", q: "بمقارنة الفقرة (والسطور الأخيرة من نفس الفقرة تستدل على فكرتين :", opts: ["تنقض إحداهما الأخرى", "تدعم إحداهما الأخرى", "لا علاقة بينهما في المحتوى ولا بالواقع", "لا مجال للحكم"], ans: 0, why: "فكرتان متقابلتان في السياق." },
+          { id: "q39", n: "٧٧", q: "وفقا لما ورد في الفقرة (ما معنى «كان مغرما بثلب الكرام » :", opts: ["هجاء الكرام ( يهجو الكرام )", "سلب أموالهم", "سب الكرام", "حسد الكرام"], ans: 0, why: "ثلب الكرام بمعنى هجاؤهم وذمهم." },
+          { id: "q40", n: "٧٨", q: "الصفة الأقرب إلى واقع الحال في وصف شخصية التوحيدي هو أنه كان :", opts: ["مغرورا", "مضطرباً", "متزناً", "متهوراً"], ans: 1, why: "تبدو شخصيته مضطربة نتيجة الصراع الداخلي والظروف." },
+          { id: "q41", n: "٧٩", q: "كان أبو حيان التوحيدي جميع ما يلي ماعدا ........", opts: ["فيلسوف", "شاعر", "أديب", "مفكر"], ans: 1, why: "لم يُعرف بأنه شاعر." },
+          { id: "q42", n: "٨٠", q: "سبب حادثة الحرق ( وفقا لما ورد في الفقرة (فقد أحرق أبو حيان التوحيدي كتبه بسبب", opts: ["الفقر", "تشير إلى أمر آخر", "احتجاجه على واقع مجتمعه المؤلم", "تغيير أفكاره"], ans: 2, why: "أحرقها
