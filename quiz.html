@@ -1,311 +1,1785 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار استيعاب المقروء — النسخة الجديدة</title>
+  <title>اختبار استيعاب المقروء التفاعلي</title>
+  <!-- تحميل خطي Cairo و Tajawal من Google Fonts لدعم النصوص العربية بوضوح وأناقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            display: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#312e81',
+              900: '#1e1b4b',
+            },
+            accent: {
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            card: '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
   <style>
     body {
-      margin: 0;
-      padding: 16px;
-      font-family: "Tajawal", "Cairo", Tahoma, Arial, sans-serif;
-      background-color: #f9f4f0;
-      color: #262022;
-      line-height: 1.8;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
+    /* تخصيص شريط التمرير للقوائم والبطاقات */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-    .top-box {
-      background: #ffffff;
-      border: 1px solid #e7d4da;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
     }
-    .top-box h1 {
-      margin: 0 0 6px;
-      font-size: 1.4rem;
-      color: #9e4762;
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
-    .score-strip {
-      background: #fff0f4;
-      border: 1px solid #e7c2ce;
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-weight: bold;
-    }
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .sec-btn {
-      background: #ffffff;
-      border: 1px solid #dfb9c5;
-      color: #5a2b3a;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .sec-btn.active {
-      background: #b85372;
-      color: #ffffff;
-      border-color: #b85372;
-    }
-    .section-card {
-      background: #ffffff;
-      border: 1px solid #e7d4da;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 1.18rem;
-      color: #9e4762;
-      border-bottom: 1px solid #f2e2e7;
-      padding-bottom: 8px;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
     .passage-text {
-      background: #fdf7f9;
-      border-right: 4px solid #b85372;
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-bottom: 16px;
+      line-height: 2.05;
+      font-size: 1.05rem;
     }
-    .passage-label {
-      font-weight: bold;
-      color: #9e4762;
-      margin-top: 8px;
-      display: block;
-    }
-    .q-box {
-      border: 1px solid #ebd9df;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      background: #ffffff;
-    }
-    .q-title {
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    .opts-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .choice-btn {
-      width: 100%;
-      text-align: right;
-      background: #fcf9fa;
-      border: 1px solid #dcc4cc;
-      color: #262022;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .choice-btn:hover {
-      background: #f9eaf0;
-      border-color: #b85372;
-    }
-    .choice-btn.is-right {
-      background: #dff3e6;
-      border-color: #267a48;
-      color: #154e2c;
-      font-weight: bold;
-    }
-    .choice-btn.is-wrong {
-      background: #fbe1e1;
-      border-color: #b83232;
-      color: #7d1717;
-      font-weight: bold;
-    }
-    .ans-note {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      display: none;
-    }
-    .ans-note.ok {
-      display: block;
-      background: #dff3e6;
-      color: #154e2c;
-    }
-    .ans-note.bad {
-      display: block;
-      background: #fbe1e1;
-      color: #7d1717;
-    }
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .main-btn {
-      background: #b85372;
-      color: #ffffff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .main-btn.alt {
-      background: #efe3e7;
-      color: #4a2330;
-    }
-    .summary-box {
-      display: none;
-      margin-top: 18px;
-      background: #ffffff;
-      border: 2px solid #b85372;
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .summary-box.show {
-      display: block;
+    @media (min-width: 768px) {
+      .passage-text {
+        font-size: 1.125rem;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="top-box">
-      <h1>اختبار استيعاب المقروء التفاعلي</h1>
-      <div>جميع القطع العشر والأسئلة الـ 58 كاملة مع تصحيح فوري عند الضغط على الخيار.</div>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 selection:bg-indigo-600 selection:text-white">
+
+  <!-- رأس التطبيق العلوي -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- الشعار والعنوان -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+              منصة استيعاب المقروء التفاعلية
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              تدريب شامل على 12 قطعة وجميع أسئلة الاختيار من متعدد المرفقة
+            </p>
+          </div>
+        </div>
+
+        <!-- أدوات التحكم السريعة: المؤقت ونمط التصحيح -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- مؤقت اختياري -->
+          <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
+            <button
+              id="toggleTimerBtn"
+              type="button"
+              onclick="toggleTimer()"
+              class="text-xs sm:text-sm font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1.5 transition"
+              title="تشغيل أو إيقاف المؤقت"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="timerStatusLabel">تشغيل المؤقت</span>
+            </button>
+            <span id="timerDisplay" class="font-mono text-xs sm:text-sm font-extrabold text-slate-700 bg-white px-2 py-0.5 rounded-lg border border-slate-200">
+              00:00
+            </span>
+          </div>
+
+          <!-- تبديل نمط التصحيح (فوري / في نهاية الاختبار) -->
+          <button
+            id="gradingModeBtn"
+            type="button"
+            onclick="toggleGradingMode()"
+            class="text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border transition flex items-center gap-1.5 bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="gradingModeText">التصحيح: فوري</span>
+          </button>
+
+          <!-- زر إعادة البدء -->
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1"
+            title="إعادة تعيين الإجابات"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط التقدم والإحصائيات -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+            <span id="progressSummaryText">تمت الإجابة على 0 من 0 سؤال</span>
+            <span id="progressPercentText" class="text-indigo-700 font-bold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-gradient-to-l from-indigo-600 to-sky-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-600 shrink-0">
+          <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg">
+            صحيح: <span id="liveCorrectCount">0</span>
+          </span>
+          <span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg">
+            خطأ: <span id="liveWrongCount">0</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط تبويب / فلترة القطع -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">اختر نطاق التدريب أو انتقل إلى قطعة محددة:</span>
+        <span id="activeScopeBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">الاختبار الشامل (جميع القطع)</span>
+      </div>
+      <div id="passageTabsContainer" class="flex items-center gap-2 overflow-x-auto pb-2">
+        <!-- يتم تعبئة التبويبات ديناميكياً عبر JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- رسالة تنبيه داخلية بديلة عن alert -->
+    <div id="inlineNotice" class="hidden mb-5 rounded-2xl border px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3">
+      <span id="inlineNoticeText"></span>
+      <button type="button" onclick="hideNotice()" class="text-xs underline opacity-80 hover:opacity-100">إغلاق</button>
     </div>
 
-    <div class="score-strip">
-      <span id="answeredCounter">المجاب عليها: 0 / 58</span>
-      <span id="scoreCounter">الدرجة: 0 / 58</span>
-      <span id="percentCounter">النسبة: 0%</span>
+    <!-- قسم التقرير النهائي والنتائج (يظهر عند تسليم الاختبار أو الضغط على عرض التقرير) -->
+    <section id="resultsSection" class="hidden mb-8 bg-white rounded-3xl border border-slate-200 shadow-card p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-extrabold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full mb-2">تقرير الأداء والنتائج</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">نتيجة اختبار استيعاب المقروء</h2>
+          <p id="resultMessage" class="text-slate-600 mt-1 text-sm sm:text-base"></p>
+        </div>
+        <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 shrink-0">
+          <div class="text-center">
+            <div id="finalScorePercent" class="text-3xl sm:text-4xl font-extrabold text-indigo-700">0%</div>
+            <div class="text-xs font-bold text-slate-500 mt-0.5">النسبة المئوية</div>
+          </div>
+          <div class="h-10 w-px bg-slate-200"></div>
+          <div class="text-sm space-y-1">
+            <div class="font-bold text-emerald-700">الإجابات الصحيحة: <span id="finalCorrect">0</span></div>
+            <div class="font-bold text-rose-700">الإجابات الخاطئة: <span id="finalWrong">0</span></div>
+            <div class="font-bold text-slate-600">لم تُجب: <span id="finalUnanswered">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تفصيل الدرجات لكل قطعة -->
+      <div class="mt-6">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-4">تفصيل الدرجات حسب القطعة:</h3>
+        <div id="passageBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- يتم إنشاؤه ديناميكياً -->
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="reviewAnswersMode()"
+          class="px-5 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition"
+        >
+          مراجعة الإجابات والشروحات
+        </button>
+        <button
+          type="button"
+          onclick="retakeCurrentScope()"
+          class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 transition"
+        >
+          إعادة محاولة هذا القسم
+        </button>
+      </div>
+    </section>
+
+    <!-- حاوية عرض القطع والأسئلة -->
+    <div id="passagesContainer" class="space-y-8">
+      <!-- يتم تعبئة القطع والأسئلة ديناميكياً عبر JavaScript -->
     </div>
 
-    <div class="nav-bar" id="sectionTabs"></div>
-
-    <div id="questionsArea"></div>
-
-    <div class="action-row">
-      <button type="button" class="main-btn" id="finishBtn">عرض النتيجة النهائية</button>
-      <button type="button" class="main-btn alt" id="showAllSecBtn">عرض جميع الأقسام</button>
-      <button type="button" class="main-btn alt" id="clearAllBtn">مسح الإجابات</button>
+    <!-- شريط الإجراءات السفلي لتسليم الاختبار أو مراجعة النتائج -->
+    <div class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-soft p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-slate-600 text-center sm:text-right">
+        <span class="font-bold text-slate-900">جاهز لإنهاء التدريب؟</span>
+        يمكنك تسليم إجاباتك في أي وقت للاطلاع على درجتك التفصيلية وشرح كل سؤال من النص.
+      </div>
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-center sm:justify-end">
+        <button
+          type="button"
+          onclick="scrollToTop()"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition"
+        >
+          العودة للأعلى
+        </button>
+        <button
+          type="button"
+          onclick="submitQuiz()"
+          class="px-6 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-l from-indigo-600 to-indigo-700 text-white hover:from-indigo-700 hover:to-indigo-800 shadow-md transition"
+        >
+          تسليم الاختبار وعرض النتيجة
+        </button>
+      </div>
     </div>
+  </main>
 
-    <div class="summary-box" id="summaryBox"></div>
+  <!-- نافذة تأكيد إعادة الضبط (بدون استخدام confirm) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-card border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">تأكيد إعادة الضبط</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        هل ترغب في مسح جميع الإجابات المختارة وإعادة ضبط المؤقت والنتائج للبدء من جديد؟
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+        >
+          إلغاء
+        </button>
+        <button
+          type="button"
+          onclick="confirmResetAll()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition"
+        >
+          نعم، أعد الضبط
+        </button>
+      </div>
+    </div>
   </div>
 
+  <!-- تذييل الصفحة -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <span>منصة استيعاب المقروء — جميع القطع والأسئلة مستخرجة ومراجعة بدقة.</span>
+      <span>تدريب تفاعلي متوافق مع الجوال والأجهزة اللوحية والحاسوب.</span>
+    </div>
+  </footer>
+
   <script>
-    const DATA = [
+    /**
+     * قاعدة بيانات القطع والأسئلة المستخرجة من الصور العشر (12 قطعة)
+     * كل قطعة تحتوي على: id, title, sourceRef, text, questions[]
+     * كل سؤال يحتوي على: id, text, options[], correctIndex, explanation
+     */
+    const QUIZ_DATA = [
       {
-        id: "s1",
-        name: "1. الأناكوندا والمدح والمزح",
-        texts: [
-          { label: "قطعة (٢): أفعى الأناكوندا", body: "تُعدّ أفعى الأناكوندا من أضخم الأفاعي وأثقلها وزناً وحجماً، وهي من أكبر وأطول الأفاعي، وتضم نوعين: نوعاً أصفر ونوعاً أخضر (وهو الأكبر إطلاقاً). تعيش بالقرب من الأنهار والشواطئ وتنصب مكامنها لاصطياد فرائسها، وتلد صغارها بطول يبلغ نحو 700 مليمتر." },
-          { label: "قطعة (٣): المدح والمزح", body: "يربط النص بين الصدوق والمزح وبين الكذوب والمدح؛ فمدح الصدوق قد يشوبه الكذب، بينما مزاح الكذوب قد يظهر فيه الصدق، إذ يكشف أسلوب المزاح ما في نفوس الناس." }
-        ],
-        qs: [
-          { id: "q1", n: "٦٦", q: "ما العنوان المناسب للنص؟", opts: ["عملاقة الافاعي", "الأفاعي(عالم الثعابين) (أنواع الأفاعي )", "الأمازون", "الافتراس"], ans: 0, why: "يبرز النص ضخامة الأناكوندا ووزنها وحجمها." },
-          { id: "q2", n: "٦٧", q: "العلاقة بين أضخم وأثقل ؟ //العلاقة بين ( كبر حجمها ) و ( زيادة وزنها ) :", opts: ["سبب ونتيجة", "من العموم إلى الخصوص", "تشابه (تضاد)", "تجاوز"], ans: 1, why: "تخصيص دلالة الثقل والوزن بعد سعة وضخامة الحجم." },
-          { id: "q3", n: "٦٨", q: "حجم صغير الأفعى يساوي : .......// طول الأفعى ( ٧٠٠ ) ملي أي أنها تساوي :", opts: ["٧٠٠ سم", "٧٠ سم", "٧٠ ملي", "٧٠ إنش"], ans: 1, why: "700 ملم تساوي 70 سم." },
-          { id: "q4", n: "٦٩", q: "ما معنى مكامنها؟", opts: ["مكائنها", "تكاملها", "مكانئها", "أماكنها"], ans: 3, why: "المكامن هي أماكن الترقب والاختباء." },
-          { id: "q5", n: "٧٠", q: "(على الاطلاق ) تفيد // (على الاطلاق ) تفيد في النص على", opts: ["الأكبر في الأمازون", "العموم", "الانطلاق", "التسليم"], ans: 1, why: "تفيد العموم والشمول." },
-          { id: "q6", n: "٧١", q: "يفهم من النص ان الكذوب(الكذاب):", opts: ["قليل المزاح", "يحب المزاح"], ans: 1, why: "يربط النص بين المزاح والكذوب في إظهار ما في القلوب." },
-          { id: "q7", n: "٧٢", q: "يفهم من عموم النص :", opts: ["ظواهر الناس دليل على بواطنهم", "بواطن الناس دليل على ظواهرهم (طباع الناس دليل على ظواهرهم )", "بواطن الناس خير من ظواهرها", "ظواهر الناس خير من بواطنها"], ans: 0, why: "الظواهر الدالة على المزاح والأقوال تكشف بواطن الناس." },
-          { id: "q8", n: "٧٢", q: "يفهم من النص", opts: ["ظواهر الأمور دليل على بواطنها", "بواطن الأمور دليل على ظواهرها", "بواطن الأمور خير من ظواهرها", "ظواهر الأمور خير من بواطنها"], ans: 0, why: "ظواهر الأمور تعكس بواطنها." },
-          { id: "q9", n: "٧٤", q: "أسلوب النص يستخدم :", opts: ["التضاد", "التناظر(التشابه)"], ans: 1, why: "يقابل النص بين حالتين متناظرتين." },
-          { id: "q10", n: "٧٥", q: "النص يعتبر :", opts: ["حكمة", "مثل"], ans: 0, why: "عبارة جامعة لمعنى حياتي تُعد حكمة." },
-          { id: "q11", n: "٧٦", q: "النص يحث على ://هذا النص يفيد :", opts: ["المدح", "التيقظ (اليقظة)", "المجاملة", "المزاح"], ans: 1, why: "يدعو النص إلى اليقظة والانتباه." }
+        id: 'p1',
+        title: 'أفعى الأناكوندا',
+        sourceRef: 'الصورة 1 — النص الأول',
+        text: 'أفعى الأناكوندا أضخم وأثقل الأفاعي (هي الأكبر حجماً وبالتالي هي الأثقل وزناً) (إنها أثقل وأطول أفعى بين الأفاعي)، وهي نوعين: نوع أصفر ونوع أخضر، وتعيش قرب الأنهار والشواطئ تنصب مكامنها حتى تصطاد الفرائس التي تتغذى عليها. أفعى الأناكوندا تنجب أطفالها بطول 700 ملم. الثعبان الأخضر وهو الأكبر على الإطلاق.',
+        questions: [
+          {
+            id: 'p1_q1',
+            text: 'ما العنوان المناسب للنص؟',
+            options: [
+              'عملاقة الأفاعي',
+              'الأفاعي (عالم الثعابين) (أنواع الأفاعي)',
+              'الأمازون',
+              'الافتراس'
+            ],
+            correctIndex: 0,
+            explanation: 'يركز النص على وصف الأناكوندا بأنها أضخم وأثقل وأكبر الأفاعي، مما يجعل «عملاقة الأفاعي» أنسب عنوان يعبر عن مضمونه.'
+          },
+          {
+            id: 'p1_q2',
+            text: 'العلاقة بين أضخم وأثقل؟ // العلاقة بين (كبر حجمها) و(زيادة وزنها):',
+            options: [
+              'سبب ونتيجة',
+              'من العموم إلى الخصوص',
+              'تشابه (تضاد)',
+              'تجاوز'
+            ],
+            correctIndex: 1,
+            explanation: 'تندرج الزيادة في الوزن وكونها الأثقل ضمن عموم ضخامتها وكبر حجمها، فالعلاقة من العموم إلى الخصوص.'
+          },
+          {
+            id: 'p1_q3',
+            text: 'حجم صغير الأفعى يساوي ...... // طول الأفعى (700) ملي أي أنها تساوي:',
+            options: [
+              '700 سم',
+              '70 سم',
+              '700 ملي',
+              '700 إنش'
+            ],
+            correctIndex: 2,
+            explanation: 'ورد في النص صراحة أن أفعى الأناكوندا تنجب أطفالها بطول 700 ملم (ملي).'
+          },
+          {
+            id: 'p1_q4',
+            text: 'ما معنى مكامنها؟',
+            options: [
+              'أماكنها',
+              'تكاملها',
+              'مكانها',
+              'أماكنها ومواضع اختبائها'
+            ],
+            correctIndex: 0,
+            explanation: 'المكمن هو موضع الاختباء والتربص، وتُعبر عنها في الاختيارات المحددة بـ «أماكنها».'
+          },
+          {
+            id: 'p1_q5',
+            text: '(على الإطلاق) تفيد // (على الإطلاق) تفيد في النص على:',
+            options: [
+              'الأكبر في الأمازون',
+              'العموم',
+              'الانطلاق',
+              'التسليم'
+            ],
+            correctIndex: 1,
+            explanation: 'عبارة «على الإطلاق» في سياق «وهو الأكبر على الإطلاق» تفيد العموم والشمول دون استثناء أو تقييد.'
+          }
         ]
       },
       {
-        id: "s2",
-        name: "2. صناعة الورق وأصغرا المرء",
-        texts: [
-          { label: "قطعة (٥): صناعة الورق", body: "يُصنع الورق أساساً من ألياف الخشب واللب، كما يُعاد تدوير الورق المستعمل وتصنيعه من جديد بخلط الألياف بالماء وتمريرها عبر غربال دقيق لتتشابك وتكوّن صفيحة رقيقة متماسكة بعد التجفيف، مما يحافظ على البيئة ويوفر الموارد." },
-          { label: "قطعة (٦): أصغرا المرء", body: "يُقاس المرء بقلبه ولسانه، فالرجال لا يُقاسون بالمكاييل المادية بل بقدرهم وقيمتهم، وأثر الكلمة الجارحة قد يكون أشد إيلاماً من الجرح الجسدي." }
-        ],
-        qs: [
-          { id: "q12", n: "١٥", q: "( هو) يعود على : // الضمير في ( اعادة استخدامه ) تعود على", opts: ["الورق", "المسترد", "الخشب", "تدويره"], ans: 0, why: "الضمير يعود على الورق." },
-          { id: "q13", n: "١٦", q: "معنى كلمة (المسترد ) :", opts: ["المستبدل", "المستخدم", "التالف"], ans: 1, why: "المسترد هو الورق المستخدم الذي يُعاد تدويره." },
-          { id: "q14", n: "١٧", q: "أي من الآتي لا يشارك ( اللب ) في المعنى :", opts: ["جمالي", "ثانوي", "أساسي", "جوهري"], ans: 1, why: "ثانوي يختلف عن الأساسي والجوهري." },
-          { id: "q15", n: "١٨", q: "أنسب عنوان للنص :", opts: ["صناعة الورق", "حماية البيئة", "استخدامات الورق", "إعادة تدوير الورق"], ans: 0, why: "يتناول النص صناعة الورق وتدويره." },
-          { id: "q16", n: "١٩", q: "نستفيد من القطعة// يهدف النص إلى :", opts: ["إعادة التدوير صديقة البيئة", "طريقة صناعة الورق", "استخدامات الخشب", "المحافظة على البيئة"], ans: 0, why: "يبرز النص أهمية إعادة التدوير للبيئة." },
-          { id: "q17", n: "٧٠", q: "نفهم من النص أن التدوير يعتبر :", opts: ["مصدر للدخل", "مكوناً أساسياً لصناعة الورق", "حفاظ على البيئة"], ans: 1, why: "أصبح جزءاً أساسياً في صناعة الورق." },
-          { id: "q18", n: "٧١", q: "لُقب قلبه ولسانه بأصغريه....", opts: ["لخطرهما", "لقوتهما", "لحجمهما", "لسعرهما"], ans: 2, why: "وُصفا بذلك لصغر حجمهما مقارنة ببقية الجسد." },
-          { id: "q19", n: "٢٧", q: "( يُكالون ) تعني", opts: ["يغضبون", "يُقاسون", "ينقلبون", "يزيدون"], ans: 1, why: "لا يُقاسون بالمكيال." },
-          { id: "q20", n: "٧٢", q: "الجملة التي تصف النص ...............", opts: ["لسان الفتى نصف وفؤاده نصف", "إنما الأمم بأخلاقها", "الصغائر بمرور الزمن تصير كبائر", "الكتب بساتين العقلاء"], ans: 0, why: "النص يركز على الفؤاد واللسان." },
-          { id: "q21", n: "٧٤", q: "يمكن أن نبدأ النص بـ ..........", opts: ["إنما( إن )", "متى", "حين", "منذ"], ans: 0, why: "إنما تفيد الحصر والتوكيد." },
-          { id: "q22", n: "٧٥", q: "ماذا نستنتج من النص :", opts: ["لسان الفتى نصف وفؤاده نصف", "جرح اللسان أشد من جرح السنان"], ans: 1, why: "أثر الكلام الجارح أعمق من الجرح الجسدي." }
+        id: 'p2',
+        title: 'قطعة المدح والمزح',
+        sourceRef: 'الصورة 1 — النص الثاني',
+        text: 'المدح هو كذب الصدوق، المزح هو صدق الكذوب، تصيد ما في قلوب الناس مع مزحاتها. (وصيغة أخرى: مدح الصدوق كذب ومزاح الكذوب صدق، تصيد ما في قلوب الناس مع مزحاتها).',
+        questions: [
+          {
+            id: 'p2_q1',
+            text: 'يُفهم من النص أن الكذوب (الكذاب):',
+            options: [
+              'قليل المزاح',
+              'يحب المزاح'
+            ],
+            correctIndex: 1,
+            explanation: 'يُفهم من ربط مزاح الكذوب بالصدق ومصاحبته للناس أنه يكثر من المزاح ويحبه.'
+          },
+          {
+            id: 'p2_q2',
+            text: 'يُفهم من عموم النص:',
+            options: [
+              'ظواهر الناس دليل على بواطنهم',
+              'بواطن الناس دليل على ظواهرهم (طباع الناس دليل على ظواهرهم)',
+              'بواطن الناس خير من ظواهرها',
+              'ظواهر الناس خير من بواطنها'
+            ],
+            correctIndex: 0,
+            explanation: 'النص يبين أن ما يظهر من الناس (كالمدح أو المزاح) يكشف ما في بواطنهم وقلوبهم.'
+          },
+          {
+            id: 'p2_q3',
+            text: 'يُفهم من النص:',
+            options: [
+              'ظواهر الأمور دليل على بواطنها',
+              'بواطن الأمور دليل على ظواهرها',
+              'بواطن الأمور خير من ظواهرها',
+              'ظواهر الأمور خير من بواطنها'
+            ],
+            correctIndex: 0,
+            explanation: 'تظهر حقيقة الباطن من خلال ما يبدو في الظاهر من أقوال ومواقف.'
+          },
+          {
+            id: 'p2_q4',
+            text: 'أسلوب النص يستخدم:',
+            options: [
+              'التضاد',
+              'التناظر (التشابه)'
+            ],
+            correctIndex: 1,
+            explanation: 'يوازن النص بين عبارتين متناظرتين في البناء والمقابلة الفكرية (المدح مع الصدوق، والمزح مع الكذوب).'
+          },
+          {
+            id: 'p2_q5',
+            text: 'النص يعتبر:',
+            options: [
+              'حكمة',
+              'مثل'
+            ],
+            correctIndex: 0,
+            explanation: 'العبارة موجزة جامعة لمعنى عميق في طباع الناس وسلوكهم، فهي حكمة.'
+          },
+          {
+            id: 'p2_q6',
+            text: 'النص يحث على: // هذا النص يفيد:',
+            options: [
+              'المدح',
+              'التيقظ (اليقظة)',
+              'المجاملة',
+              'المزاح'
+            ],
+            correctIndex: 1,
+            explanation: 'تنبيه القارئ إلى ما وراء الكلام والمزاح يدعو إلى التيقظ والانتباه لما في القلوب.'
+          }
         ]
       },
       {
-        id: "s3",
-        name: "3. تنظيم الوقت والعادات",
-        texts: [
-          { label: "النص", body: "يتناول النص تنظيم الحياة والوقت والتخطيط وتحديد الأهداف وتغيير العادات السيئة، مبيناً أن كثيراً من المشكلات ينبع من عقل الإنسان ونفسه، وأن اكتشاف ذلك مبكراً يساعد على حلها." }
-        ],
-        qs: [
-          { id: "q23", n: "٨٥", q: "حسب النص فان الغرض من النص : // الفكرة الرئيسية من عموم النص : // يحث النص على :", opts: ["التخطيط للوقت", "الانجاز", "ترك العادات", "تفنيد المشكلات"], ans: 2, why: "يحث على التخلص من العادات السيئة مع تنظيم الوقت." },
-          { id: "q24", n: "٨٦", q: "معنى (تكمن) في النص :", opts: ["توهم", "توجد", "تحث"], ans: 1, why: "تكمن بمعنى توجد." },
-          { id: "q25", n: "٨٧", q: "كم عدد المحاور التي ذكرت في النص لتغير العادات السيئة؟/ كم عدد خطوات التخلص من العادات السيئة؟", opts: ["٢", "٣", "٤", "٥"], ans: 1, why: "ثلاثة محاور رئيسية في النص." },
-          { id: "q26", n: "٨٨", q: "مصادر المشكلات بالترتيب الي بالنص // العقل والنفس في النص ؟", opts: ["حسيان", "معنويان", "حسي ومعنوي", "معنوي وحسي"], ans: 1, why: "العقل والنفس أمران معنويان." },
-          { id: "q27", n: "٨٩", q: "علاقة ( لاكتشاف سرعة ... ) بما قبلها", opts: ["نتيجة", "سبب"], ans: 0, why: "اكتشاف السبب نتيجة للتخطيط والتنظيم." },
-          { id: "q28", n: "٩٠", q: "الضمير في ( إدارته ) يعود على :", opts: ["الوقت"], ans: 0, why: "يعود على الوقت." }
+        id: 'p3',
+        title: 'قطعة صناعة الورق',
+        sourceRef: 'الصورة 2 — النص الأول',
+        text: 'يُصنع الورق من الخشب، وهناك أنواع كثيرة من الخشب اللب هو المادة الأولية في صناعة الورق ...... وأصبحت صناعة الورق من المسترد جزءاً أساسياً في عملية صناعة الورق وإعادة تدويره وتصنيعه. يُستخدم الورق المستخدم ويعاد تدويره. يعتبر الخشب المصدر الرئيسي لألياف صناعة الورق، يتم تحضير الورق عن طريق ترشيح مزيج من الماء والألياف من خلال غربال أو منخل دقيق فتتشابك الألياف فيما بينها معطية صفيحة رقيقة على شكل ورق. تجفف هذه الصفيحة الرقيقة المبللة، فتنشأ روابط كيميائية بين الجزيئات في ألياف السليلوز مكونة لنا رقيقة الورق بقوتها. إعادة تصنيع الورق هي عملية إعادة تصنيع واستخدام المخلفات الورقية حيث يتم جمع الورق المستعمل من المؤسسات والمدارس والهيئات وإرساله إلى مصانع الورق والكرتون التي تعمل على إعادة تصنيعه وبيعه على مستوى السوق المحلي أو الأسواق العربية المجاورة وهذا بالطبع يوفر العملة الصعبة من خلال خفض معدل استهلاك الورق، إضافة إلى توفير كميات الورق التي يحتاجها السوق في زمن قياسي.',
+        questions: [
+          {
+            id: 'p3_q1',
+            text: '(هو) يعود على: // الضمير في (إعادة استخدامه) تعود على:',
+            options: [
+              'الورق',
+              'المسترد',
+              'الخشب',
+              'تدويره'
+            ],
+            correctIndex: 0,
+            explanation: 'الحديث يدور حول الورق المستعمل وإعادة تصنيعه واستخدامه.'
+          },
+          {
+            id: 'p3_q2',
+            text: 'معنى كلمة (المسترد):',
+            options: [
+              'المستبدل',
+              'المستخدم',
+              'التالف'
+            ],
+            correctIndex: 2,
+            explanation: 'في سياق المخلفات الورقية المستعادة والمرفوضة أو التالفة التي تُعاد إلى دورة التصنيع، الخيار المحدد في الورقة هو «التالف».'
+          },
+          {
+            id: 'p3_q3',
+            text: 'أي من الآتي لا يشارك (اللب) في المعنى:',
+            options: [
+              'جمالي',
+              'ثانوي',
+              'أساسي',
+              'جوهري'
+            ],
+            correctIndex: 1,
+            explanation: '«اللب» بمعناه المجازي يعني الأساس والجوهر، بينما «ثانوي» عكس ذلك ولا يشاركه في المعنى.'
+          },
+          {
+            id: 'p3_q4',
+            text: 'أنسب عنوان للنص:',
+            options: [
+              'صناعة الورق',
+              'حماية البيئة',
+              'استخدامات الورق',
+              'إعادة تدوير الورق'
+            ],
+            correctIndex: 0,
+            explanation: 'يشمل النص مراحل تحضير الورق من الخشب واللب وكذلك إعادة تصنيعه، فـ «صناعة الورق» عنوان جامع للنص.'
+          },
+          {
+            id: 'p3_q5',
+            text: 'نستفيد من القطعة // يهدف النص إلى:',
+            options: [
+              'إعادة التدوير صديقة البيئة',
+              'طريقة صناعة الورق',
+              'استخدامات الخشب',
+              'المحافظة على البيئة'
+            ],
+            correctIndex: 0,
+            explanation: 'تبرز القطعة أهمية إعادة تصنيع المخلفات الورقية وتقليل الاستهلاك ودعم الاستدامة.'
+          },
+          {
+            id: 'p3_q6',
+            text: 'نفهم من النص أن التدوير يعتبر:',
+            options: [
+              'مصدر للدخل',
+              'مكوناً أساسياً لصناعة الورق',
+              'حفاظ على البيئة'
+            ],
+            correctIndex: 1,
+            explanation: 'نصت الفقرة الأولى على أن صناعة الورق من المسترد أصبحت جزءاً ومكوناً أساسياً في عملية صناعة الورق.'
+          }
         ]
       },
       {
-        id: "s4",
-        name: "4. زراعة الشاي وإنتاجه",
-        texts: [
-          { label: "النص", body: "يُزرع الشاي في التربة الحمضية والمناطق غزيرة الأمطار وعلى ارتفاعات متنوعة، ويُحصد غالباً يدوياً حفاظاً على جودة أوراقه، ويُنتج محصولان في الربيع والصيف. وهو من أكثر المشروبات استهلاكاً بعد الماء، وتبرز في إنتاجه الهند والصين وكينيا وسريلانكا وإندونيسيا وتركيا، وتختلف الدول الأكثر إنتاجاً عن الأكثر تصديراً." }
-        ],
-        qs: [
-          { id: "q29", n: "٧٩", q: "يفهم من النص أن أكثر دولتين لإنتاج الشاي هما ............", opts: ["تركيا والصين", "كينيا وملاوي", "سريلانكا واندونيسيا", "الهند والصين"], ans: 3, why: "الهند والصين من أبرز الدول المنتجة." },
-          { id: "q30", n: "٨٠", q: "علاقة جملة (نظرا لكثرة استخدامه يوميا) بما قبلها ............", opts: ["سبب", "نتيجة", "توضيح", "معارضة"], ans: 0, why: "تفيد بيان السبب." },
-          { id: "q31", n: "٨١", q: "معنى (عوّض) ............", opts: ["سد نقصا", "زاد عن الحد", "حقق فائضا", "تناقص"], ans: 0, why: "عوّض بمعنى سدّ نقصاً." },
-          { id: "q32", n: "٨٢", q: "يبلغ إجمالي الانتاج في عقد من الزمان ...........", opts: ["٢٥ مليون طن", "٣٠ مليون طن", "٣٥ مليون طن", "٤٠ مليون طن"], ans: 2, why: "3.5 مليون طن × 10 سنوات = 35 مليون طن." },
-          { id: "q33", n: "٨٢", q: "أي الآتي ترتيبه مخالف لما ورد في النص لمصدري الشاي // أي الآتي ترتيب خاطئ للدول المصدرة للشاي", opts: ["سريلانكا - تركيا - كينيا", "الصين - إندونيسيا -سيريلانكا ( الصين - اندونيسيا - كينيا)"], ans: 0, why: "يخالف ترتيب النص للدول المصدرة." }
+        id: 'p4',
+        title: 'المرء بأصغريه قلبه ولسانه',
+        sourceRef: 'الصورة 2 — النص الثاني',
+        text: 'المرء بأصغريه قلبه ولسانه، فالرجال لا يكالون بالصيعان (الرجال لا يُكالون بالصيعان وإنما المرء بأصغريه قلبه ولسانه..).',
+        questions: [
+          {
+            id: 'p4_q1',
+            text: 'لُقب قلبه ولسانه بأصغريه....:',
+            options: [
+              'لخطرهما',
+              'لقوتهما',
+              'لحجمهما',
+              'لسعرهما'
+            ],
+            correctIndex: 2,
+            explanation: 'وُصفا بـ «أصغريه» لصغر حجم القلب واللسان مقارنة ببقية الجسد.'
+          },
+          {
+            id: 'p4_q2',
+            text: '(يُكالون) تعني:',
+            options: [
+              'يغضبون',
+              'يُقاسون',
+              'ينقلبون',
+              'يزيدون'
+            ],
+            correctIndex: 1,
+            explanation: 'الكيل هنا كناية عن القياس والتقويم؛ أي لا يُقاس قدر الرجال بالمكاييل والأحجام الظاهرة.'
+          },
+          {
+            id: 'p4_q3',
+            text: 'الجملة التي تصف النص ........:',
+            options: [
+              'لسان الفتى نصف وفؤاده نصف',
+              'إنما الأمم بأخلاقها',
+              'الصغائر بمرور الزمن تصير كبائر',
+              'الكتب بساتين العقلاء'
+            ],
+            correctIndex: 0,
+            explanation: 'تتوافق جملة «لسان الفتى نصف وفؤاده نصف» مباشرة مع فكرة أن قيمة المرء بقلبه ولسانه.'
+          },
+          {
+            id: 'p4_q4',
+            text: 'يمكن أن نبدأ النص بـ ........:',
+            options: [
+              'إنما (إن)',
+              'متى',
+              'حين',
+              'منذ'
+            ],
+            correctIndex: 0,
+            explanation: 'أداة الحصر «إنما» (أو إن التوكيدية) تناسب استهلال العبارة التقريرية الحاسمة.'
+          },
+          {
+            id: 'p4_q5',
+            text: 'إذا ضربت شخص فقد تؤلمه قليلاً لكن إذا تعرضت له بكلامك فقد ألمته عمره — ماذا نستنتج من النص:',
+            options: [
+              'لسان الفتى نصف وفؤاده نصف',
+              'جرح اللسان أشد من جرح السنان'
+            ],
+            correctIndex: 1,
+            explanation: 'الألم النفسي الناتج عن الكلام الجارح يدوم طويلاً ويفوق ألم الجرح الجسدي المؤقت.'
+          }
         ]
       },
       {
-        id: "s5",
-        name: "5. الزلازل ومقياس ريختر",
-        texts: [
-          { label: "النص", body: "الزلازل هزات قوية تصيب القشرة الأرضية وتنتشر على شكل موجات سيزمية باطنية (سريعة في باطن الأرض) وسطحية (بطيئة قرب السطح). وتُقاس شدتها بمقياس ريختر حيث تمثل كل درجة زيادة عشرة أضعاف سعة الاهتزاز مقارنة بالدرجة السابقة." }
-        ],
-        qs: [
-          { id: "q34", n: "٩٩", q: "من الفقرة (تنتشر الموجات السيزمية (الباطنية ) بسرعة أعلى في .............", opts: ["أعماق الأرض", "أعماق الأرض إذا كانت لا توجد عوائق", "فوق سطح القشرة الأرضية (فوق القشرة الأرضية)", "الفضاء الخارجي"], ans: 0, why: "تنتشر الموجات الباطنية بسرعة في أعماق الأرض." },
-          { id: "q35", n: "١٠٠", q: "الفقرة (تتحدث عن .........//عنوان الفقرة ( ٢ ) ما هو..... // يمكن ان يكون عنوان الفقرة (٢):", opts: ["أنواع الزلازل", "قياس الزلازل", "قوة الزلازل", "تدمير الزلازل"], ans: 1, why: "الفقرة الثانية تتناول قياس الزلازل بمقياس ريختر." }
+        id: 'p5',
+        title: 'تنظيم الوقت والتخلص من العادات السيئة',
+        sourceRef: 'الصورة 3',
+        text: 'عليك بمحاولة ترتيب حياتك بتنظيم الوقت والتخطيط ومحاولة إيجاد حلول وبذلك سوف تتغلب على أغلب مشاكلك وإن في الأغلب سبب تأخرهم هو يكمن في عقلك ونفسك. (نص آخر): يتكلم عن العادات السيئة بس قال إنها تحل بتنظيم الوقت و.... و ...، مشاكل الإنسان تأتي من عقله ونفسه. (نص آخر): إذا أردت تغيير حياتك للأفضل ضع (حدد) هدفاً يجب عليك الوصول إليه ...... ويجب عليك التخطيط وتنظيم الوقت إذا فعلت ستتوصل إلى...؛ لاكتشاف سرعة إن مصادر مشكلاته تكمن في عقله ونفسه. (نص آخر): الإنسان لابد من أن يعمل على تنظيم الوقت والتخلص من العادات السيئة ويغير من طريقة حياته ويخطط لها بطريقة تحل له كل مشكلاته، فهو إذا بحث جيداً سيجد أن المشكلة في عقله وفي نفسه.',
+        questions: [
+          {
+            id: 'p5_q1',
+            text: 'حسب النص فإن الغرض من النص: // الفكرة الرئيسية من عموم النص: // يحث النص على:',
+            options: [
+              'التخطيط للوقت',
+              'الإنجاز',
+              'ترك العادات',
+              'تفنيد المشكلات'
+            ],
+            correctIndex: 2,
+            explanation: 'تتمحور النصوص حول تغيير السلوك وتنظيم الحياة والتخلص من العادات السيئة وتركها.'
+          },
+          {
+            id: 'p5_q2',
+            text: 'معنى (تكمن) في النص:',
+            options: [
+              'توهم',
+              'توجد',
+              'تحث'
+            ],
+            correctIndex: 1,
+            explanation: '«تكمن» أي تستقر وتوجد وتختفي في باطن الشيء.'
+          },
+          {
+            id: 'p5_q3',
+            text: 'كم عدد المحاور التي ذكرت في النص لتغيير العادات السيئة؟ / كم عدد خطوات التخلص من العادات السيئة؟',
+            options: [
+              '2',
+              '3',
+              '4',
+              '5'
+            ],
+            correctIndex: 1,
+            explanation: 'تبرز ثلاثة محاور رئيسية متكررة في النصوص: تنظيم الوقت، والتخطيط، وتغيير العادات/طريقة الحياة.'
+          },
+          {
+            id: 'p5_q4',
+            text: 'مصادر المشكلات بالترتيب إلى بالنص // العقل والنفس في النص؟',
+            options: [
+              'حسيان',
+              'معنويان',
+              'حسي ومعنوي',
+              'معنوي وحسي'
+            ],
+            correctIndex: 1,
+            explanation: 'العقل والنفس أمران معنويان غير ملموسين، فهما معنويان.'
+          },
+          {
+            id: 'p5_q5',
+            text: 'علاقة (لاكتشاف سرعة ...) بما قبلها:',
+            options: [
+              'نتيجة',
+              'سبب'
+            ],
+            correctIndex: 0,
+            explanation: 'ما يترتب على العمل والتخطيط وتنظيم الوقت هو الوصول إلى الاكتشاف والنتيجة المرجوة.'
+          },
+          {
+            id: 'p5_q6',
+            text: 'الضمير في (إدارته) يعود على:',
+            options: [
+              'الوقت'
+            ],
+            correctIndex: 0,
+            explanation: 'يعود الضمير في سياق تنظيم وضبط شؤون إدارة الوقت على «الوقت».'
+          }
         ]
       },
       {
-        id: "s6",
-        name: "6. أبو حيان التوحيدي",
-        texts: [
-          { label: "النص", body: "يعرض النص أحوال أبي حيان التوحيدي وصراعه النفسي بين طموحه وواقعه، وخيبته عند اتصالـه برجال الدولة، وحدته وسخطه على عصره، ثم إحراقه كتبه احتجاجاً مع بقاء إرثه الأدبي والفلسفي." }
-        ],
-        qs: [
-          { id: "q36", n: "٧٤", q: "يهدف هذا النص إلى التعريف :", opts: ["بشخصية التوحيدي", "بمجتمع التوحيدي", "بمعاصري التوحيدي", "بظلم المجتمع للتوحيدي"], ans: 0, why: "يعرّف بشخصية التوحيدي وأحواله." },
-          { id: "q37", n: "٧٥", q: "وفقا لما ورد في الفقرة (العلاقة بين مطلع ( بداية ) الفقرة وآخر سطر من نفس الفقرة", opts: ["تنقض الأخرى(تضاد احداهما الأخرى)", "متشابهتان", "متطابقتان"], ans: 0, why: "مفارقة وتضاد بين اليأس والحدة وبين بقاء الأثر الفكري." },
-          { id: "q38", n: "٧٦", q: "بمقارنة الفقرة (والسطور الأخيرة من نفس الفقرة تستدل على فكرتين :", opts: ["تنقض إحداهما الأخرى", "تدعم إحداهما الأخرى", "لا علاقة بينهما في المحتوى ولا بالواقع", "لا مجال للحكم"], ans: 0, why: "فكرتان متقابلتان في السياق." },
-          { id: "q39", n: "٧٧", q: "وفقا لما ورد في الفقرة (ما معنى «كان مغرما بثلب الكرام » :", opts: ["هجاء الكرام ( يهجو الكرام )", "سلب أموالهم", "سب الكرام", "حسد الكرام"], ans: 0, why: "ثلب الكرام بمعنى هجاؤهم وذمهم." },
-          { id: "q40", n: "٧٨", q: "الصفة الأقرب إلى واقع الحال في وصف شخصية التوحيدي هو أنه كان :", opts: ["مغرورا", "مضطرباً", "متزناً", "متهوراً"], ans: 1, why: "تبدو شخصيته مضطربة نتيجة الصراع الداخلي والظروف." },
-          { id: "q41", n: "٧٩", q: "كان أبو حيان التوحيدي جميع ما يلي ماعدا ........", opts: ["فيلسوف", "شاعر", "أديب", "مفكر"], ans: 1, why: "لم يُعرف بأنه شاعر." },
-          { id: "q42", n: "٨٠", q: "سبب حادثة الحرق ( وفقا لما ورد في الفقرة (فقد أحرق أبو حيان التوحيدي كتبه بسبب", opts: ["الفقر", "تشير إلى أمر آخر", "احتجاجه على واقع مجتمعه المؤلم", "تغيير أفكاره"], ans: 2, why: "أحرقها
+        id: 'p6',
+        title: 'الشاي وإنتاج وتصدير الشاي',
+        sourceRef: 'الصورة 4',
+        text: 'زراعة الشاي عادةً ما تتم زراعة الشاي في التربة الحمضية، والمناطق ذات الأمطار الغزيرة، كما يمكن للشاي أن ينمو في أي مكان على مستوى سطح البحر، أو على ارتفاعات تصل إلى 20915م فوق مستوى سطح البحر، ويُزرع الشاي في مزارع كبيرة في ما يقارب أكثر من ثلاثين دولة، ولكن أكثر أربع دول منتجة للشاي، هي: الصين، والهند، وكينيا، وسريلانكا، ويتم حصاد الشاي باليد للحفاظ على جودة عالية؛ لأن الآلات تميل إلى أن تكون خشنة وتؤدي إلى إتلاف أوراق الشاي، كما يتم إنتاج محصولين على مدار العام، وهما الدفعة الأولى التي تنتج في أوائل الربيع، والدفعة الثانية في الصيف. (نص آخر): يُعتبر الشاي من أهم المحاصيل الزراعية عالمياً نظراً لكثرة استخدامه يومياً حيث إنه يأتي في المرتبة الثانية في المشروبات بعد الماء مباشرة، وقد استمر في الارتفاع حتى وصل حجم الإنتاج ثلاثة ونصف مليون طن سنوياً وترجع هذه الزيادة بشكل رئيسي إلى كل من (تركيا والصين وكينيا وملاوي وسريلانكا وإندونيسيا) وهذا النمو في الإنتاج من قبل الدول السابق ذكرها عوّض حالات الانخفاض في البلاد الرئيسية لإنتاج الشاي وهما الهند وبنغلاديش. (قطعة الشاي): (1) زراعة الشاي عادةً ما تتم زراعة الشاي في التربة الحمضية، والمناطق ذات الأمطار الغزيرة، كما يمكن للشاي أن ينمو في أي مكان على مستوى سطح البحر، أو على ارتفاعات تصل إلى 20915م فوق مستوى سطح البحر، ويُزرع الشاي في مزارع كبيرة في ما يقارب أكثر من ثلاثين دولة. (2) الشاي أكثر انتشاراً في الهند ولكنها ليست في مقدمة الدول المصدرة للشاي لأن الاستهلاك فيها كبير، ولكن في العصور الحديثة والأكثر تصديراً هي كينيا ثم تليها الصين ثم سيرلانكا وتوجد دولتين أيضاً إنتاج للشاهي هي أندونيسيا وتركيا.',
+        questions: [
+          {
+            id: 'p6_q1',
+            text: 'يُفهم من النص أن أكثر دولتين لإنتاج الشاي هما ........:',
+            options: [
+              'تركيا والصين',
+              'كينيا وملاوي',
+              'سريلانكا وإندونيسيا',
+              'الهند والصين'
+            ],
+            correctIndex: 3,
+            explanation: 'تتصدر الصين والهند قائمة أكبر الدول المنتجة للشاي وفقاً للنص.'
+          },
+          {
+            id: 'p6_q2',
+            text: 'علاقة جملة (نظراً لكثرة استخدامه يومياً) بما قبلها ........:',
+            options: [
+              'سبب',
+              'نتيجة',
+              'توضيح',
+              'معارضة'
+            ],
+            correctIndex: 0,
+            explanation: 'تعبير «نظراً لـ...» يوضح السبب وراء أهمية الشاي وكثرة الإقبال عليه.'
+          },
+          {
+            id: 'p6_q3',
+            text: 'معنى (عوّض) ........:',
+            options: [
+              'سدّ نقصاً',
+              'زاد عن الحد',
+              'حقق فائضاً',
+              'تناقص'
+            ],
+            correctIndex: 0,
+            explanation: 'تعويض الانخفاض أو النقص يعني سدّ ذلك النقص الحاصل.'
+          },
+          {
+            id: 'p6_q4',
+            text: 'يبلغ إجمالي الإنتاج في عقد من الزمان ........:',
+            options: [
+              '25 مليون طن',
+              '30 مليون طن',
+              '35 مليون طن',
+              '40 مليون طن'
+            ],
+            correctIndex: 2,
+            explanation: 'العقد يساوي 10 سنوات، وبحساب 3.5 مليون طن سنوياً × 10 سنوات يكون الناتج 35 مليون طن.'
+          },
+          {
+            id: 'p6_q5',
+            text: 'أي الآتي ترتيبه مخالف لما ورد في النص لمصدري الشاي // أي الآتي ترتيب خاطئ للدول المصدرة للشاي:',
+            options: [
+              'سريلانكا - تركيا - كينيا',
+              'الصين - إندونيسيا - سيريلانكا (الصين - إندونيسيا - كينيا)'
+            ],
+            correctIndex: 1,
+            explanation: 'بحسب الفقرة الثانية من قطعة الشاي، الترتيب المذكور للمصدرين هو كينيا ثم الصين ثم سريلانكا، لذا فترتيب «الصين - إندونيسيا - سيريلانكا» مخالف.'
+          }
+        ]
+      },
+      {
+        id: 'p7',
+        title: 'الزلازل ومقياس ريختر',
+        sourceRef: 'الصورة 5',
+        text: 'تُعرف الزلازل بأنها هزات قوية تصيب القشرة الأرضية، وتتمثل هذه الهزات في موجات تُسمى الموجات السيزمية، وعند حدوث الزلزال تنتشر الموجات من المركز إلى جميع الاتجاهات، وتُشكل الموجات السيزمية نوعان من الموجات: الموجات الباطنية وتسير بسرعة في باطن الأرض، والموجات السطحية وتسير ببطء على ظاهر الأرض أو قريباً منها. وتُقاس شدة الزلازل بمقياس يُعرف باسم مقياس ريختر، ويتكون هذا المقياس من عشر درجات، بحيث كل درجة تساوي عشرة أضعاف الدرجة التي قبلها، فعلى سبيل المثال الهزة التي قوتها 6 ريختر تساوي قوتها عشرة أضعاف الهزة التي قوتها 5 ريختر. ومن الأمثلة على هذه الزلازل الزلزال الهائل الذي ضرب تشيلي 1960م وبلغت قوته 9.5 درجة على مقياس ريختر حيث أودى بحياة 2000 شخص وتشريد 3000 آخرين، وفي هاواي قتل 61 شخصاً وبلغت الخسائر المادية 75 مليون دولار، ثم إلى اليابان حيث قضت على 138 شخصاً وبلغت الخسائر المادية 50 مليون دولار. وفي عام 1964 ضرب زلزال عنيف ألاسكا بلغت قوته 9.2 درجة على مقياس ريختر أودى بحياة 125 شخصاً وألحق خسائر مادية بلغت 311 مليون دولار. وفي عام 1957 اهتزت منطقة ألاسكا بسبب زلزال هائل في جزر أندريانوف بلغت قوته 9.1 درجة على مقياس ريختر. دمّر الزلزال جسرين في جزيرة أداك كما دمر جزءاً من حوض السفن في جزيرة أنماك وكذلك خطوط أنابيب النفط. والزلزال الذي وقع في جزيرة كمتشتكة في الحدود بين روسيا واليابان الذي بلغت قوته 9 درجات لكنه لم يسفر عن أية خسائر، لم تسفر عنه ضحايا بشرية ولكنه أدى إلى خسائر مادية كبيرة. وأما الأكثر فتكاً فالذي ضرب مدينة سومطرة عام 2004 بقوة 8.9 وأسفر عن قتل مئتي ألف شخص. وتحدث في العالم آلاف الهزات الأرضية يومياً، لكنها لا تتعدى درجتين في مقياس ريختر، إلا أن زلزال الذي لا تزيد قوته على 5 ريختر فإن خسائره تكون ضئيلة، في حين أن الزلزال الذي قوته 7 ريختر أو أعلى منها فإنه يكون زلزالاً عنيفاً يؤدي بخسائر كبيرة.',
+        questions: [
+          {
+            id: 'p7_q1',
+            text: 'من الفقرة (تنتشر الموجات السيزمية (الباطنية) بسرعة أعلى في ........):',
+            options: [
+              'أعماق الأرض',
+              'أعماق الأرض إذا كانت لا توجد عوائق',
+              'فوق سطح القشرة الأرضية (فوق القشرة الأرضية)',
+              'الفضاء الخارجي'
+            ],
+            correctIndex: 0,
+            explanation: 'ذكر النص أن الموجات الباطنية تسير بسرعة في باطن الأرض وأعماقها، بينما السطحية تسير ببطء على ظاهر الأرض.'
+          },
+          {
+            id: 'p7_q2',
+            text: 'الفقرة (تتحدث عن ........) // عنوان الفقرة (2) ما هو ..... // يمكن أن يكون عنوان الفقرة (2):',
+            options: [
+              'أنواع الزلازل',
+              'قياس الزلازل',
+              'قوة الزلازل',
+              'تدمير الزلازل'
+            ],
+            correctIndex: 1,
+            explanation: 'تتناول الفقرة الثانية مقياس ريختر وكيفية قياس شدة الزلازل وتدرج درجاته، فعنوانها «قياس الزلازل».'
+          }
+        ]
+      },
+      {
+        id: 'p8',
+        title: 'شخصية أبي حيان التوحيدي',
+        sourceRef: 'الصورة 6',
+        text: 'على الرغم من أن التوحيدي حاول جاهداً أن يُحسن من أحواله، عندما اتصل ببعض كبار رجال الدولة، من أمثال الوزير المهلبي، وابن العميد، والصاحب وغيرهم، إلا أنه كان يعود كل مرة مخيب الظن، يندب حظه العاثر. ولا نبالغ إذا قلنا إن حياة التوحيدي كانت سلسلة من الإخفاقات المتتالية، تسبب هو في خلق أكثرها. لقد كان سوداوي المزاج مكتئباً حزيناً متشائماً حاقداً على الآخرين، مغرماً بثلب الكرام، كارهاً العامة من أهل زمانه، وحاسداً الخاصة منهم. وكان، إلى جانب هذا كله معتداً بنفسه وبأدبه أشد الاعتداد، طموحاً إلى حد التهور، لذلك عاش أغلب عمره يعاني صراعاً عنيفاً بين طموحه المفرط وواقعه المؤلم. وقد أجبره هذا الصراع في نهاية الأمر على الاستسلام المرير لليأس والارتماء في أحضان التصوف هرباً من واقعه المرير. ولعل حادثة إحراق التوحيدي لكتبه في أواخر حياته خير دليل على مدى تمكن اليأس من نفسه، والزهد في أهل عصره. وعلى الرغم من هذه الحادثة، وهي حادثة رمزية بطبيعة الحال قام التوحيدي بها احتجاجاً على مجتمعه، فقد ترك لنا التوحيدي مجموعة من الأعمال الأدبية والفلسفية والصوفية المتميزة في تاريخ مكتبتنا العربية.',
+        questions: [
+          {
+            id: 'p8_q1',
+            text: 'يهدف هذا النص إلى التعريف:',
+            options: [
+              'بشخصية التوحيدي',
+              'بمجتمع التوحيدي',
+              'بمعاصري التوحيدي',
+              'بظلم المجتمع للتوحيدي'
+            ],
+            correctIndex: 0,
+            explanation: 'يستعرض النص صفات أبي حيان التوحيدي ومزاجه وصراعاته ومواقفه، فهو يعرّف بشخصيته.'
+          },
+          {
+            id: 'p8_q2',
+            text: 'وفقاً لما ورد في الفقرة (العلاقة بين مطلع (بداية) الفقرة وآخر سطر من نفس الفقرة):',
+            options: [
+              'تنقض الأخرى (تضاد إحداهما الأخرى)',
+              'متشابهتان',
+              'متطابقتان'
+            ],
+            correctIndex: 0,
+            explanation: 'تظهر مفارقة وتضاد بين الإخفاق واليأس وحرق الكتب من جهة، وبين تركه أعمالاً أدبية وفلسفية وصوفية خالدة من جهة أخرى.'
+          },
+          {
+            id: 'p8_q3',
+            text: 'بمقارنة الفقرة (والسطور الأخيرة من نفس الفقرة تستدل على فكرتين):',
+            options: [
+              'تنقض إحداهما الأخرى',
+              'تدعم إحداهما الأخرى',
+              'لا علاقة بينهما في المحتوى ولا بالواقع',
+              'لا مجال للحكم'
+            ],
+            correctIndex: 0,
+            explanation: 'الفكرتان متناقضتان في الظاهر (الاحتجاج واليأس مقابل إثراء المكتبة العربية بإنتاج علمي وأدبي باقٍ).'
+          },
+          {
+            id: 'p8_q4',
+            text: 'وفقاً لما ورد في الفقرة (ما معنى «كان مغرماً بثلب الكرام»):',
+            options: [
+              'هجاء الكرام (يهجو الكرام)',
+              'سلب أموالهم',
+              'سب الكرام',
+              'حسد الكرام'
+            ],
+            correctIndex: 0,
+            explanation: 'الثلب في هذا السياق والاختيار المحدد هو هجاء الكرام وانتقاصهم.'
+          },
+          {
+            id: 'p8_q5',
+            text: 'الصفة الأقرب إلى واقع الحال في وصف شخصية التوحيدي هو أنه كان:',
+            options: [
+              'مغروراً',
+              'مضطرباً',
+              'متزناً',
+              'متهوراً'
+            ],
+            correctIndex: 1,
+            explanation: 'يتضح من حدة المزاج والتشاؤم والصراع الداخلي الشديد أن شخصيته كانت مضطربة.'
+          },
+          {
+            id: 'p8_q6',
+            text: 'كان أبو حيان التوحيدي جميع ما يلي ماعدا ........:',
+            options: [
+              'فيلسوف',
+              'شاعر',
+              'أديب',
+              'مفكر'
+            ],
+            correctIndex: 1,
+            explanation: 'أشار النص إلى أعماله الأدبية والفلسفية والفكرية، ولم يذكر أنه شاعر.'
+          },
+          {
+            id: 'p8_q7',
+            text: 'سبب حادثة الحرق وفقاً لما ورد في الفقرة (فقد أحرق أبو حيان التوحيدي كتبه بسبب):',
+            options: [
+              'الفقر',
+              'تشير إلى أمر آخر',
+              'احتجاجه على واقع مجتمعه المؤلم',
+              'تغيير أفكاره'
+            ],
+            correctIndex: 2,
+            explanation: 'صرح النص بأن إحراق الكتب كان احتجاجاً على مجتمعه وواقعه المؤلم.'
+          },
+          {
+            id: 'p8_q8',
+            text: 'ما معنى «حادثة رمزية» الواردة في الفقرة (4):',
+            options: [
+              'عشوائية',
+              'تشير إلى أمر آخر (تدل على شيء آخر)',
+              'ليست ذات دلالة',
+              'غامضة'
+            ],
+            correctIndex: 1,
+            explanation: 'الرمز يدل ويشير إلى معنى أو أمر آخر وراء الفعل الظاهر.'
+          },
+          {
+            id: 'p8_q9',
+            text: 'ما العلاقة بين مطلع (بداية) الفقرة (وآخر سطر من نفس الفقرة):',
+            options: [
+              'فكرتان متضادتان',
+              'متشابهتان',
+              'متطابقتان'
+            ],
+            correctIndex: 0,
+            explanation: 'تتقابل الفكرتان في المعنى والنتيجة مما يجعلهما متضادتين.'
+          },
+          {
+            id: 'p8_q10',
+            text: 'كيف تصف شخصية «أبي حيان» من خلال النص؟',
+            options: [
+              'ذكياً',
+              'متذبذباً',
+              'أحمقاً',
+              'متزناً'
+            ],
+            correctIndex: 1,
+            explanation: 'يبدو التذبذب واضحاً في تقلب حاله وصراعه بين طموحه وواقعه ومزاجه الحاد.'
+          },
+          {
+            id: 'p8_q11',
+            text: 'يمكن للتوحيدي بسبب إخفاقه ........:',
+            options: [
+              'ألا يلوم غيره',
+              'يلوم مجتمعه',
+              'لا يلوم أحداً',
+              'يلوم منافسيه'
+            ],
+            correctIndex: 0,
+            explanation: 'بحسب توجيه النص وتأكيده أن التوحيدي تسبب في خلق أكثر إخفاقاته، ينبغي ألا يلوم غيره.'
+          },
+          {
+            id: 'p8_q12',
+            text: 'يجب على أبي حيان ألا ........:',
+            options: [
+              'يلوم إلا نفسه (لا يلوم أحداً غيره)',
+              'يلوم إلا مجتمعه',
+              'يلوم إلا الحكام',
+              'يلوم إلا أعداءه'
+            ],
+            correctIndex: 0,
+            explanation: 'العبارة المنضبطة مع منطق النص هي ألا يلوم أحداً غير نفسه.'
+          },
+          {
+            id: 'p8_q13',
+            text: 'يُستدل من الفقرة (على أن الأدباء في عصر أبي حيان التوحيدي كانوا في سعيهم لتحقيق النجاح):',
+            options: [
+              'يبحثون عن الفرص المؤاتية لإبراز مواهبهم',
+              'يطلبون مؤازرة زملائهم من الأدباء والمفكرين',
+              'يعتمدون على ما أعطوا من موهبة',
+              'يلتمسون رعاية الحكام ورجال الدولة'
+            ],
+            correctIndex: 3,
+            explanation: 'ظهر سعي التوحيدي بالاتصال بكبار رجال الدولة والوزراء لتحسين أحواله ونيل رعايتهم.'
+          },
+          {
+            id: 'p8_q14',
+            text: 'ما معنى «حادثة رمزية» الواردة في نهاية الفقرة (4؟ في الاختيار تكون الفقرة الرابعة):',
+            options: [
+              'غير مقصودة لذاتها (لم تترك أثراً) (تشير إلى أمر آخر)',
+              'عشوائية',
+              'ليست ذات دلالة',
+              'غامضة'
+            ],
+            correctIndex: 0,
+            explanation: 'تُفهم الحادثة الرمزية هنا بأنها تحمل دلالة وإشارة لأمر آخر وراء الحدث ذاته.'
+          },
+          {
+            id: 'p8_q15',
+            text: 'على من يجب أن يلقي أبو حيان لومه:',
+            options: [
+              'نفسه',
+              'مجتمعه',
+              'أعدائه',
+              'حكام عصره'
+            ],
+            correctIndex: 0,
+            explanation: 'لأن النص يشير إلى أنه تسبب في خلق أكثر إخفاقاته، فلومه يقع على نفسه.'
+          },
+          {
+            id: 'p8_q16',
+            text: 'وفقاً لما ورد في الفقرة (يمكن أن نقول أن السبب في سوء أحوال «التوحيدي»):',
+            options: [
+              'ما سببه لنفسه',
+              'عدم استجابة الحكام ورجال الدولة له',
+              'أعداء من الكتاب والشعراء',
+              'سوء حظه'
+            ],
+            correctIndex: 0,
+            explanation: 'أشار النص صراحة إلى أن التوحيدي تسبب في خلق أكثر إخفاقاته.'
+          },
+          {
+            id: 'p8_q17',
+            text: 'ألقى «أبو حيان» لومه على:',
+            options: [
+              'نفسه',
+              'مجتمعه',
+              'أعدائه',
+              'حكام عصره'
+            ],
+            correctIndex: 1,
+            explanation: 'في واقع سلوكه المذكور في النص، ألقى التوحيدي باللوم والاحتجاج على مجتمعه وأهل عصره.'
+          },
+          {
+            id: 'p8_q18',
+            text: 'وفقاً للفقرة (4، يمكن أن يعزى إخفاق التوحيدي في معظمه إلى):',
+            options: [
+              'ما فعل به مجتمعه',
+              'حظه العاثر',
+              'ما فعل به منافسوه',
+              'ما فعل هو بنفسه (ما فعل به نفسه)'
+            ],
+            correctIndex: 3,
+            explanation: 'يُعزى إخفاقه في معظمه إلى ما جناه على نفسه من حدة طبع وصراع ومواقف.'
+          }
+        ]
+      },
+      {
+        id: 'p9',
+        title: 'قصة المنصور وعيسى بن موسى ويونس بن أبي فروة',
+        sourceRef: 'الصورة 7',
+        text: 'حكى محمد بن عبدوس الجهشياري، في كتاب الوزراء: أن المنصور لما حج، بعد تقليد المهدي العهد، وتقديمه فيه على عيسى بن موسى، دفع عمه عبد الله بن علي، إلى عيسى بن موسى، ليعتقله وأمره سراً بقتله، وكان يونس بن أبي فروة يكتب لعيسى بن موسى، فعزم عيسى على قتل عبد الله بن علي، ثم تعقب الرأي، فدعا يونس، فأخبره بالخبر، وشاوره، فقال له يونس: نشدتك الله ألا تفعل، فإنه يريد أن يقتله بك، ويقتلك به، لأنه أمرك بقتله سراً، ويجحدك ذلك في العلانية ولكن استره حيث لا يطلع عليه أحد، فإن طلبه منك علانية، دفعته إليه، وإياك أن ترده إليه سراً أبداً، بعد أن قد ظهر حصوله في يدك علانية، ففعل عيسى ذلك وانصرف المنصور من حجه، وعنده أن عيسى قد قتل عبد الله، فدس إلى عمومته، من يشير عليهم بمسألته في أخيهم عبد الله، فجاءوه يسألونه ذلك، فدعا بعيسى بن موسى، وسأله عنه بحضرتهم، فدنا منه عيسى بن موسى، وقال له، فيما بينه وبينه: ألم تأمرني بقتله؟ قال: معاذ الله! ما أمرتك بذلك، كذبت، ثم أقبل على عمومته، فقال: هذا قد أقر بقتل عبد الله، وادعى علي أني أمرته بذلك، وقد كذب، فشأنكم به، قال: فوثبوا عليه ليقتلوه، فلما رأى صورة أمره، صدق أبا جعفر، وأحضر عبد الله، فسلمه إليه بمحضر من الجماعة، فكان عيسى يشكر ليونس بن أبي فروة ذلك مدة عمره.',
+        questions: [
+          {
+            id: 'p9_q1',
+            text: 'لماذا شكر عيسى يونس؟',
+            options: [
+              'للوقوف معه',
+              'لكشف الخطة',
+              'لنصحه',
+              'لتخليه عنه'
+            ],
+            correctIndex: 2,
+            explanation: 'شكره عيسى لأنه قدم له النصيحة الحكيمة التي أنقذته من الوقوع في الفخ.'
+          },
+          {
+            id: 'p9_q2',
+            text: 'كلمة معاذ الله تدل على ........:',
+            options: [
+              'الاستنكار',
+              'التفصيل',
+              'التوضيح',
+              'التعليل'
+            ],
+            correctIndex: 0,
+            explanation: 'قالها المنصور مستنكراً ومنكراً ادعاء عيسى بأنه أمره بقتل عمه.'
+          },
+          {
+            id: 'p9_q3',
+            text: 'لماذا يونس نصحه ألا يرده سراً ........:',
+            options: [
+              'لأنه قد حصل ظهوره أمام الناس (لأنه قد أخذه أمام (بعلم) الناس)',
+              'لعظم جرمه',
+              'لخطورة الأمر',
+              'لمقام أخلاقه'
+            ],
+            correctIndex: 0,
+            explanation: 'لأن تسليمه سراً بعد علم الناس بوجوده لدى عيسى يعرضه للخطر والإنكار.'
+          },
+          {
+            id: 'p9_q4',
+            text: 'نوع إن في جملة (وإن طلبه منك علانية) ........:',
+            options: [
+              'توكيد',
+              'شرطية',
+              'وصل',
+              'تفصيل'
+            ],
+            correctIndex: 1,
+            explanation: '«إن» هنا أداة شرط جازمة تربط حصول الطلب العلني بجواب التسليم.'
+          },
+          {
+            id: 'p9_q5',
+            text: 'لماذا استشار عيسى يونس ........:',
+            options: [
+              'الوقوف معه',
+              'ليستشيره',
+              'يشاركه الفكرة',
+              'ليستنير برأيه'
+            ],
+            correctIndex: 3,
+            explanation: 'استشاره ليستنير برأيه ويجد مخرجاً آمناً في موقف خطير.'
+          },
+          {
+            id: 'p9_q6',
+            text: '(وإن طلبه منك علانية، فرده إليه) علاقة الجملة الأولى بالثانية ........ // علاقة (وإن طلب منك علانية) بـ (دفعته إليه) ........:',
+            options: [
+              'شرطية',
+              'جزئية',
+              'جزائية',
+              'سببية'
+            ],
+            correctIndex: 0,
+            explanation: 'العلاقة علاقة شرط وجوابه (أسلوب شرط).'
+          },
+          {
+            id: 'p9_q7',
+            text: 'علاقة كلمة (ليقتلوه) بما قبلها ........:',
+            options: [
+              'تعليلية',
+              'تحليلية',
+              'نتيجة'
+            ],
+            correctIndex: 0,
+            explanation: 'اللام لام التعليل، فالجملة تبين العلة والسبب من وثوب العمومة عليه.'
+          },
+          {
+            id: 'p9_q8',
+            text: 'جملة (مدة عمره) يُفهم منها ........:',
+            options: [
+              'كل عمره',
+              'نسيان الجميل',
+              'الوفاء بالجميل',
+              'الحاجة إليه'
+            ],
+            correctIndex: 2,
+            explanation: 'استمرار شكره طوال عمره يدل على حفظ الجميل والوفاء به.'
+          },
+          {
+            id: 'p9_q9',
+            text: 'لماذا طلب منه أن يقتله سراً ........:',
+            options: [
+              'لخطورة الأمر',
+              'لخوفهم',
+              'ليتخلص منهما',
+              'لحمقهم'
+            ],
+            correctIndex: 0,
+            explanation: 'لأن الأمر بالغ الخطورة وحساس للغاية ولا يحتمل الإعلان المباشر.'
+          },
+          {
+            id: 'p9_q10',
+            text: 'أفضل عنوان لمضمون النص ........:',
+            options: [
+              'في العجلة الندامة',
+              'حياة المنصور',
+              'لا خاب من استشار',
+              'المهدي ولياً للعهد'
+            ],
+            correctIndex: 2,
+            explanation: 'نجاة عيسى جاءت بفضل استشارته ليونس والأخذ برأيه، فالعنوان الأنسب «لا خاب من استشار».'
+          },
+          {
+            id: 'p9_q11',
+            text: 'يمكن استبدال جملة (كلمه بينه وبينه) بكلمة ........:',
+            options: [
+              'سراً',
+              'خلوة',
+              'منفرداً',
+              'مشافهة'
+            ],
+            correctIndex: 0,
+            explanation: 'الكلام بين شخصين دون غيرهما هو كلام سري، ويُعبر عنه بـ «سراً».'
+          }
+        ]
+      },
+      {
+        id: 'p10',
+        title: 'البيرو وإنتاج وتصدير القهوة',
+        sourceRef: 'الصورة 8',
+        text: 'بالرغم من أن البيرو ليست من أكثر عشر دول المنتجة للقهوة إلا أنها ضمن أكثر عشر دول مصدرة للقهوة.',
+        questions: [
+          {
+            id: 'p10_q1',
+            text: 'أي مما يأتي صحيح؟ (أي الجمل صحيحة بالنسبة للنص):',
+            options: [
+              'هناك عشر دول على الأقل تنتج القهوة أكثر من البيرو',
+              'ليس كل الدول التي تصدر قهوة تعتبر منتجة لها (الدول المصدرة ليست نفس الدول المنتجة)',
+              'الدول المصدرة تختلف عن الدول المنتجة'
+            ],
+            correctIndex: 0,
+            explanation: 'بما أن البيرو ليست من أكثر عشر دول إنتاجاً، فهناك على الأقل عشر دول تنتج أكثر منها.'
+          },
+          {
+            id: 'p10_q2',
+            text: 'يُستفاد من النص:',
+            options: [
+              'البيرو تحتل المرتبة العاشرة',
+              'البيرو من أكثر 10 دول مصدرة له',
+              'البيرو تستفيد من التصدير أكثر من الإنتاج',
+              'البيرو لا تستفيد من تصدير القهوة'
+            ],
+            correctIndex: 1,
+            explanation: 'نص العبارة صراحة على أن البيرو ضمن أكثر عشر دول مُصدّرة للقهوة.'
+          }
+        ]
+      },
+      {
+        id: 'p11',
+        title: 'القمر الصناعي ورواد الفضاء',
+        sourceRef: 'الصورة 9',
+        text: 'القمر الصناعي هو جهاز من صنع بشري يدور في فلك في الفضاء الخارجي حول الأرض أو حول كوكب آخر، ويقوم بأعمال عديدة مثل الاتصالات والفحص والكشف، ويقوم رواد الفضاء بعض الأحيان باصطحاب الحيوانات الأليفة معهم إلى الفضاء كما يقوم البعض باصطحاب النباتات لزراعتها والبحث في إمكانية استمرار كلاهما في العيش في الفضاء ويقوم رائد الفضاء بأعمال الصيانة في القمر الصناعي وإجراء التصليحات اللازمة فيه. يتم ذلك غالباً باستخدام الذراع الآلية للمكوك الفضائي أو سحب القمر الصناعي إلى منطقة الحمولة للمكوك ليسهل العمل أكثر. أو يرتدي رائد الفضاء بذلة خاصة ويخرج سباحاً في الفضاء متجهاً لإصلاح القمر الصناعي. ويقوم رواد الفضاء بتقديم العلاج لبعضهم البعض في حال تعرض أحدهم لوعكة صحية فهم مدربون على ممارسة الطب بشكل جيد.',
+        questions: [
+          {
+            id: 'p11_q1',
+            text: 'أي مما يلي لا يعد من مهام أو وظائف رواد الفضاء؟',
+            options: [
+              'رياضية',
+              'ميكانيكية',
+              'زراعية',
+              'طبية'
+            ],
+            correctIndex: 0,
+            explanation: 'ذكر النص مهام تتعلق بالزراعة والصيانة الميكانيكية والعلاج الطبي، ولم يذكر مهمة رياضية.'
+          },
+          {
+            id: 'p11_q2',
+            text: 'الجملة الأولى «القمر الصناعي هو جهاز من صنع بشري .....»:',
+            options: [
+              'تعريف',
+              'تقرير'
+            ],
+            correctIndex: 0,
+            explanation: 'تحدد الجملة ماهية القمر الصناعي وخصائصه الأساسية، فهي تعريف له.'
+          },
+          {
+            id: 'p11_q3',
+            text: 'الكاتب في مطلع النص يتحدث عن ........:',
+            options: [
+              'أنواع القمر الصناعي',
+              'تعريف القمر الصناعي',
+              'تصنيع القمر الصناعي'
+            ],
+            correctIndex: 1,
+            explanation: 'يبدأ النص بتعريف القمر الصناعي وبيان فلكه ووظائفه العامة.'
+          },
+          {
+            id: 'p11_q4',
+            text: 'الشيء الذي لم يذكر أنه من أعمال رواد الفضاء في القطعة ........:',
+            options: [
+              'الزراعة',
+              'الميكانيكا',
+              'الطب',
+              'التجارة'
+            ],
+            correctIndex: 3,
+            explanation: 'لم ترد التجارة ضمن أنشطة رواد الفضاء في القطعة، بينما وردت الزراعة والصيانة والطب.'
+          },
+          {
+            id: 'p11_q5',
+            text: 'تتحدث القطعة عن رواد الفضاء من حيث ........:',
+            options: [
+              'أسرارهم',
+              'تجاربهم',
+              'مشروعاتهم',
+              'مستقبلهم'
+            ],
+            correctIndex: 2,
+            explanation: 'تستعرض القطعة أعمالهم ومشروعاتهم وتجاربهم البحثية والصيانة في الفضاء، والخيار المحدد هو «مشروعاتهم».'
+          },
+          {
+            id: 'p11_q6',
+            text: 'يُستنتج مما ذكر في النص أن عدد المخلوقات الحية ........:',
+            options: [
+              '2',
+              '3',
+              '4',
+              '5'
+            ],
+            correctIndex: 1,
+            explanation: 'تُذكر في سياق الكائنات/المخلوقات الحية المقصودة في السؤال ثلاثة عناصر (الإنسان/رائد الفضاء، الحيوانات الأليفة، النباتات).'
+          },
+          {
+            id: 'p11_q7',
+            text: 'الضمير في كلمة (فيه) في عبارة (وإجراء التصليحات اللازمة فيه) يعود على ........:',
+            options: [
+              'النباتات',
+              'الفضاء',
+              'الذراع الآلية',
+              'القمر الصناعي'
+            ],
+            correctIndex: 3,
+            explanation: 'التصليحات اللازمة تُجرى في «القمر الصناعي».'
+          }
+        ]
+      },
+      {
+        id: 'p12',
+        title: 'قطعة السلوك الاستهلاكي',
+        sourceRef: 'الصورة 10',
+        text: 'أغرق السلوك الاستهلاكي المكثف الإنسان في طوفان من المشاكل المتعلقة بتلوث البيئة، وما لم يأخذ الإنسان حذره فقد يغرقه هذا السلوك في طوفان حقيقي. ولا يمكن أن نلقي اللوم على الإنسان المعاصر كما يردد الكثيرون بأن الإنسان في عصرنا أسوأ من الإنسان في الماضي، لأن في كل زمان حسناته وخطاياه وعلى قدر حسناته تكون خطاياه، ويعتبر السلوك الاستهلاكي للإنسان المعاصر أكبر مشكلاته التي أدت إلى التلوث البيئي. إن الإنسان المعاصر، خاصة إنسان الدول الصناعية المتقدمة، غالباً ما يكون في غاية النضج، ولكن سلوكه الاستهلاكي يكون متناقضاً تماماً مع هذا النضج، وفي دراسة أجريت في ألمانيا في أوائل الثمانينات احتل التلوث البيئي مرتبة عالية في أولويات الهموم، ولكن مع عام 1984 قفز هذا الهم إلى المرتبة الثانية ومنذ عام 1989 استأثرت مشكلة التلوث بالمركز الأول عن الاهتمام الشعبي بألمانيا. وقد أظهرت نتائج الدراسة أن كثيراً من الألمانين على استعداد لتغيير أساليب تسوقهم وتحمل بعض التضحيات من أجل صيانة البيئة، ومع ذلك فلم يحدث أي تغيير واقع بخصوص السلوك الاستهلاكي للمواطن الألماني. وهذا ليس حكراً على الألمان على ما عليه الشعوب الأخرى. ولعل الكم الهائل من الإعلانات الدعائية التي تزخر بها أجهزة الإعلام المرئية والمسموعة والمقروءة هو أحد المقاييس لنزعة الاستهلاك التي ألمّت بالإنسان المعاصر، إذ أن هذه الإعلانات المكلفة لا جدوى منها ما لم يكن الاستهلاك يغطي تكاليفها ويزيد كثيراً، حتى أصبح الإنسان الحديث ليس مجرد كائن استهلاكي، بل هو أيضاً متخبط في هذا الاستهلاك. يعيش إنسان اليوم بأسلوب استهلاكي غير مسؤول وكأن لسان حاله يقول: أنا وبعدي الطوفان، ولكنه كنوع من الأحياء التي تسعى بالغريزة إلى الحفاظ على نفسها من الانقراض، بل لا بد أن يشغل فكره دائماً بالسؤال عن شكل البيئة التي سوف يتركها من بعده لأبنائه وأحفاده. ومهما يكن من أمر الحاضر، فمن المتيقن أن العقود القليلة القادمة سوف يتحسن فيها السلوك الاستهلاكي للإنسان من أجل الحفاظ على البيئة.',
+        questions: [
+          {
+            id: 'p12_q1',
+            text: 'أنسب عنوان للنص هو:',
+            options: [
+              'السلوك الاستهلاكي والتلوث',
+              'متناقضات في السلوك الاستهلاكي',
+              'السلوك الاستهلاكي قديماً وحديثاً',
+              'الإعلانات وأثرها في الاستهلاك (سلوكيات الإنسان قديمها وحديثها)'
+            ],
+            correctIndex: 0,
+            explanation: 'يربط النص بين السلوك الاستهلاكي المكثف وتفاقم مشكلة التلوث البيئي وضرورة معالجتها.'
+          },
+          {
+            id: 'p12_q2',
+            text: 'من الفقرة (العلاقة بين وعي الإنسان وسلوكه الاستهلاكي ........):',
+            options: [
+              'متناقضة',
+              'طردية',
+              'متلازمة',
+              'نسبية'
+            ],
+            correctIndex: 0,
+            explanation: 'ذكر النص أن سلوك الإنسان الاستهلاكي يكون متناقضاً تماماً مع نضجه ووعيه بأهمية حماية البيئة.'
+          }
+        ]
+      }
+    ];
+
+    // حالة التطبيق العامة
+    const state = {
+      selectedPassageId: 'ALL', // 'ALL' أو معرف قطعة محدد مثل 'p1'
+      userAnswers: {}, // { questionId: optionIndex }
+      instantGrading: true, // true = تصحيح فوري، false = تصحيح عند التسليم
+      isSubmitted: false, // هل تم تسليم الاختبار لعرض التقرير؟
+      timerRunning: false,
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    // دالة مساعدة للحصول على الأسئلة حسب الفلتر الحالي
+    function getScopedPassages() {
+      if (state.selectedPassageId === 'ALL') {
+        return QUIZ_DATA;
+      }
+      return QUIZ_DATA.filter(p => p.id === state.selectedPassageId);
+    }
+
+    function getScopedQuestions() {
+      return getScopedPassages().flatMap(p => p.questions);
+    }
+
+    // إظهار وإخفاء رسالة تنبيه داخلية
+    function showNotice(msg, type = 'info') {
+      const box = document.getElementById('inlineNotice');
+      const textEl = document.getElementById('inlineNoticeText');
+      box.className = 'mb-5 rounded-2xl border px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3';
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+      } else if (type === 'warn') {
+        box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+      } else {
+        box.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-800');
+      }
+      textEl.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      document.getElementById('inlineNotice').classList.add('hidden');
+    }
+
+    // بناء أزرار التبويب والفلترة للقطع
+    function renderPassageTabs() {
+      const container = document.getElementById('passageTabsContainer');
+      const badge = document.getElementById('activeScopeBadge');
+      container.innerHTML = '';
+
+      const allTab = document.createElement('button');
+      allTab.type = 'button';
+      const totalAllQ = QUIZ_DATA.reduce((sum, p) => sum + p.questions.length, 0);
+      allTab.textContent = `الاختبار الشامل (${QUIZ_DATA.length} قطع • ${totalAllQ} سؤال)`;
+      allTab.className = `shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+        state.selectedPassageId === 'ALL'
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+      }`;
+      allTab.onclick = () => selectPassageScope('ALL');
+      container.appendChild(allTab);
+
+      QUIZ_DATA.forEach((passage, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = state.selectedPassageId === passage.id;
+        btn.textContent = `${idx + 1}. ${passage.title} (${passage.questions.length})`;
+        btn.className = `shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }`;
+        btn.onclick = () => selectPassageScope(passage.id);
+        container.appendChild(btn);
+      });
+
+      if (state.selectedPassageId === 'ALL') {
+        badge.textContent = `الاختبار الشامل (${QUIZ_DATA.length} قطع • ${totalAllQ} سؤال)`;
+      } else {
+        const current = QUIZ_DATA.find(p => p.id === state.selectedPassageId);
+        badge.textContent = current ? `${current.title} (${current.sourceRef})` : '';
+      }
+    }
+
+    // تغيير نطاق القطع المعروضة
+    function selectPassageScope(scopeId) {
+      state.selectedPassageId = scopeId;
+      state.isSubmitted = false;
+      document.getElementById('resultsSection').classList.add('hidden');
+      hideNotice();
+      renderPassageTabs();
+      renderPassagesAndQuestions();
+      updateProgressAndStats();
+    }
+
+    // رسم القطع والأسئلة التفاعلية
+    function renderPassagesAndQuestions() {
+      const container = document.getElementById('passagesContainer');
+      container.innerHTML = '';
+      const passages = getScopedPassages();
+
+      let globalQuestionCounter = 0;
+
+      passages.forEach((passage, pIndex) => {
+        const passageCard = document.createElement('article');
+        passageCard.id = `card_${passage.id}`;
+        passageCard.className = 'bg-white rounded-3xl border border-slate-200 shadow-soft overflow-hidden';
+
+        // رأس القطعة
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2';
+        headerDiv.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-white/15 text-sky-300 font-extrabold text-sm flex items-center justify-center">
+              ${state.selectedPassageId === 'ALL' ? pIndex + 1 : QUIZ_DATA.findIndex(x => x.id === passage.id) + 1}
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">${passage.title}</h2>
+              <p class="text-xs text-slate-300">${passage.sourceRef} • عدد الأسئلة: ${passage.questions.length}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="selectPassageScope('${passage.id}')"
+            class="text-xs font-bold bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-xl transition ${state.selectedPassageId !== 'ALL' ? 'hidden' : ''}"
+          >
+            التدرب على هذه القطعة فقط
+          </button>
+        `;
+        passageCard.appendChild(headerDiv);
+
+        // نص القطعة القرائية
+        const textBox = document.createElement('div');
+        textBox.className = 'p-5 sm:p-7 bg-indigo-50/40 border-b border-slate-200';
+        textBox.innerHTML = `
+          <div class="flex items-center gap-2 text-xs font-extrabold text-indigo-800 mb-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+            </svg>
+            <span>النص القرائي</span>
+          </div>
+          <p class="passage-text text-slate-800 font-medium text-justify">${passage.text}</p>
+        `;
+        passageCard.appendChild(textBox);
+
+        // قائمة أسئلة القطعة
+        const questionsWrapper = document.createElement('div');
+        questionsWrapper.className = 'p-5 sm:p-7 space-y-6';
+
+        passage.questions.forEach((q, qIdx) => {
+          globalQuestionCounter++;
+          const userChoice = state.userAnswers[q.id];
+          const hasAnswered = userChoice !== undefined;
+          const showFeedback = (state.instantGrading && hasAnswered) || state.isSubmitted;
+
+          const qBlock = document.createElement('div');
+          qBlock.id = `q_${q.id}`;
+          qBlock.className = 'rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 transition';
+
+          const qHeader = document.createElement('div');
+          qHeader.className = 'flex items-start gap-3 mb-4';
+          qHeader.innerHTML = `
+            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+              ${qIdx + 1}
+            </span>
+            <div class="flex-1">
+              <div class="text-xs font-bold text-slate-400 mb-0.5">سؤال عام #${globalQuestionCounter}</div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed">${q.text}</h3>
+            </div>
+          `;
+          qBlock.appendChild(qHeader);
+
+          const optionsList = document.createElement('div');
+          optionsList.className = 'grid grid-cols-1 md:grid-cols-2 gap-2.5';
+
+          const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+
+          q.options.forEach((optText, optIdx) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            const isSelected = userChoice === optIdx;
+            const isCorrectOpt = optIdx === q.correctIndex;
+
+            let btnClasses = 'w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold transition flex items-center gap-3 ';
+
+            if (showFeedback) {
+              if (isCorrectOpt) {
+                btnClasses += 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500';
+              } else if (isSelected && !isCorrectOpt) {
+                btnClasses += 'bg-rose-50 border-rose-500 text-rose-900 ring-1 ring-rose-500';
+              } else {
+                btnClasses += 'bg-white border-slate-200 text-slate-500 opacity-75';
+              }
+            } else {
+              if (isSelected) {
+                btnClasses += 'bg-indigo-600 border-indigo-600 text-white shadow-sm';
+              } else {
+                btnClasses += 'bg-white border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/40';
+              }
+            }
+
+            optBtn.className = btnClasses;
+            optBtn.onclick = () => handleSelectOption(q.id, optIdx);
+
+            const badgeSpan = document.createElement('span');
+            badgeSpan.className = `w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${
+              showFeedback && isCorrectOpt
+                ? 'bg-emerald-600 text-white'
+                : showFeedback && isSelected && !isCorrectOpt
+                ? 'bg-rose-600 text-white'
+                : isSelected && !showFeedback
+                ? 'bg-white text-indigo-700'
+                : 'bg-slate-100 text-slate-700'
+            }`;
+            badgeSpan.textContent = arabicLetters[optIdx] || (optIdx + 1);
+
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'flex-1 leading-snug';
+            labelSpan.textContent = optText;
+
+            optBtn.appendChild(badgeSpan);
+            optBtn.appendChild(labelSpan);
+
+            if (showFeedback) {
+              const statusIcon = document.createElement('span');
+              statusIcon.className = 'text-xs font-extrabold shrink-0';
+              if (isCorrectOpt) {
+                statusIcon.textContent = '✓ صحيحة';
+                statusIcon.classList.add('text-emerald-700');
+              } else if (isSelected) {
+                statusIcon.textContent = '✕ إجابتك';
+                statusIcon.classList.add('text-rose-700');
+              }
+              optBtn.appendChild(statusIcon);
+            }
+
+            optionsList.appendChild(optBtn);
+          });
+
+          qBlock.appendChild(optionsList);
+
+          // صندوق الشرح والتوضيح عند تفعيل التغذية الراجعة أو التسليم
+          if (showFeedback) {
+            const isUserRight = userChoice === q.correctIndex;
+            const expBox = document.createElement('div');
+            expBox.className = `mt-3.5 rounded-xl border p-3.5 text-xs sm:text-sm leading-relaxed ${
+              !hasAnswered
+                ? 'bg-amber-50/90 border-amber-200 text-amber-900'
+                : isUserRight
+                ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+                : 'bg-rose-50/80 border-rose-200 text-rose-900'
+            }`;
+
+            const statusTitle = !hasAnswered
+              ? 'لم تتم الإجابة على هذا السؤال — الإجابة الصحيحة موضحة أعلاه.'
+              : isUserRight
+              ? 'أحسنت! إجابتك صحيحة.'
+              : `إجابتك غير صحيحة. الإجابة الصحيحة هي: «${q.options[q.correctIndex]}».`;
+
+            expBox.innerHTML = `
+              <div class="font-extrabold mb-1">${statusTitle}</div>
+              <div class="opacity-95"><span class="font-bold">الشرح من النص:</span> ${q.explanation}</div>
+            `;
+            qBlock.appendChild(expBox);
+          }
+
+          questionsWrapper.appendChild(qBlock);
+        });
+
+        passageCard.appendChild(questionsWrapper);
+        container.appendChild(passageCard);
+      });
+    }
+
+    // اختيار إجابة لسؤال محدد
+    function handleSelectOption(questionId, optionIndex) {
+      state.userAnswers[questionId] = optionIndex;
+      renderPassagesAndQuestions();
+      updateProgressAndStats();
+      if (state.isSubmitted) {
+        renderResultsSummary();
+      }
+    }
+
+    // تحديث شريط التقدم والعدادات الحية
+    function updateProgressAndStats() {
+      const scopedQuestions = getScopedQuestions();
+      const total = scopedQuestions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      scopedQuestions.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.correctIndex) {
+            correctCount++;
+          } else {
+            wrongCount++;
+          }
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById('progressSummaryText').textContent = `تمت الإجابة على ${answeredCount} من ${total} سؤال`;
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      document.getElementById('liveCorrectCount').textContent = correctCount;
+      document.getElementById('liveWrongCount').textContent = wrongCount;
+    }
+
+    // تبديل نمط التصحيح (فوري / في نهاية الاختبار)
+    function toggleGradingMode() {
+      state.instantGrading = !state.instantGrading;
+      const label = document.getElementById('gradingModeText');
+      label.textContent = state.instantGrading ? 'التصحيح: فوري' : 'التصحيح: عند التسليم';
+      showNotice(
+        state.instantGrading
+          ? 'تم تفعيل التصحيح الفوري: ستظهر صحة الإجابة والشرح بمجرد اختيارك.'
+          : 'تم تفعيل التصحيح عند التسليم: سيتم إخفاء النتيجة والشرح حتى تضغط على «تسليم الاختبار».',
+        'info'
+      );
+      renderPassagesAndQuestions();
+    }
+
+    // التحكم بالمؤقت الاختياري
+    function toggleTimer() {
+      const label = document.getElementById('timerStatusLabel');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        state.timerRunning = false;
+        label.textContent = 'استئناف المؤقت';
+      } else {
+        state.timerRunning = true;
+        label.textContent = 'إيقاف المؤقت';
+        state.timerInterval = setInterval(() => {
+          state.elapsedSeconds++;
+          updateTimerDisplay();
+        }, 1000);
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(state.elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    // تسليم الاختبار وعرض التقرير التفصيلي
+    function submitQuiz() {
+      state.isSubmitted = true;
+      if (state.timerRunning) {
+        toggleTimer();
+      }
+      renderPassagesAndQuestions();
+      renderResultsSummary();
+
+      const resultsSec = document.getElementById('resultsSection');
+      resultsSec.classList.remove('hidden');
+      resultsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showNotice('تم تسليم الاختبار بنجاح! يمكنك استعراض درجتك وتفصيل كل قطعة والشروحات.', 'success');
+    }
+
+    // بناء بطاقات التقرير والدرجات حسب القطعة
+    function renderResultsSummary() {
+      const passages = getScopedPassages();
+      const allScopedQ = passages.flatMap(p => p.questions);
+      const totalQ = allScopedQ.length;
+
+      let correctTotal = 0;
+      let wrongTotal = 0;
+      let unansweredTotal = 0;
+
+      allScopedQ.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans === undefined) {
+          unansweredTotal++;
+        } else if (ans === q.correctIndex) {
+          correctTotal++;
+        } else {
+          wrongTotal++;
+        }
+      });
+
+      const pct = totalQ > 0 ? Math.round((correctTotal / totalQ) * 100) : 0;
+      document.getElementById('finalScorePercent').textContent = `${pct}%`;
+      document.getElementById('finalCorrect').textContent = correctTotal;
+      document.getElementById('finalWrong').textContent = wrongTotal;
+      document.getElementById('finalUnanswered').textContent = unansweredTotal;
+
+      let msg = '';
+      if (pct >= 90) {
+        msg = 'ممتاز جداً! مستوى فائق في تحليل النصوص واستيعاب المقروء.';
+      } else if (pct >= 75) {
+        msg = 'جيد جداً! فهم قوي لمعظم الأفكار والعلاقات النصية.';
+      } else if (pct >= 50) {
+        msg = 'جيد، وتحتاج إلى مراجعة بعض الشروحات والعودة لتفاصيل النصوص لتعزيز دقتك.';
+      } else {
+        msg = 'فرصة جيدة للتدرب مجدداً؛ راجع الشروحات المرفقة مع كل سؤال ثم أعد المحاولة.';
+      }
+      document.getElementById('resultMessage').textContent = msg;
+
+      const grid = document.getElementById('passageBreakdownGrid');
+      grid.innerHTML = '';
+
+      passages.forEach(p => {
+        const pTotal = p.questions.length;
+        let pCorrect = 0;
+        p.questions.forEach(q => {
+          if (state.userAnswers[q.id] === q.correctIndex) pCorrect++;
+        });
+        const pPct = pTotal > 0 ? Math.round((pCorrect / pTotal) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${p.title}</h4>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                pPct >= 75 ? 'bg-emerald-100 text-emerald-800' : pPct >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+              }">${pPct}%</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">الدرجة: ${pCorrect} من ${pTotal}</p>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full" style="width: ${pPct}%;"></div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // الانتقال إلى وضع مراجعة الإجابات
+    function reviewAnswersMode() {
+      state.isSubmitted = true;
+      renderPassagesAndQuestions();
+      const firstCard = document.getElementById('passagesContainer');
+      if (firstCard) {
+        firstCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // إعادة محاولة النطاق الحالي فقط
+    function retakeCurrentScope() {
+      const scopedQ = getScopedQuestions();
+      scopedQ.forEach(q => {
+        delete state.userAnswers[q.id];
+      });
+      state.isSubmitted = false;
+      document.getElementById('resultsSection').classList.add('hidden');
+      renderPassagesAndQuestions();
+      updateProgressAndStats();
+      showNotice('تم مسح إجابات هذا القسم لبدء محاولة جديدة.', 'info');
+    }
+
+    // نافذة إعادة الضبط الكامل
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function confirmResetAll() {
+      state.userAnswers = {};
+      state.isSubmitted = false;
+      state.elapsedSeconds = 0;
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      state.timerRunning = false;
+      document.getElementById('timerStatusLabel').textContent = 'تشغيل المؤقت';
+      updateTimerDisplay();
+      document.getElementById('resultsSection').classList.add('hidden');
+      closeResetModal();
+      renderPassagesAndQuestions();
+      updateProgressAndStats();
+      showNotice('تمت إعادة ضبط الاختبار بالكامل.', 'info');
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // تهيئة التطبيق عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPassageTabs();
+      renderPassagesAndQuestions();
+      updateProgressAndStats();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
+```
