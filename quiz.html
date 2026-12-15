@@ -4,45 +4,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار القدرات العامة — القسم اللفظي الشامل | وسن الزهراني</title>
+  <title>اختبار القدرات العامة — القسم اللفظي (93 سؤالاً)</title>
   <style>
-    /* ==========================================================================
-       متغيرات الألوان والتنسيق العام (RTL) - بدون مكتبات أو روابط خارجية
-       ========================================================================== */
-    :root {
-      --primary: #0f6e66;
-      --primary-dark: #0a4e48;
-      --primary-soft: #e6f3f1;
-      --primary-border: #b8ddd8;
-      --bg-page: #f4f7f6;
-      --surface: #ffffff;
-      --surface-muted: #f8faf9;
-      --text-main: #162322;
-      --text-secondary: #4a5d5b;
-      --text-muted: #6c7e7c;
-      --border: #dce5e3;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --success-border: #86efac;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --danger-border: #fca5a5;
-      --rose-btn: #be123c;
-      --rose-btn-hover: #9f1239;
-      --ai-bg: #fef3c7;
-      --ai-text: #92400e;
-      --ai-border: #fcd34d;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 2px 8px rgba(15, 110, 102, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 110, 102, 0.09);
+    /* إعادة ضبط أساسية ونظام تصميم عربي نظيف بدون أي اعتماد خارجي */
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --bg-orange-soft: #fff7ed;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border-light: #e2e8f0;
+      --border-orange: #fdba74;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --amber: #f59e0b;
+      --green-bg: #ecfdf5;
+      --green-border: #10b981;
+      --green-text: #065f46;
+      --red-bg: #fff1f2;
+      --red-border: #f43f5e;
+      --red-text: #9f1239;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
     }
 
     html {
@@ -50,2149 +42,2005 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg-page);
+      margin: 0;
+      font-family: "Tahoma", "Arial", "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #f8fafc 0%, #fff7ed 50%, #f1f5f9 100%);
       color: var(--text-main);
-      line-height: 1.75;
-      direction: rtl;
-      text-align: right;
+      line-height: 1.65;
       min-height: 100vh;
     }
 
-    /* ==========================================================================
-       الشريط العلوي الثابت
-       ========================================================================== */
+    /* الشريط العلوي الثابت */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background-color: var(--surface);
-      border-bottom: 2px solid var(--primary-soft);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-orange);
       box-shadow: var(--shadow-sm);
     }
 
-    .topbar-inner {
-      max-width: 980px;
+    .container {
+      width: 100%;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 0 16px;
+    }
+
+    .topbar-inner {
+      padding: 12px 0;
+    }
+
+    .topbar-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .brand-block h1 {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.35;
-    }
-
-    .brand-author {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-
-    .topbar-controls {
+    .brand {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
 
-    .progress-badge {
-      background-color: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      padding: 7px 14px;
-      border-radius: 999px;
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #ffffff;
       font-weight: 800;
-      font-size: 0.9rem;
-      white-space: nowrap;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-subtle);
     }
 
     .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.12s ease, border-color 0.16s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 15px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      transition: background-color 0.2s ease, transform 0.12s ease, border-color 0.2s ease;
-      white-space: nowrap;
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: scale(0.98);
     }
 
-    .btn-errors {
-      background-color: var(--rose-btn);
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      border-color: var(--border-light);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-orange-soft);
+      border-color: var(--border-orange);
+      color: var(--orange-dark);
+    }
+
+    .btn-dark {
+      background: var(--text-main);
       color: #ffffff;
     }
 
-    .btn-errors:hover {
-      background-color: var(--rose-btn-hover);
+    .btn-dark:hover:not(:disabled) {
+      background: #1e293b;
     }
 
-    .btn-errors.active-filter {
-      outline: 3px solid #fecdd3;
-    }
-
-    .btn-submit {
-      background-color: var(--primary);
+    .btn-orange {
+      background: var(--orange);
       color: #ffffff;
     }
 
-    .btn-submit:hover {
-      background-color: var(--primary-dark);
+    .btn-orange:hover:not(:disabled) {
+      background: var(--orange-dark);
     }
 
-    .btn-reset {
-      background-color: var(--surface);
-      color: var(--primary);
-      border-color: var(--primary);
+    .btn-active-filter {
+      background: #334155;
+      color: #ffffff;
     }
 
-    .btn-reset:hover {
-      background-color: var(--primary-soft);
-    }
-
-    /* ==========================================================================
-       الحاوية الرئيسية وبطاقة التقديم والفلاتر
-       ========================================================================== */
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 22px 18px 56px;
-    }
-
-    .intro-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-right: 5px solid var(--primary);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .intro-card h2 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary);
+    /* شريط التقدم والعدادات */
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
       margin-bottom: 6px;
     }
 
-    .intro-card p {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
+    .progress-pct {
+      color: var(--orange);
+      font-weight: 800;
     }
 
-    .filter-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-tab {
-      background-color: var(--surface-muted);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      padding: 6px 13px;
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
       border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      overflow: hidden;
     }
 
-    .filter-tab:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
 
-    .filter-tab.active {
-      background-color: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .filter-status {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    /* ==========================================================================
-       بطاقة النتيجة النهائية وملخص الأخطاء
-       ========================================================================== */
-    .result-banner {
-      display: none;
-      background-color: var(--surface);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .result-banner.visible {
-      display: block;
-    }
-
-    .result-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .result-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .errors-summary-panel {
-      display: none;
-      background-color: var(--surface);
-      border: 2px solid var(--danger-border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .errors-summary-panel.visible {
-      display: block;
-    }
-
-    .errors-summary-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--danger-border);
-    }
-
-    .errors-summary-head h3 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--danger);
-    }
-
-    .error-summary-item {
-      background-color: #fef2f2;
-      border: 1px solid var(--danger-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .error-summary-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .error-summary-item .es-q {
-      font-weight: 800;
-      font-size: 0.94rem;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .error-summary-item .es-user {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--danger);
-      margin-bottom: 4px;
-    }
-
-    .error-summary-item .es-right {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--success);
-      margin-bottom: 4px;
-    }
-
-    .error-summary-item .es-exp {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .result-metrics {
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .metric-box {
-      background-color: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+    .stat-box {
+      border-radius: 11px;
+      padding: 6px 8px;
       text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
     }
 
-    .metric-box .val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
+    .stat-answered { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+    .stat-remaining { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .stat-correct { background: var(--green-bg); color: var(--green-text); border-color: #a7f3d0; }
+    .stat-wrong { background: var(--red-bg); color: var(--red-text); border-color: #fecdd3; }
 
-    .metric-box .val.ok {
-      color: var(--success);
-    }
-
-    .metric-box .val.err {
-      color: var(--danger);
-    }
-
-    .metric-box .lbl {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       بطاقة السؤال والقطعة والخيارات والتصحيح الفوري
-       ========================================================================== */
-    .questions-list {
+    /* المحتوى الرئيسي */
+    .main-content {
+      padding: 20px 0 48px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .question-card {
-      background-color: var(--surface);
-      border: 1.5px solid var(--border);
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .question-card.state-correct {
-      border-color: var(--success-border);
+    .summary-panel {
+      border-color: var(--border-orange);
     }
 
-    .question-card.state-wrong {
-      border-color: var(--danger-border);
+    .summary-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .q-meta {
+    .badge-orange {
+      display: inline-block;
+      background: #ffedd5;
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .badge-done {
+      display: inline-block;
+      background: #d1fae5;
+      color: var(--green-text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .summary-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .action-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
-    .q-num {
-      background-color: var(--primary);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .q-cat {
-      background-color: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
+    /* تنبيه الحالة داخل الصفحة بدلاً من alert */
+    .notice-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 3px 11px;
-      border-radius: 999px;
+      display: none;
     }
 
-    .q-ref {
-      background-color: var(--surface-muted);
+    .notice-banner.visible {
+      display: block;
+    }
+
+    /* شريط التنقل السريع */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-label {
+      font-size: 12px;
+      font-weight: 800;
       color: var(--text-muted);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
+      margin-left: 4px;
     }
 
-    .q-ai-badge {
-      background-color: var(--ai-bg);
-      color: var(--ai-text);
-      border: 1px solid var(--ai-border);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 999px;
+    .jump-btn {
+      background: var(--bg-orange-soft);
+      border: 1px solid var(--border-orange);
+      color: var(--orange-dark);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .q-status-pill {
-      margin-right: auto;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 999px;
+    .jump-btn:hover {
+      background: #ffedd5;
     }
 
-    .q-status-pill.correct {
-      background-color: var(--success-bg);
-      color: var(--success);
-    }
-
-    .q-status-pill.wrong {
-      background-color: var(--danger-bg);
-      color: var(--danger);
-    }
-
+    /* بطاقة القطعة المرجعية */
     .passage-box {
-      background-color: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      border-right: 4px solid var(--primary);
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid var(--orange);
       border-radius: var(--radius-md);
       padding: 14px 16px;
       margin-bottom: 14px;
-    }
-
-    .passage-title {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .passage-text {
-      font-size: 0.94rem;
-      color: var(--text-main);
+      font-size: 14px;
+      color: #1e293b;
       white-space: pre-line;
     }
 
-    .q-prompt {
-      font-size: 1.04rem;
+    .passage-heading {
+      display: block;
       font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 14px;
-      line-height: 1.65;
+      color: var(--orange-dark);
+      font-size: 13px;
+      margin-bottom: 6px;
     }
 
-    .options-grid {
+    /* بطاقة السؤال */
+    .questions-stack {
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card.is-correct {
+      border-color: #6ee7b7;
+    }
+
+    .q-card.is-wrong {
+      border-color: #fda4af;
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-num-wrap {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .option-btn {
+    /* رقم السؤال محاط بالبرتقالي كما في المطلوب */
+    .q-num-orange {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--orange);
+      background: var(--bg-orange-soft);
+      color: var(--orange-dark);
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-cat {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .q-source {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
       width: 100%;
       text-align: right;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background-color: var(--surface-muted);
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       color: var(--text-main);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .option-btn:hover {
-      border-color: var(--primary);
-      background-color: var(--primary-soft);
+    .opt-btn:hover:not(:disabled) {
+      background: var(--bg-orange-soft);
+      border-color: var(--orange);
     }
 
-    .option-btn.opt-correct {
-      background-color: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success);
+    .opt-btn:disabled {
+      cursor: default;
     }
 
-    .option-btn.opt-wrong {
-      background-color: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger);
+    .opt-btn.opt-right {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 800;
     }
 
-    .option-btn.opt-dimmed {
-      opacity: 0.72;
+    .opt-btn.opt-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 800;
+    }
+
+    .opt-btn.opt-dimmed {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #94a3b8;
     }
 
     .opt-tag {
-      font-size: 0.78rem;
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
+      color: #ffffff;
       flex-shrink: 0;
     }
 
-    .opt-tag.tag-ok {
-      background-color: var(--success);
-      color: #ffffff;
-    }
+    .tag-right { background: #059669; }
+    .tag-wrong { background: #e11d48; }
 
-    .opt-tag.tag-err {
-      background-color: var(--danger);
-      color: #ffffff;
-    }
-
-    .explanation-box {
-      display: none;
+    /* صندوق التصحيح الفوري والملاحظة */
+    .feedback-box {
       margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--primary-border);
-      background-color: var(--surface-muted);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
     }
 
-    .explanation-box.visible {
+    .feedback-right {
+      background: var(--green-bg);
+      border: 1px solid #6ee7b7;
+      color: var(--green-text);
+    }
+
+    .feedback-wrong {
+      background: var(--red-bg);
+      border: 1px solid #fda4af;
+      color: var(--red-text);
+    }
+
+    .feedback-status {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .feedback-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .note-label {
+      color: var(--orange-dark);
+      font-weight: 800;
+    }
+
+    .empty-errors {
+      text-align: center;
+      background: var(--green-bg);
+      border: 1px solid #6ee7b7;
+      color: var(--green-text);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      display: none;
+    }
+
+    .empty-errors.visible {
       display: block;
     }
 
-    .explanation-box.is-correct {
-      background-color: #f0fdf4;
-      border-color: var(--success-border);
+    .footer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .explanation-box.is-wrong {
-      background-color: #fef2f2;
-      border-color: var(--danger-border);
-    }
-
-    .exp-verdict {
-      font-size: 0.93rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .exp-verdict.ok {
-      color: var(--success);
-    }
-
-    .exp-verdict.err {
-      color: var(--danger);
-    }
-
-    .exp-answer-line {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .exp-text {
-      font-size: 0.9rem;
-      color: var(--text-main);
-      line-height: 1.7;
-    }
-
-    .empty-state {
-      background-color: var(--surface);
-      border: 1px dashed var(--primary-border);
-      border-radius: var(--radius-lg);
-      padding: 36px 20px;
+    .footer-note {
       text-align: center;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1rem;
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 8px;
     }
 
-    /* ==========================================================================
-       استجابة الشاشات الصغيرة والهواتف
-       ========================================================================== */
-    @media (max-width: 640px) {
-      .topbar-inner {
-        padding: 12px 14px;
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-
-      .brand-block h1 {
-        font-size: 1.04rem;
-      }
-
-      .brand-author {
-        font-size: 0.9rem;
-      }
-
-      .btn {
-        padding: 8px 12px;
-        font-size: 0.82rem;
-      }
-
-      .container {
-        padding: 16px 12px 48px;
-      }
-
-      .question-card {
-        padding: 16px 14px;
-      }
-
       .q-prompt {
-        font-size: 0.98rem;
+        font-size: 15px;
       }
-
-      .option-btn {
-        padding: 11px 13px;
-        font-size: 0.9rem;
+      .opt-btn {
+        font-size: 13px;
+        padding: 11px 12px;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- الشريط العلوي الثابت -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-block">
-        <h1>اختبار القدرات العامة — القسم اللفظي الشامل</h1>
-        <div class="brand-author">وسن الزهراني</div>
+  <header class="topbar" id="topHeader">
+    <div class="container topbar-inner">
+      <div class="topbar-head">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">ق</span>
+          <div>
+            <h1 class="brand-title">اختبار القدرات العامة — القسم اللفظي (93 سؤالاً)</h1>
+            <p class="brand-sub">تصحيح فوري عند اختيار الإجابة + فلتر «عرض الأخطاء فقط» بعد إنهاء الحل</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" data-action="reset-quiz">إعادة الاختبار</button>
       </div>
 
-      <div class="topbar-controls">
-        <div class="progress-badge" id="progressBadge">المجاب: 0 / 60</div>
-        <button type="button" class="btn btn-errors" id="btnToggleErrors" onclick="toggleErrorsFilter()">
-          إظهار جميع الأخطاء مع التصحيح <span id="errorsCountBadge">(0)</span>
-        </button>
-        <button type="button" class="btn btn-submit" id="btnSubmitExam" onclick="submitExam()">
-          تسليم الاختبار
-        </button>
-        <button type="button" class="btn btn-reset" onclick="resetExam()">
-          إعادة البدء
-        </button>
+      <div class="progress-meta">
+        <span id="progressText">تمت الإجابة على 0 من 93 سؤالاً</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box stat-answered">المُجاب: <span id="statAnswered">0</span></div>
+        <div class="stat-box stat-remaining">المتبقي: <span id="statRemaining">93</span></div>
+        <div class="stat-box stat-correct">الصحيح: <span id="statCorrect">0</span></div>
+        <div class="stat-box stat-wrong">الخاطئ: <span id="statWrong">0</span></div>
       </div>
     </div>
   </header>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="container">
-    <section class="intro-card">
-      <h2>اختبار لفظي شامل وموحد لـ وسن الزهراني</h2>
-      <p>
-        يضم هذا الاختبار جميع الأسئلة والقطع السابقة مضافاً إليها الأسئلة الواردة في الصور (1000136767.jpg إلى 1000136794.jpg) في اختبار واحد متكامل؛ اختر أي إجابة ليظهر التصحيح والإجابة الصحيحة المعتمدة والشرح مباشرة أسفل السؤال، مع إمكانية التصفية أو مراجعة الأخطاء أو تسليم الاختبار.
-      </p>
+  <main class="container main-content">
+    <section class="panel summary-panel" id="summaryPanel">
+      <div class="summary-layout">
+        <div>
+          <span class="badge-orange" id="statusBadge">التصحيح الفوري نشط</span>
+          <h2 class="summary-title" id="summaryTitle">ابدأ بحل الأسئلة؛ سيظهر التصحيح والملاحظة فور اختيارك.</h2>
+          <p class="summary-sub" id="summarySub">بعد الضغط على «إنهاء الاختبار وعرض النتيجة» أو إتمام الـ 93 سؤالاً يتفعل زر «عرض الأخطاء فقط».</p>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-dark" data-action="finish-quiz">إنهاء الاختبار وعرض النتيجة</button>
+          <button type="button" class="btn btn-orange" id="filterErrorsBtn" data-action="toggle-errors">
+            عرض الأخطاء فقط (<span id="errorBtnCount">0</span>)
+          </button>
+        </div>
+      </div>
+      <div class="notice-banner" id="noticeBanner" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- شريط الفلاتر -->
-    <section class="filter-strip" aria-label="تصفية الأسئلة">
-      <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="filter-tab active" data-filter="all" onclick="setFilter('all')">
-          الكل (60)
-        </button>
-        <button type="button" class="filter-tab" data-filter="تناظر لفظي" onclick="setFilter('تناظر لفظي')">
-          تناظر لفظي
-        </button>
-        <button type="button" class="filter-tab" data-filter="إكمال جمل" onclick="setFilter('إكمال جمل')">
-          إكمال جمل
-        </button>
-        <button type="button" class="filter-tab" data-filter="خطأ سياقي" onclick="setFilter('خطأ سياقي')">
-          خطأ سياقي
-        </button>
-        <button type="button" class="filter-tab" data-filter="مفردة شاذة" onclick="setFilter('مفردة شاذة')">
-          مفردة شاذة
-        </button>
-        <button type="button" class="filter-tab" data-filter="استيعاب مقروء" onclick="setFilter('استيعاب مقروء')">
-          استيعاب مقروء
-        </button>
-        <button type="button" class="filter-tab" data-filter="errors" onclick="setFilter('errors')">
-          الأخطاء مع التصحيح
-        </button>
-        <button type="button" class="filter-tab" data-filter="ai" onclick="setFilter('ai')">
-          حل / إكمال الذكاء الاصطناعي
-        </button>
-      </div>
-      <div class="filter-status" id="filterStatus">عرض جميع الأسئلة (60)</div>
-    </section>
+    <nav class="panel jump-bar" aria-label="الانتقال السريع بين المجموعات">
+      <span class="jump-label">انتقال سريع:</span>
+      <button type="button" class="jump-btn" data-jump="1">المجموعة الأولى (1 - 25)</button>
+      <button type="button" class="jump-btn" data-jump="26">المجموعة الثانية (26 - 57)</button>
+      <button type="button" class="jump-btn" data-jump="58">المجموعة الثالثة المضافة (58 - 93)</button>
+    </nav>
 
-    <!-- بطاقة النتيجة النهائية -->
-    <section class="result-banner" id="resultBanner" aria-live="polite">
-      <div class="result-header">
-        <div class="result-title" id="resultTitle">نتيجة الاختبار</div>
-        <button type="button" class="btn btn-errors" onclick="toggleErrorsFilter()">
-          إظهار جميع الأخطاء مع التصحيح
-        </button>
+    <section class="questions-stack" id="questionsContainer" aria-live="polite"></section>
+
+    <div class="empty-errors" id="emptyErrorsBox">
+      <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;">رائع! لا توجد أي أخطاء مسجلة.</h3>
+      <p style="margin:0 0 12px;font-size:13px;">جميع الأسئلة التي أجبت عليها صحيحة.</p>
+      <button type="button" class="btn btn-orange" data-action="show-all">عرض جميع الأسئلة</button>
+    </div>
+
+    <section class="panel footer-card">
+      <div>
+        <div style="font-size:14px;font-weight:800;">إنهاء الاختبار ومراجعة الأخطاء</div>
+        <div style="font-size:12px;color:var(--text-muted);">اضغط «إنهاء الاختبار وعرض النتيجة» لتفعيل فلتر الأخطاء وعرض درجتك.</div>
       </div>
-      <div class="result-metrics">
-        <div class="metric-box">
-          <div class="val ok" id="metricCorrect">0</div>
-          <div class="lbl">الإجابات الصحيحة</div>
-        </div>
-        <div class="metric-box">
-          <div class="val err" id="metricWrong">0</div>
-          <div class="lbl">الأخطاء / غير المجاب</div>
-        </div>
-        <div class="metric-box">
-          <div class="val" id="metricPercent">0%</div>
-          <div class="lbl">النسبة المئوية</div>
-        </div>
-        <div class="metric-box">
-          <div class="val" id="metricAnswered">0 / 60</div>
-          <div class="lbl">الأسئلة المجابة</div>
-        </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-orange" data-action="finish-quiz">إنهاء الاختبار وعرض النتيجة</button>
+        <button type="button" class="btn btn-ghost" data-action="reset-quiz">إعادة الاختبار</button>
       </div>
     </section>
 
-    <!-- ملخص جميع الأخطاء مع التصحيح -->
-    <section class="errors-summary-panel" id="errorsSummaryPanel" aria-live="polite">
-      <div class="errors-summary-head">
-        <h3 id="errorsSummaryTitle">ملخص جميع الأخطاء مع التصحيح</h3>
-        <button type="button" class="btn btn-reset" onclick="setFilter('all')">
-          عرض كل الأسئلة (60)
-        </button>
-      </div>
-      <div id="errorsSummaryList"></div>
-    </section>
-
-    <!-- قائمة الأسئلة -->
-    <section class="questions-list" id="questionsList"></section>
+    <div class="footer-note">اختبار القدرات العامة — القسم اللفظي (93 سؤالاً)</div>
   </main>
 
   <script>
-    /* ==========================================================================
-       قاعدة بيانات الأسئلة الموحدة (الأسئلة 1 إلى 46 السابقة + الأسئلة 47 إلى 55
-       الجديدة والمؤكدة من الصور 1000136797.jpg إلى 1000136824.jpg)
-       ========================================================================== */
-    const QUESTIONS = [
-      {
-        id: 1,
-        category: "تناظر لفظي",
-        sourceRef: "1000136417.jpg - س1",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س1: قطن : سكن (العلاقة ترادف / ذكر المختبر أن الاختيار الأخير كان ترادف وقد اختاره)",
-        options: [
-          "أ. تواضع : رفعة",
-          "ب. سكينة : طمأنينة",
-          "ج. غضب : حلم",
-          "د. فقر : غنى"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. سكينة : طمأنينة — ترادف واضح؛ القطن/السكن أو ما أشار إليه المختبر بأن الترادف صحيح، والسكينة والطمأنينة مترادفان (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 2,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136418.jpg - س5",
-        aiAssisted: false,
-        passage: {
-          title: "قطعة النقد واللوم (نص معاد صياغته)",
-          text: "نص معاد صياغته: (يكره الكبار والصغار أن يُوجّه اللوم إلى أشخاصهم، ولكنهم يكونون أكثر تقبّلاً للنقد عندما يُوجّه إلى أفعالهم وتصرفاتهم بدلاً من أشخاصهم.)\nمن ذاكرة المختبر: (القطعة كانت جملتين كان فيها أن الكبار والصغار يكرهون إن اللوم عليهم بس على الفعل يكون تقبله أفضل.)"
-        },
-        prompt: "س5: أي الآتي حذّر منه النص ؟",
-        options: [
-          "أ. عدم نقد الآخرين",
-          "ب. نقد الأشخاص بدلاً من أفعالهم",
-          "ج. توجيه النقد إلى التصرفات",
-          "د. تقبّل النقد البنّاء"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. نقد الأشخاص بدلاً من أفعالهم — لأن النص يبيّن أن الناس يكرهون توجيه اللوم إلى أشخاصهم ويتقبلونه أكثر إذا وُجّه إلى أفعالهم وتصرفاتهم."
-      },
-      {
-        id: 3,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136419.jpg - س7",
-        aiAssisted: false,
-        passage: {
-          title: "قطعة النقد واللوم (نص معاد صياغته)",
-          text: "نص معاد صياغته: (يكره الكبار والصغار أن يُوجّه اللوم إلى أشخاصهم، ولكنهم يكونون أكثر تقبّلاً للنقد عندما يُوجّه إلى أفعالهم وتصرفاتهم بدلاً من أشخاصهم.)\nمن ذاكرة المختبر: (القطعة كانت جملتين كان فيها أن الكبار والصغار يكرهون إن اللوم عليهم بس على الفعل يكون تقبله أفضل.)"
-        },
-        prompt: "س7: من خلال قراءتك للنص أي الجمل الآتية لا يفضّلها الشخص ؟",
-        options: [
-          "أ. فعلك هذا سيء (صيغة مشابهة)",
-          "ب. أنت مخطئ (أنت سيء)",
-          "ج. لا تفعل هذا كي لا تندم",
-          "د. هذا السلوك خاطئ"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. أنت مخطئ (أنت سيء) — لأنها توجه النقد والذم إلى شخص الإنسان لا إلى فعله، وهو ما يكرهه الشخص."
-      },
-      {
-        id: 4,
-        category: "تناظر لفظي",
-        sourceRef: "1000136420.jpg - س1 (ص47)",
-        aiAssisted: false,
-        passage: {
-          title: "ص47 — تناظر ومفردات وإكمال وقطعة غضب الآباء",
-          text: "س1 — تناظر لفظي."
-        },
-        prompt: "س1: حصان : لجام",
-        options: [
-          "أ. كلب : طوق",
-          "ب. ناقة : خطام",
-          "ج. بقرة : حبل",
-          "د. صقر : برقع"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. ناقة : خطام — اللجام يوضع على رأس الحصان لقيادته، والخطام يوضع على رأس الناقة لقيادتها."
-      },
-      {
-        id: 5,
-        category: "تناظر لفظي",
-        sourceRef: "1000136421.jpg - س2 (ص47)",
-        aiAssisted: true,
-        passage: {
-          title: "ص47 — تناظر ومفردات وإكمال وقطعة غضب الآباء",
-          text: "س2 — تناظر لفظي."
-        },
-        prompt: "س2: نقود : محفظة",
-        options: [
-          "أ. غرق : بحر",
-          "ب. كتب : حقيبة",
-          "ج. سيف : غمد",
-          "د. ماء : كوب"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. كتب : حقيبة — المحفظة وعاء تُحفظ فيه النقود، والحقيبة وعاء تُحفظ فيه الكتب (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 6,
-        category: "مفردة شاذة",
-        sourceRef: "1000136422.jpg - س4",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س4: انفصال",
-        options: [
-          "أ. فراق (افتراق)",
-          "ب. تشتت",
-          "ج. ابتعاد",
-          "د. وصال"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. تشتت — نعتمد المظلل في الصورة «ب. تشتت» مع توضيح أن الفراق والافتراق والابتعاد تقارب معنى والوصال تضاد (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 7,
-        category: "خطأ سياقي",
-        sourceRef: "1000136423.jpg - س6",
-        aiAssisted: false,
-        passage: null,
-        prompt: "س6: لست مضطراً لتكون شخصاً كاملاً ، فقط استمتع بالحياة، فاحذر أن تكون شخصاً أفضل. (إن حياة الإنسان ليست كاملة دائماً ، فاحذر أن تكون شخصاً أفضل . )",
-        options: [
-          "أ. فقط",
-          "ب. كاملاً",
-          "ج. احذر",
-          "د. أفضل"
-        ],
-        correctIndex: 2,
-        explanation: "التصحيح: ج. احذر — هي الكلمة المظللة في الخطأ السياقي؛ والصواب في المعنى «حاول» لأن السعي للأفضل مطلوب، مع التنبيه أن أصل المقولة «وحاول أن تكون شخصاً أفضل»."
-      },
-      {
-        id: 8,
-        category: "تناظر لفظي",
-        sourceRef: "1000136424.jpg - س1",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س1: دائرة ، مربع",
-        options: [
-          "أ. ريال ، دينار",
-          "ب. مدينة ، قرية",
-          "ج. قلم ، مسطرة",
-          "د. شمس ، قمر"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. ريال ، دينار — المظلل في الصورة؛ فئتان متجانستان من العملات كما أن الدائرة والمربع شكلان هندسيان (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 9,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136425.jpg - س10",
-        aiAssisted: false,
-        passage: {
-          title: "قطعة مجمع الملك فهد لطباعة المصحف الشريف",
-          text: "تأسس مجمع الملك فهد لطباعة المصحف الشريف عام 1984م بالمدينة المنورة، وحقق إنتاجاً ضخماً للمصاحف عام 1998م، ثم شهد تطوراً كبيراً في 2019م ليصل إنتاجه إلى أكثر من 300 مليون نسخة. ويتميز المجمع بتصميمه المستوحى من الثقافة الإسلامية العريقة ولهذا حصل على جائزة المدينة المنورة عام 1995م."
-        },
-        prompt: "س10: أي الآتي لم يذكر في النص ؟",
-        options: [
-          "أ. أهدافه",
-          "ب. تأسيسه",
-          "ج. مكانته",
-          "د. إنتاجه"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. أهدافه — المظلل في الصورة؛ ذكر النص التأسيس والمكانة والإنتاج ولم يذكر أهدافه."
-      },
-      {
-        id: 10,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136432.jpg - س12",
-        aiAssisted: false,
-        passage: {
-          title: "قطعة مجمع الملك فهد لطباعة المصحف الشريف",
-          text: "تأسس مجمع الملك فهد لطباعة المصحف الشريف عام 1984م بالمدينة المنورة، وحقق إنتاجاً ضخماً للمصاحف عام 1998م، ثم شهد تطوراً كبيراً في 2019م ليصل إنتاجه إلى أكثر من 300 مليون نسخة. ويتميز المجمع بتصميمه المستوحى من الثقافة الإسلامية العريقة ولهذا حصل على جائزة المدينة المنورة عام 1995 م )"
-        },
-        prompt: "س12: ما طابع مبنى المجمع ؟ // طابع المبنى كان .",
-        options: [
-          "أ. ديني",
-          "ب. ثقافي",
-          "ج. صناعي",
-          "د. رياضي"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. ثقافي — تصميمه مستوحى من الثقافة الإسلامية العريقة وفاز بجائزة في التصميم المعماري."
-      },
-      {
-        id: 11,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136478.jpg - س8 (ص78)",
-        aiAssisted: false,
-        passage: {
-          title: "نص الأخلاق والأسلوب (نص معاد صياغته — ص78)",
-          text: "خلق الله الناس متشابهين في هيئة أجسامهم وتكوين أعضائهم، لكنهم يفترقون ويتمايزون في أخلاقهم وأساليب تعاملهم مع الآخرين، وقد اهتم الإسلام بالأخلاق وحثّ على تهذيبها لما لها من أثر في توطيد العلاقات بين الناس، فلا قيمة للعلم إذا لم يتحل صاحبه بحسن الخلق."
-        },
-        prompt: "س8: العلاقة بين (يفترقون) و (يتمايزون) .",
-        options: [
-          "أ) ترادف",
-          "ب) تلازم",
-          "ج) تتابع",
-          "د) تضاد"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ) ترادف — يفترقون ويتمايزون في أخلاقهم وأساليب تعاملهم بمعنى متقارب/ترادف سياقي في النص؛ وقد اختار المختبر خطأ «ج) تتابع»."
-      },
-      {
-        id: 12,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136480.jpg - س6 (ص78)",
-        aiAssisted: false,
-        passage: {
-          title: "نص الأخلاق والأسلوب (نص معاد صياغته — ص78)",
-          text: "خلق الله الناس متشابهين في هيئة أجسامهم وتكوين أعضائهم، لكنهم يفترقون ويتمايزون في أخلاقهم وأساليب تعاملهم مع الآخرين، وقد اهتم الإسلام بالأخلاق وحثّ على تهذيبها لما لها من أثر في توطيد العلاقات بين الناس، فلا قيمة للعلم إذا لم يتحل صاحبه بحسن الخلق."
-        },
-        prompt: "س6: يعود الضمير في كلمة (تهذيبها) . // الضمير في كلمة (تهذيبها) يعود على .",
-        options: [
-          "أ) الأخلاق",
-          "ب) الأجسام",
-          "ج) الأساليب",
-          "د) العلاقات"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ) الأخلاق — «وقد اهتم الإسلام بالأخلاق وحثّ على تهذيبها»؛ وقد اختار المختبر خطأ «ب) الأجسام»."
-      },
-      {
-        id: 13,
-        category: "مفردة شاذة",
-        sourceRef: "1000136488.jpg - س2 (ص78)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 44: الأخلاق والأسلوب (ص78)",
-          text: "س2 — مفردة شاذة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س2: ذنب",
-        options: [
-          "أ. مصيبة",
-          "ب. خطيئة",
-          "ج. زلل",
-          "د. معصية"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. مصيبة — المظلل في الصورة كمفردة شاذة لأن الذنب والخطيئة والزلل والمعصية تقارب معنى الإثم/الخطأ بينما المصيبة حادثة/بلية (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 14,
-        category: "مفردة شاذة",
-        sourceRef: "1000136485.jpg - س3 (ص78)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 44: الأخلاق والأسلوب (ص78)",
-          text: "س3 — مفردة شاذة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س3: أمنية",
-        options: [
-          "أ. مصير",
-          "ب. أمل",
-          "ج. طموح",
-          "د. رجاء"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. مصير — المظلل في الصورة كمفردة شاذة لأن الأمنية والأمل والطموح والرجاء تطلع ورغبة مستقبلية بينما المصير مآل ونتيجة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 15,
-        category: "تناظر لفظي",
-        sourceRef: "1000136492.jpg - س1 (ص78)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 44: الأخلاق والأسلوب (ص78)",
-          text: "س1 — تناظر لفظي (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س1: نار : دفء",
-        options: [
-          "أ. بارد : جامد",
-          "ب. إنسان : حياة",
-          "ج. جبل : تل",
-          "د. شمس : نور"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. بارد : جامد — المظلل في الصورة؛ علماً أن الشمس والنور مصدر وأثر، والبارد والجامد صفة/حالة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 16,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136551.jpg - س11 (ص76)",
-        aiAssisted: true,
-        passage: {
-          title: "قطعة القلق والضغط النفسي (ص76)",
-          text: "... القلق أمر طبيعي في حياة الإنسان ويتولد في المواقف التي يكون فيها خوف من العواقب والأخفاق، كالخوف من مقابلة عمل أو القلق من تراكم الفواتير عليك، لكن ما يعد غير طبيعيّاً عندما يكون القلق طوال الوقت وزائداً عن حده حتى لا يستطيع الإنسان أن يسيطر عليه فيجعل الإنسان غير قادر على التعايش دون ضغط نفسي دائم."
-        },
-        prompt: "س11: أي من الآتي يدل عليه النص .",
-        options: [
-          "أ. الشخص الذي يستطيع تشخيص القلق هو الطبيب",
-          "ب. القلق المعتدل أمر طبيعي",
-          "ج. القلق يزول بتجاهله تماماً",
-          "د. القلق لا يرتبط بالمواقف"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. الشخص الذي يستطيع تشخيص القلق هو الطبيب — نلتزم بالمظلل في الصورة مع شرح سياق النص الذي يبيّن أن القلق في حدوده الطبيعية أمر طبيعي ولا يصبح غير طبيعي إلا إذا زاد عن حده واستمر طوال الوقت (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 17,
-        category: "مفردة شاذة",
-        sourceRef: "1000136549.jpg - س3 (ص78)",
-        aiAssisted: true,
-        passage: {
-          title: "ص78 — مفردات وخطأ سياقي وقطعة العادات",
-          text: "س3 — مفردة شاذة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س3: ممر",
-        options: [
-          "أ. طريق",
-          "ب. ممشى",
-          "ج. شارع",
-          "د. زقاق"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. طريق — المظلل في الصورة كمفردة شاذة، مع توضيح أن الممر والممشى والشارع والزقاق مسارات/طرق (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 18,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136547.jpg - س5 (ص78)",
-        aiAssisted: false,
-        passage: {
-          title: "قطعة العادات (ص78)",
-          text: "العادات الاجتماعية المتوارثة تشكّل ركيزة أساسية في سلوك الأفراد وتماسك المجتمعات، وتنتقل عبر الأجيال لتنظيم التفاعل اليومي وحفظ القيم المشتركة، ومنها ما يرتبط بمكارم الأخلاق."
-        },
-        prompt: "س5: ماذا تعني العادات للمجتمعات ؟",
-        options: [
-          "أ. جانبية",
-          "ب. جوهرية",
-          "ج. غير ظاهرة",
-          "د. منسية"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. جوهرية — المظلل في الصورة؛ العادات لها أثر جوهري في المجتمعات."
-      },
-      {
-        id: 19,
-        category: "مفردة شاذة",
-        sourceRef: "1000136557.jpg - س3 (ص76)",
-        aiAssisted: true,
-        passage: {
-          title: "ص76 — تناظر ومفردات وإكمال وقطعة القلق",
-          text: "س3 — مفردة شاذة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س3: خالد",
-        options: [
-          "أ. سائد",
-          "ب. أزلي",
-          "ج. أبدي",
-          "د. زائل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. سائد — المظلل في الصورة؛ خالد وأزلي وأبدي تفيد الدوام والبقاء بينما سائد منتشر/غالب (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 20,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136555.jpg - س6 (ص78)",
-        aiAssisted: true,
-        passage: {
-          title: "قطعة العادات (ص78)",
-          text: "العادات الاجتماعية المتوارثة تشكّل ركيزة أساسية في سلوك الأفراد وتماسك المجتمعات، وتنتقل عبر الأجيال لتنظيم التفاعل اليومي وحفظ القيم المشتركة، ومنها ما يرتبط بمكارم الأخلاق."
-        },
-        prompt: "س6: (لأنها) تعود على .",
-        options: [
-          "أ. مكارم الأخلاق",
-          "ب. العادات",
-          "ج. المجتمعات",
-          "د. الأنظمة"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. مكارم الأخلاق — المظلل في الصورة؛ اختار المختبر خطأ «ب. العادات» (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 21,
-        category: "إكمال جمل",
-        sourceRef: "1000136579.jpg - س3",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س3: لا يتعلم الطفل..... إلا بعد....... (صيغة غير دقيقة )",
-        options: [
-          "أ. الوقوف (الثبات) - المشي",
-          "ب. الجري - الحبو",
-          "ج. الكلام - الصراخ",
-          "د. القراءة - النوم"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. الوقوف (الثبات) - المشي — يتعلم الطفل الثبات والوقوف ثم المشي (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 22,
-        category: "مفردة شاذة",
-        sourceRef: "1000136577.jpg - س2 (ص78)",
-        aiAssisted: true,
-        passage: {
-          title: "ص78 — مفردات وخطأ سياقي وقطعة العادات",
-          text: "س2 — مفردة شاذة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س2: سحلية",
-        options: [
-          "أ. فأر",
-          "ب. ضب",
-          "ج. ثعبان",
-          "د. ورل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. فأر — المظلل في الصورة كمفردة شاذة؛ السحلية والضب والثعبان والورل من الزواحف بينما الفأر من الثدييات/القوارض (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 23,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136585.jpg - س2",
-        aiAssisted: false,
-        passage: {
-          title: "نص الكسوف والخسوف",
-          text: "الكسوف والخسوف تعقيم سماوي، يحدث عندما يسقط ظل جرم ما في الفضاء على جرم آخر أو عندما يتحرك جرم أمام جرم فيحجب نور ضياءه."
-        },
-        prompt: "س2: أقرب كلمة لـ (جرم سماوي) // يمكن استبدال كلمة (جرم سماوي) بـ:",
-        options: [
-          "أ. شهاب",
-          "ب. نيزك",
-          "ج. كوكب",
-          "د. نجم"
-        ],
-        correctIndex: 2,
-        explanation: "التصحيح: ج. كوكب — المظلل في الصورة؛ اختار المختبر خطأ «ب. نيزك»."
-      },
-      {
-        id: 24,
-        category: "خطأ سياقي",
-        sourceRef: "1000136583.jpg - س5",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س5: إذا أراد الشخص معرفة وفاء أقاربه فليحص أصدقاءه في شدته . (صياغة السؤال السابق غير دقيقة يرجى الرجوع لصيغة السؤال في الاختبار)",
-        options: [
-          "أ. أراد",
-          "ب. أقاربه",
-          "ج. فليحص",
-          "د. أصدقاءه"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. أقاربه — لأن من يريد معرفة وفاء أقاربه يختبر أقاربه لا أصدقاءه، أو التعارض بين الأقارب والأصدقاء (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 25,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136581.jpg - س8",
-        aiAssisted: true,
-        passage: {
-          title: "نص الظروف ومسببات الهم",
-          text: "... من الأسباب الموجبة للسرور وزوال الهم والغم، اجتماع الفكر كله على الاهتمام بعمل اليوم الحاضر، وقطعه عن الاهتمام في الوقت المستقبل، وعن الحزن على الوقت الماضي.\nمن ذاكرة المختبر: إن من الأشياء التي تدفع القلق والهم هو اجتماع الفكر واهتمامه بالحاضر حتى لا يحزن على الماضي ولا يفكر كثيراً بالمستقبل."
-        },
-        prompt: "س8: الضمير في \"اهتمامه\" يعود على ، // الضمير في \"قطعه\" يعود على ،",
-        options: [
-          "أ. الفكر",
-          "ب. الحاضر",
-          "ج. السرور",
-          "د. المستقبل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. الفكر — المظلل في الصورة؛ «اجتماع الفكر كله على الاهتمام بعمل اليوم الحاضر، وقطعه عن الاهتمام...» (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 26,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136589.jpg - س3",
-        aiAssisted: true,
-        passage: {
-          title: "نص التلوث وتلوث هواء المنزل",
-          text: "... التنفس. فالهواء داخل البيت ملوث بشكل عام أكثر من الهواء في الخارج، لأن الرطوبة داخل المنزل يمكن أن تؤدي إلى تنامي التعفن والجراثيم. وأنظمة التدفئة والتبريد تنقل جزيئات الغبار والبكتيريا إلى كافة أنحاء البيت. ولذلك فإن تخفيف مستوى التلوث يمكن أن يساعد في التقليل من معاناة المرضى، كما أن استخدام منقي الهواء هو أحد الطرق للتخلص من هذا التلوث."
-        },
-        prompt: "س3: الرطوبة داخل المنزل تؤدي إلى :",
-        options: [
-          "أ. تجمع الحشرات",
-          "ب. زيادة الفطريات",
-          "ج. كثرة التعرق",
-          "د. قلة الأكسجين"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. زيادة الفطريات — المظلل في الصورة؛ الرطوبة تؤدي إلى تنامي التعفن والجراثيم والفطريات (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 27,
-        category: "تناظر لفظي",
-        sourceRef: "1000136587.jpg - س3 (ص60)",
-        aiAssisted: true,
-        passage: {
-          title: "ص60 — تناظر وإكمال وقطعة إسماعيل الجزري والتماسك",
-          text: "س3 — تناظر لفظي."
-        },
-        prompt: "س3: بذرة : ثمرة (الاختيارات غير دقيقة )",
-        options: [
-          "أ. بنزين : نار",
-          "ب. أب : رضيع (رضيع : أب)",
-          "ج. نهار : ليل",
-          "د. امرأة : رجل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. بنزين : نار — البذرة أصل تنشأ منه الثمرة، والبنزين وقود/مادة ينشأ منها اشتعال النار (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 28,
-        category: "مفردة شاذة",
-        sourceRef: "1000136591.jpg - س2 (ص56)",
-        aiAssisted: false,
-        passage: {
-          title: "ص56 — تناظر ومفردات وإكمال وقطعة التسويف",
-          text: "س2 — مفردة شاذة."
-        },
-        prompt: "س2: ألفة",
-        options: [
-          "أ. ألفة",
-          "ب. زواج",
-          "ج. قرآن",
-          "د. خطبة"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. ألفة — المظلل في الصورة كمفردة شاذة."
-      },
-      {
-        id: 29,
-        category: "مفردة شاذة",
-        sourceRef: "1000136597.jpg - س3 (ص54)",
-        aiAssisted: false,
-        passage: {
-          title: "قسم 28: التفكير (ص54)",
-          text: "س3 — مفردة شاذة."
-        },
-        prompt: "س3: عتيق",
-        options: [
-          "أ. ماضي",
-          "ب. قديم",
-          "ج. عريق",
-          "د. حديث"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. ماضي — المظلل في الصورة كمفردة شاذة."
-      },
-      {
-        id: 30,
-        category: "خطأ سياقي",
-        sourceRef: "1000136595.jpg - س5 (ص54)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 28: التفكير (ص54)",
-          text: "س5 — خطأ سياقي (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س5: الشخص شديد البكاء يستطيع الدفاع عن نفسه . (صيغة غير دقيقة)",
-        options: [
-          "أ. شديد",
-          "ب. البكاء",
-          "ج. الدفاع",
-          "د. يستطيع"
-        ],
-        correctIndex: 3,
-        explanation: "التصحيح: د. يستطيع — لأن شدة البكاء والضعف تمنع أو تعيق الدفاع عن النفس، فالكلمة غير المناسبة سياقياً هي «يستطيع» (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 31,
-        category: "إكمال جمل",
-        sourceRef: "1000136617.jpg - س4 (ص60)",
-        aiAssisted: false,
-        passage: {
-          title: "ص60 — تناظر وإكمال وقطعة إسماعيل الجزري والتماسك",
-          text: "س4 — إكمال جمل."
-        },
-        prompt: "س4: التاجر الحقيقي الذي يوسع ...... ويقلل.. ..... (الاختيارات غير دقيقة )",
-        options: [
-          "أ. موارده - مصادره",
-          "ب. ماله - مصاريفه",
-          "ج. تجارته - استخدامه",
-          "د. مصارفه - استهلاكه"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. ماله - مصاريفه — المظلل في الصورة؛ يوسع ماله/دخله ويقلل مصاريفه."
-      },
-      {
-        id: 32,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136621.jpg - س10",
-        aiAssisted: false,
-        passage: {
-          title: "نص الصدق والكذب (نص معاد صياغته)",
-          text: "نص معاد صياغته: (الصدق عبء ثقيل، ثقيل لدرجة أن الجبال نفسها لا تتحمله، ولهذا لا يقوى عليه إلا العظماء. هو كالصخرة، صعب في قوله وباهظ في عواقبه. أما الكذب فخفيف كالريشة، تطلقه بسهولة، لكن الريح تحملها بعيداً فلا يبقى لها أثر .)"
-        },
-        prompt: "س10: أي مما يلي يتناسب مع النص؟",
-        options: [
-          "أ. حبل الكذب قصير",
-          "ب. الصدق منجاة",
-          "ج. الصبر مفتاح الفرج",
-          "د. خير الكلام ما قل ودل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. حبل الكذب قصير — المظلل في الصورة؛ لأن الكذب خفيف كالريشة يزول ولا يبقى له أثر."
-      },
-      {
-        id: 33,
-        category: "تناظر لفظي",
-        sourceRef: "1000136619.jpg - س1",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س1: ............ : .............. العلاقة احتياج",
-        options: [
-          "أ. الطلاب : المعلم",
-          "ب. اللواء : الجند",
-          "ج. المريض : الطبيب",
-          "د. الكتاب : القارئ"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. الطلاب : المعلم — المظلل في الصورة؛ الطلاب يحتاجون إلى المعلم للتوجيه والتعليم (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 34,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136627.jpg - س11 (ص47)",
-        aiAssisted: false,
-        passage: {
-          title: "نص غضب الآباء (النص الكامل ونص مختبر آخر — ص47)",
-          text: "غضب الآباء لا يُمكّن من حل المشكلة لأنه يخيفهم ، بل عليه الهدوء والتعامل مع الأخطاء وحل المشكلة .\nمختبر آخر: (إن الوالدين يجب عليهما عدم الغضب على الطفل، لأن هذا لن يفيده (لأن هذا لا يحد من وقوع الخطأ) بل سيخيفه ويعيق نموه الطبيعي، فيجب عليهما استخدام الأساليب الحديثة في التربية ...... .)"
-        },
-        prompt: "س11: كيف يتعامل الأب مع ابنه ؟",
-        options: [
-          "أ. صلاح المجتمع",
-          "ب. ضبط النفس",
-          "ج. القسوة المفرطة",
-          "د. الإهمال التام"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. ضبط النفس — المظلل في الصورة؛ لأن الغضب لا يحل المشكلة بل الهدوء وضبط النفس وحل المشكلة."
-      },
-      {
-        id: 35,
-        category: "خطأ سياقي",
-        sourceRef: "1000136659.jpg",
-        aiAssisted: false,
-        passage: null,
-        prompt: "حدد الكلمة الخطأ سياقياً: ليست كل العواصف تأتي لتسهل حياتك، فبعضها يأتي ليزيل العقبات من طريقك.",
-        options: [
-          "أ. لتسهل",
-          "ب. العواصف",
-          "ج. ليزيل",
-          "د. العقبات"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. لتسهل — التصحيح: لتصعب / لتختبر صبرك، لأن العواصف تحديات واختبارات وليست للتسهيل المباشر."
-      },
-      {
-        id: 36,
-        category: "خطأ سياقي",
-        sourceRef: "1000136663.jpg",
-        aiAssisted: false,
-        passage: null,
-        prompt: "حدد الكلمة الخطأ سياقياً: إذا سألت الحقير تواضع، وإذا سألت الوضيع تكبر.",
-        options: [
-          "أ. الحقير",
-          "ب. تواضع",
-          "ج. الوضيع",
-          "د. تكبر"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. الحقير — التصحيح: الكبير / العظيم / الكريم، لأن الكريم يتواضع عند السؤال."
-      },
-      {
-        id: 37,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136657.jpg - س10",
-        aiAssisted: false,
-        passage: {
-          title: "نص مجمع الملك فهد لطباعة المصحف الشريف",
-          text: "تأسس مجمع الملك فهد لطباعة المصحف الشريف عام 1984م بالمدينة المنورة، وحقق إنتاجاً ضخماً للمصاحف عام 1998م، ثم شهد تطوراً كبيراً في 2019م ليصل إنتاجه إلى أكثر من 300 مليون نسخة. ويتميز المجمع بتصميمه المستوحى من الثقافة الإسلامية العريقة ولهذا حصل على جائزة المدينة المنورة عام 1995م."
-        },
-        prompt: "س10: أي الآتي لم يذكر في النص ؟",
-        options: [
-          "أ. أهدافه",
-          "ب. تأسيسه",
-          "ج. مكانته",
-          "د. إنتاجه"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. أهدافه — ذكر النص التأسيس عام 1984م، والإنتاج الذي تجاوز 300 مليون نسخة، ومكانته وتصميمه وحصوله على جائزة المدينة المنورة عام 1995م، ولم يذكر أهدافه."
-      },
-      {
-        id: 38,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136661.jpg - س6",
-        aiAssisted: false,
-        passage: {
-          title: "نص التلوث البحري والذكاء العاطفي",
-          text: "الذكاء قدرة عقلية على الفهم وسرعة التعلم والتحليل وحل المشكلات والتكيف مع المواقف والبيئات المختلفة، ومن أنواع الذكاء ما يُسمى الذكاء العاطفي، ويتمثل في القدرة على إدراك المشاعر والعواطف، وفهم مشاعر الآخرين، والتحكم في الانفعالات. (ومع ارتباطه بالوعي البيئي والتلوث البحري وأثر الملوثات على الكائنات البحرية والبيئة الساحلية)."
-        },
-        prompt: "س6: أي الآتي يُعد من أنواع التفكير الواردة في النص؟ // النوع الموجود في النص .",
-        options: [
-          "أ. حل المشكلات",
-          "ب. التفكير بالعواطف",
-          "ج. تحليل النتائج",
-          "د. استنتاج"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. حل المشكلات — ورد في النص صراحة «وحل المشكلات» ضمن قدرات الذكاء العقلية."
-      },
-      {
-        id: 39,
-        category: "مفردة شاذة",
-        sourceRef: "1000136665.jpg / 1000136692.jpg / 1000136707.jpg",
-        aiAssisted: true,
-        passage: {
-          title: "نصوص الصور الأولى والثانية المرفقة (ص76 و ص78)",
-          text: "تتضمن الصور المرفقة أسئلة من قسم الذكاء والقلق (ص76) وقسم العادات والأخلاق (ص78)، حيث يرتبط السؤال الرابع بالمفردات والحواس (صوت / سمع / لمس / شم)، وتُبرز أسئلة العادات والقلق أهمية السلوك المجتمعي والوعي النفسي."
-        },
-        prompt: "س4: صوت (الذكاء الاصطناعي هو من قام بحله/إكماله)",
-        options: [
-          "أ. صوت",
-          "ب. سمع",
-          "ج. لمس",
-          "د. شم"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. صوت — لأن السمع واللمس والشم حواس، بينما الصوت مُدرَك مسموع (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 40,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136767.jpg - س6 (ص60)",
-        aiAssisted: false,
-        passage: {
-          title: "قطعة إسماعيل الجزري والتماسك (ص60)",
-          text: "... فاستجاب الجزري لذلك، ووضع كتاباً جمع فيه خمسين آلة متنوعة، شرح فيها طريقة صنعها وتشغيلها بدقة وإتقان. وقد عُدّ هذا الكتاب من أهم المؤلفات العلمية في عصره، لما احتواه من ابتكار وتنظيم وعلم نافع."
-        },
-        prompt: "س6: كم عدد مؤلفات الجزري ؟",
-        options: [
-          "أ. واحد",
-          "ب. اثنان",
-          "ج. ست",
-          "د. خمسون"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. واحد — المظلل في الصورة هو «أ. واحد» (الكتاب الذي ألفه بطلب السلطان وضم خمسين آلة)."
-      },
-      {
-        id: 41,
-        category: "خطأ سياقي",
-        sourceRef: "1000136770.jpg / 1000136773.jpg - س5",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س5: إذا أراد الشخص معرفة وفاء أقاربه فليحص أصدقاءه في شدته . (صياغة السؤال السابق غير دقيقة يرجى الرجوع لصيغة السؤال في الاختبار)",
-        options: [
-          "أ. أراد",
-          "ب. أقاربه",
-          "ج. فليحص",
-          "د. أصدقاءه"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. أقاربه — حلّ الذكاء الاصطناعي السؤال: إذا كان الهدف معرفة وفاء الأقارب فذكر «ب. أقاربه» في مقابل «أصدقاءه» يمثل موضع التعارض في الصياغة (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 42,
-        category: "إكمال جمل",
-        sourceRef: "1000136776.jpg - س4 (ص60)",
-        aiAssisted: false,
-        passage: {
-          title: "ص60 — تناظر وإكمال وقطعة إسماعيل الجزري والتماسك",
-          text: "س4 — إكمال جمل."
-        },
-        prompt: "س4: التاجر الحقيقي الذي يوسع ...... ويقلل.. ..... (الاختيارات غير دقيقة )",
-        options: [
-          "أ. موارده - مصادره",
-          "ب. ماله - مصاريفه",
-          "ج. تجارته - استخدامه",
-          "د. مصارفه - استهلاكه"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. ماله - مصاريفه — التاجر الحصيف يوسع ماله/دخله ويقلل مصاريفه وهدره؛ فالإجابة «ب. ماله - مصاريفه»."
-      },
-      {
-        id: 43,
-        category: "تناظر لفظي",
-        sourceRef: "1000136779.jpg - س3 (ص60)",
-        aiAssisted: false,
-        passage: {
-          title: "ص60 — تناظر وإكمال وقطعة إسماعيل الجزري والتماسك",
-          text: "س3 — تناظر لفظي."
-        },
-        prompt: "س3: بذرة : ثمرة (الاختيارات غير دقيقة )",
-        options: [
-          "أ. بنزين : نار",
-          "ب. أب : رضيع (رضيع : أب)",
-          "ج. نهار : ليل",
-          "د. امرأة : رجل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. بنزين : نار — البذرة أصل تنشأ منه الثمرة، والبنزين وقود ينشأ منه اشتعال النار؛ فالإجابة «أ. بنزين : نار»."
-      },
-      {
-        id: 44,
-        category: "إكمال جمل",
-        sourceRef: "1000136782.jpg - س6 (ص58)",
-        aiAssisted: true,
-        passage: {
-          title: "ص58 — تناظر ومفردات وإكمال وقطعة الجلود",
-          text: "س6 — إكمال جمل (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-        },
-        prompt: "س6: تفاءل فإن هناك أناس تتقوى .. (جزء مفقودة )",
-        options: [
-          "أ. ابتسامتك - بأملك وتفاؤلك",
-          "ب. غضبك - بقلقك",
-          "ج. يأسك - بتشائمتك",
-          "د. خوفك - بترددك"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. ابتسامتك - بأملك وتفاؤلك — لأن التفاؤل والابتسامة والأمل تمنح الآخرين القوة والإيجابية بعكس اليأس والتشاؤم (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 45,
-        category: "تناظر لفظي",
-        sourceRef: "1000136785.jpg - س1 (ص58)",
-        aiAssisted: true,
-        passage: {
-          title: "ص58 — تناظر ومفردات وإكمال وقطعة الجلود",
-          text: "س1 — تناظر لفظي (أكمل الذكاء الاصطناعي الخيارين الثالث والرابع)."
-        },
-        prompt: "س1: إهمال : فشل",
-        options: [
-          "أ. اجتهاد : نجاح",
-          "ب. تسرع : ندم",
-          "ج. تمرين : إتقان",
-          "د. نوم : راحة"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. تسرع : ندم — أكمل الذكاء الاصطناعي الخيارين الثالث والرابع مع الالتزام بالمظلل في الصورة «ب. تسرع : ندم» (سلوك سلبي يؤدي إلى نتيجة سلبية كإهمال : فشل)."
-      },
-      {
-        id: 46,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136791.jpg / 1000136794.jpg - س8 و س6",
-        aiAssisted: true,
-        passage: {
-          title: "قطعة الذكاء العقلي والذكاء العاطفي",
-          text: "... وسرعة التعلم، والتخطيط، والتحليل، وحل المشكلات والمسائل، والتفكير المجرد، والتكيف مع المواقف والبيئات المختلفة. وتشير دراسات أخرى إلى وجود نوع آخر من الذكاء يُسمى الذكاء العاطفي، ويتمثل في القدرة على إدراك المشاعر والعواطف، وفهم مشاعر الآخرين، والتحكم في الانفعالات."
-        },
-        prompt: "س8/س6: أي الآتي يشمل الذكاء العقلاني ؟ // أي الآتي يُعد من أنواع التفكير الواردة في النص؟",
-        options: [
-          "أ. التحليل (وحل المشكلات)",
-          "ب. فهم الآخرين (التفكير بالعواطف)",
-          "ج. التعبير عن المشاعر",
-          "د. تحديد المواعيد"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. التحليل (وحل المشكلات) — حلّ الذكاء الاصطناعي السؤال: «التحليل» و«حل المشكلات» قدرة عقلية/مهارية مذكورة صراحة في النص، بينما فهم المشاعر والعواطف يرتبط بالذكاء العاطفي (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      /* ======================================================================
-         الأسئلة الجديدة والمؤكدة من الصور (1000136797.jpg إلى 1000136824.jpg)
-         ====================================================================== */
-      {
-        id: 47,
-        category: "خطأ سياقي",
-        sourceRef: "1000136797.jpg - س5",
-        aiAssisted: true,
-        passage: null,
-        prompt: "س5: الشخص شديد البكاء يستطيع الدفاع عن نفسه . (صيغة غير دقيقة)",
-        options: [
-          "أ. شديد",
-          "ب. البكاء",
-          "ج. الدفاع",
-          "د. يستطيع"
-        ],
-        correctIndex: 3,
-        explanation: "التصحيح: د. يستطيع — حلّ الذكاء الاصطناعي السؤال وأوضح أن المبالغة في البكاء والضعف تعيق الدفاع عن النفس بفعالية، فالكلمة غير المناسبة سياقياً هي «يستطيع» (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 48,
-        category: "مفردة شاذة",
-        sourceRef: "1000136800.jpg - س3 (ص54)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 28: التفكير (ص54)",
-          text: "س3 — مفردة شاذة (أكمل الذكاء الاصطناعي الخيارات / حل السؤال مع التصحيح)."
-        },
-        prompt: "س3: عتيق",
-        options: [
-          "أ. ماضي",
-          "ب. قديم",
-          "ج. عريق",
-          "د. حديث"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. ماضي — هو المظلل في الصورة مع بيان أن الذكاء الاصطناعي أكمل الخيارات / حل السؤال مع التصحيح (علماً أن القديم والعريق والحديث صفات زمنية مباشرة والماضي زمن منقضٍ)."
-      },
-      {
-        id: 49,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136803.jpg / 1000136806.jpg - س10",
-        aiAssisted: false,
-        passage: {
-          title: "نص الصدق والكذب (نص معاد صياغته)",
-          text: "... الباطل سهل ..... الأقوياء من لديهم عزيمة على الصمود على الحق.\nنص معاد صياغته: (الصدق عبء ثقيل، ثقيل لدرجة أن الجبال نفسها لا تتحمله، ولهذا لا يقوى عليه إلا العظماء. هو كالصخرة، صعب في قوله وباهظ في عواقبه. أما الكذب فخفيف كالريشة، تطلقه بسهولة، لكن الريح تحملها بعيداً فلا يبقى لها أثر .)"
-        },
-        prompt: "س10: أي مما يلي يتناسب مع النص؟",
-        options: [
-          "أ. حبل الكذب قصير",
-          "ب. الصدق منجاة",
-          "ج. الصبر مفتاح الفرج",
-          "د. خير الكلام ما قل ودل"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. حبل الكذب قصير — لأن النص يصور الكذب بأنه خفيف كالريشة تحمله الريح سريعاً فلا يبقى له أثر، مما يوافق المعنى العام لسرعة انكشاف الباطل وقصر عمره."
-      },
-      {
-        id: 50,
-        category: "إكمال جمل",
-        sourceRef: "1000136809.jpg - س7 (ص51)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 27: الصبر على الحق (ص51)",
-          text: "س7 — إكمال جمل أو خطأ سياقي (أكمل الذكاء الاصطناعي الخيارات وصحّح السؤال)."
-        },
-        prompt: "س7: لابد أن تتقبل فكرة إن ليس لديك حظ في جانب معين من جوانب الحياة (إكمال أو خطأ سياقي تقريباً)",
-        options: [
-          "أ. تتقبل",
-          "ب. حظ",
-          "ج. جانب",
-          "د. الحياة"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. تتقبل — مع توضيح إكمال الذكاء الاصطناعي للخيارات والتصحيح، حيث يرتبط المعنى بتقبل واقع الإنسان وعدم الوقوف طويلاً عند تعثر جانب معين (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 51,
-        category: "إكمال جمل",
-        sourceRef: "1000136812.jpg - س4 (ص50-53)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 27: الصبر على الحق (ص50-53)",
-          text: "س4 — إكمال جمل (أكمل الذكاء الاصطناعي الخيارين الثالث والرابع مع الالتزام بالمظلل في الصورة)."
-        },
-        prompt: "س4: من أتقن الصبر لن تأتيه الحياة.",
-        options: [
-          "أ. الصبر",
-          "ب. تأتيه",
-          "ج. الحياة",
-          "د. الشقاء"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. تأتيه — مع توضيح أن المقولة الأصلية: «من أتقن الصبر لن تكسره الحياة ولن يناله الشقاء»، وقد التزم التصحيح بالمظلل «ب. تأتيه» مع إكمال الخيارات بالذكاء الاصطناعي."
-      },
-      {
-        id: 52,
-        category: "مفردة شاذة",
-        sourceRef: "1000136815.jpg - س3 (ص50-53)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 27: الصبر على الحق (ص50-53)",
-          text: "س3 — مفردة شاذة (أكمل الذكاء الاصطناعي الخيارات / حل السؤال مع التصحيح)."
-        },
-        prompt: "س3: زلزال",
-        options: [
-          "أ. زلزال",
-          "ب. بركان",
-          "ج. طوفان",
-          "د. إعصار"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. بركان — مع بيان إكمال الذكاء الاصطناعي للخيارات وتصحيح السؤال وفق المظلل في الصورة «ب. بركان»."
-      },
-      {
-        id: 53,
-        category: "تناظر لفظي",
-        sourceRef: "1000136818.jpg - س1 (ص50-53)",
-        aiAssisted: true,
-        passage: {
-          title: "قسم 27: الصبر على الحق (ص50-53)",
-          text: "س1 — تناظر لفظي (حلّ الذكاء الاصطناعي السؤال وأكمل الخيارات)."
-        },
-        prompt: "س1: حلم : صبر",
-        options: [
-          "أ. كرم : إيثار",
-          "ب. قوة : شجاعة",
-          "ج. صدق : كذب",
-          "د. بخل : شح"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. كرم : إيثار — حلّ الذكاء الاصطناعي السؤال وأكمل الخيارات؛ الحلم والصبر صفتان نبيلتان متقاربتان في ضبط النفس والاتزان، وكذلك الكرم والإيثار صفتان نبيلتان متقاربتان في البذل والعطاء (الذكاء الاصطناعي هو من قام بحله/إكماله)."
-      },
-      {
-        id: 54,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136821.jpg - س12",
-        aiAssisted: false,
-        passage: {
-          title: "نص مجمع الملك فهد لطباعة المصحف الشريف المعدل",
-          text: "نص آخر معدل من مختبر: (يعد مجمع الملك فهد لطباعة المصحف الشريف أعظم وأكبر المؤسسات المتخصصة في طباعة المصحف الشريف في العالم.\nتأسس مجمع الملك فهد لطباعة المصحف الشريف عام 1984م بالمدينة المنورة، وحقق إنتاجاً ضخماً للمصاحف عام 1998م، ثم شهد تطوراً كبيراً في 2019م ليصل إنتاجه إلى أكثر من 300 مليون نسخة. ويتميز المجمع بتصميمه المستوحى من الثقافة الإسلامية العريقة ولهذا حصل على جائزة المدينة المنورة عام 1995 م )"
-        },
-        prompt: "س12: ما طابع مبنى المجمع ؟ // طابع المبنى كان ،",
-        options: [
-          "أ. ديني",
-          "ب. ثقافي",
-          "ج. صناعي",
-          "د. رياضي"
-        ],
-        correctIndex: 1,
-        explanation: "التصحيح: ب. ثقافي — يرتبط تصميم المجمع بالثقافة الإسلامية العريقة وحصوله على جائزة المدينة المنورة عام 1995م، فطابعه في السؤال المعتمد «ب. ثقافي»."
-      },
-      {
-        id: 55,
-        category: "استيعاب مقروء",
-        sourceRef: "1000136824.jpg - س10",
-        aiAssisted: false,
-        passage: {
-          title: "نص مجمع الملك فهد لطباعة المصحف الشريف",
-          text: "... طباعة المصحف الشريف في العالم.\nتأسس مجمع الملك فهد لطباعة المصحف الشريف عام 1984م بالمدينة المنورة، وحقق إنتاجاً ضخماً للمصاحف عام 1998م، ثم شهد تطوراً كبيراً في 2019م ليصل إنتاجه إلى أكثر من 300 مليون نسخة. ويتميز المجمع بتصميمه المستوحى من الثقافة الإسلامية العريقة ولهذا حصل على جائزة المدينة المنورة عام 1995 م )"
-        },
-        prompt: "س10: أي الآتي لم يذكر في النص ؟",
-        options: [
-          "أ. أهدافه",
-          "ب. تأسيسه",
-          "ج. مكانته",
-          "د. إنتاجه"
-        ],
-        correctIndex: 0,
-        explanation: "التصحيح: أ. أهدافه — لأن النص ذكر تأسيسه عام 1984م، ومكانته وتصميمه وحصوله على جائزة المدينة المنورة عام 1995م، وإنتاجه الذي تجاوز 300 مليون نسخة، ولم يذكر أهدافه."
-      },
-      /* ======================================================================
-         الأسئلة الجديدة والمميزة من الصور (1000136857.jpg إلى 1000136869.jpg)
-         ====================================================================== */
-      {
-        id: 56,
-        category: "مفردة شاذة",
-        sourceRef: "1000136857.jpg - س49",
-        aiAssisted: false,
-        passage: null,
-        prompt: "استخرج المفردة الشاذة: نهب - قذف - بهتان - منابزة",
-        options: [
-          "أ. نهب",
-          "ب. قذف",
-          "ج. بهتان",
-          "د. منابزة"
-        ],
-        correctIndex: 0,
-        explanation: "التعليل والشرح: الإجابة الصحيحة (أ. نهب)؛ لأن القذف والبهتان والمنايزة كلها آفات باللسان والكلام، أما النهب فاعتداء وأخذ بالقوة."
-      },
-      {
-        id: 57,
-        category: "مفردة شاذة",
-        sourceRef: "1000136860.jpg",
-        aiAssisted: false,
-        passage: null,
-        prompt: "استخرج المفردة الشاذة: منتج - مصنع - تسويق - تخزين",
-        options: [
-          "أ. منتج",
-          "ب. مصنع",
-          "ج. تسويق",
-          "د. تخزين"
-        ],
-        correctIndex: 1,
-        explanation: "التعليل والشرح: المصنع هو المكان الذي تتم فيه الصناعة، بينما المنتج والتسويق والتخزين مراحل وعمليات تجارية."
-      },
-      {
-        id: 58,
-        category: "مفردة شاذة",
-        sourceRef: "1000136863.jpg",
-        aiAssisted: false,
-        passage: null,
-        prompt: "استخرج المفردة الشاذة: تخطيط - تنظيم - تقويم - تطوير",
-        options: [
-          "أ. تخطيط",
-          "ب. تنظيم",
-          "ج. تقويم",
-          "د. تطوير"
-        ],
-        correctIndex: 3,
-        explanation: "التعليل والشرح: التخطيط والتنظيم والتقويم مراحل أساسية متتابعة في العملية الإدارية والتربوية، بينما التطوير مسار تحسيني لاحق."
-      },
-      {
-        id: 59,
-        category: "خطأ سياقي",
-        sourceRef: "1000136866.jpg",
-        aiAssisted: false,
-        passage: null,
-        prompt: "حدد الكلمة الخطأ سياقياً: ليست كل العواصف تأتي لتسهل حياتك، فبعضها يأتي ليزيل العقبات من طريقك.",
-        options: [
-          "أ. لتسهل",
-          "ب. العواصف",
-          "ج. ليزيل",
-          "د. العقبات"
-        ],
-        correctIndex: 0,
-        explanation: "التعليل والشرح: الكلمة الخطأ هي (لتسهل) والتصحيح (لتصعب / لتختبر صبرك)؛ لأن العواصف تحديات واختبارات وليست للتسهيل المباشر."
-      },
-      {
-        id: 60,
-        category: "خطأ سياقي",
-        sourceRef: "1000136869.jpg - س22",
-        aiAssisted: false,
-        passage: null,
-        prompt: "حدد الكلمة الخطأ سياقياً: إذا سألت الحقير تواضع، وإذا سألت الوضيع تكبر.",
-        options: [
-          "أ. الحقير",
-          "ب. تواضع",
-          "ج. الوضيع",
-          "د. تكبر"
-        ],
-        correctIndex: 0,
-        explanation: "التعليل والشرح: الكلمة الخطأ هي (الحقير) والتصحيح (الكريم / العظيم / الكبير)؛ فالكريم يتواضع عند السؤال."
-      }
-    ];
+    (function () {
+      "use strict";
 
-    /* ==========================================================================
-       حالة التطبيق وإدارة الإجابات والأخطاء والتصفية والنتيجة
-       ========================================================================== */
-    const state = {
-      answers: {},       // { [questionId]: selectedOptionIndex }
-      filter: "all",      // "all" | "errors" | "ai" | أقسام اللفظي
-      submitted: false
-    };
-
-    function getWrongQuestions() {
-      return QUESTIONS.filter(q => {
-        const chosen = state.answers[q.id];
-        if (chosen !== undefined) return chosen !== q.correctIndex;
-        return state.submitted;
-      });
-    }
-
-    function getFilteredQuestions() {
-      if (state.filter === "errors") {
-        return getWrongQuestions();
-      }
-      if (state.filter === "ai") {
-        return QUESTIONS.filter(q => q.aiAssisted);
-      }
-      if (state.filter === "all") {
-        return QUESTIONS;
-      }
-      return QUESTIONS.filter(q => q.category === state.filter);
-    }
-
-    function renderErrorsSummaryPanel() {
-      const panel = document.getElementById("errorsSummaryPanel");
-      const listEl = document.getElementById("errorsSummaryList");
-      const titleEl = document.getElementById("errorsSummaryTitle");
-      const wrongList = getWrongQuestions();
-
-      if (state.filter !== "errors") {
-        panel.classList.remove("visible");
-        return;
-      }
-
-      panel.classList.add("visible");
-      titleEl.textContent = `ملخص جميع الأخطاء مع التصحيح (${wrongList.length})`;
-
-      if (wrongList.length === 0) {
-        listEl.innerHTML = `
-          <div class="empty-state">
-            لا توجد أخطاء مسجلة حتى الآن؛ أجب عن الأسئلة أو اضغط «تسليم الاختبار» لعرض الأخطاء والأسئلة غير المجابة مع التصحيح.
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = wrongList.map(q => {
-        const chosen = state.answers[q.id];
-        const userText = chosen !== undefined
-          ? `إجابتك المختارة: ${q.options[chosen]}`
-          : "لم تقم باختيار إجابة (غير مجاب)";
-        const rightText = `التصحيح المعتمد: ${q.options[q.correctIndex]}`;
-        const aiTag = q.aiAssisted ? " — [الذكاء الاصطناعي هو من قام بحله/إكماله]" : "";
-
-        return `
-          <div class="error-summary-item">
-            <div class="es-q">سؤال ${q.id} (${escapeHtml(q.sourceRef)})${escapeHtml(aiTag)}: ${escapeHtml(q.prompt)}</div>
-            <div class="es-user">${escapeHtml(userText)}</div>
-            <div class="es-right">${escapeHtml(rightText)}</div>
-            <div class="es-exp">${escapeHtml(q.explanation)}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function updateFilterUI() {
-      const tabs = document.querySelectorAll(".filter-tab");
-      tabs.forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.filter === state.filter);
-      });
-
-      const btnErrors = document.getElementById("btnToggleErrors");
-      btnErrors.classList.toggle("active-filter", state.filter === "errors");
-
-      const wrongCount = getWrongQuestions().length;
-      document.getElementById("errorsCountBadge").textContent = `(${wrongCount})`;
-
-      const statusEl = document.getElementById("filterStatus");
-      const list = getFilteredQuestions();
-      const labels = {
-        all: `عرض جميع الأسئلة (${list.length})`,
-        errors: `عرض جميع الأخطاء مع التصحيح (${list.length})`,
-        ai: `الذكاء الاصطناعي هو من قام بحله/إكماله (${list.length})`,
-        "تناظر لفظي": `قسم التناظر اللفظي (${list.length})`,
-        "إكمال جمل": `قسم إكمال الجمل (${list.length})`,
-        "خطأ سياقي": `قسم الخطأ السياقي (${list.length})`,
-        "مفردة شاذة": `قسم المفردة الشاذة (${list.length})`,
-        "استيعاب مقروء": `قسم الاستيعاب المقروء (${list.length})`
+      // قطع استيعاب المقروء الكاملة مرتبة قبل أسئلتها المباشرة
+      const PASSAGES = {
+        mirage:
+          "قطعة السراب:\nالسراب نوع من الوهم البصري، ومن أنواع السراب أن بعض الأشياء البعيدة قد تبدو أقرب مما هي في الحقيقة، وقد يبدو أن هناك أشياء أخرى تطفو في الجو مثل جبل أو سفينة، وانكسار الضوء وهي تمر خلال الهواء الذي تتفاوت درجة حرارة طبقاته هو السبب في حدوث السراب. وأكثر أنواع السراب شيوعاً هو سراب الواحة، فيه يرى المسافرون في الصحراء بركة ماء بعيدة تبدو وكأنها واحة، ولكن حين يصلون إلى الموقع لا يجدون سوى الرمال الجافة.",
+        atmosphere:
+          "قطعة الغلاف الجوي:\nالغلاف الجوي هو طبقة تتكون من مزيج من الغازات التي تطوق الأرض وتنجذب إليها بواسطة الجاذبية الأرضية، ويتكون من النيتروجين بنسبة 78%، والأكسجين بنسبة 20.95%، والأرجون بنسبة 0.93%، وثاني أكسيد الكربون بنسبة 0.04%، بالإضافة إلى نسب ضئيلة من الغازات الأخرى. وللغلاف الجوي أهمية كبيرة في استمرار الحياة على الأرض، إذ يحميها من الأشعة الشمسية الضارة، ويساعد على اعتدال درجة حرارتها، ويحتوي على بخار الماء الذي يسهم في تكون السحب وهطول الأمطار.",
+        tuwaiq:
+          "قطعة جبل طويق:\nإن جبل طويق أحد أهم المعالم الجغرافية في الجزيرة العربية، وهو قلب إقليم اليمامة التاريخي وإقليم نجد. واسم الجبل (طويق) تصغير لكلمة طوق، وهو عبارة عن هضبة ضيقة من الصخر الجيري ويمتد لما يقارب 750 إلى 900 كلم من صحراء نفود الثويرات في الزلفي شمالاً حيث يحيط بها الجبل حتى مشارف وادي الدواسر.",
+        volcanoes:
+          "قطعة البراكين:\nالبراكين ظواهر طبيعية تحدث نتيجة اندفاع الصهارة من باطن الأرض إلى سطحها، ويصاحب ذلك في بعض الأحيان انفجارات شديدة تؤدي إلى خروج الصخور المنصهرة والغازات والرماد البركاني. وعلى الرغم من الأضرار التي تسببها البراكين، فإن لها فوائد عديدة، إذ تتميز التربة البركانية بخصوبتها نتيجة احتوائها على العديد من المعادن، كما تؤدي الثورات البركانية التي تحدث في قاع البحار والمحيطات إلى تكوّن جزر جديدة نتيجة تراكم الحمم البركانية وتصلبها.",
+        altruism:
+          "قطعة الإيثار:\nالإيثار صفة تميز بها الإسلام قديماً دون العقائد الأخرى، تتجلى أعلى درجاته في السخاء، وهو صفة تؤدي إلى ترابط المجتمع وعمق المجتمع وقوة علاقات المجتمع.",
+        honesty:
+          "قطعة الصدق والكذب:\nحمل الصدق كحمل الجبال الرواسي، لا يطيقه إلا أصحاب العزائم، فهم يتقلبون تحته تقلب الحامل بحمله الثقيل. والرياء والكذب خفيف كالريشة لا يجد له صاحبه ثقلاً ألبتة، فهو حامل له في أي موضع اتفق، بلا تعب ولا مشقة ولا كلفة.",
+        snakeAndMan:
+          "قطعة الحيّة والرجل:\nحكى أن رجلاً كان له أخ، فقتلته حيّة، فعزم الرجل على الانتقام لأخيه، وذهب ليقتل الحيّة. فقالت له الحيّة: دعني أعيش، مقابل أن أعطيك كل يوم ديناراً من الذهب. ووافق الرجل على الاتفاق، وأخذ يحصل على الدنانير يوماً بعد يوم حتى أصبح غنياً. وبعد مرور فترة، شعر الرجل بتأنيب الضمير تجاه أخيه، وتذكّر أنه لم يأخذ بثأره، فقرر أن يقتل الحيّة. أخذ فأسه وضربها، لكنها لم تمت، وإنما تركت الضربة أثراً على جسدها. خاف الرجل من الحيّة، وندم على فعلته، وطلب منها أن يتصالحا ويعودا كما كانا. فقالت له الحيّة: «كيف أعاودك وهذا أثر فأسك؟ وكيف تعاودني وهذا أثر قتيلك».",
+        remoteSensing:
+          "قطعة مركز الاستشعار عن بُعد الكندي:\nأنشأت الحكومة الكندية مركزاً متخصصاً للاستشعار عن بُعد عام 1971، بهدف تطوير تقنيات جمع وتحليل المعلومات عن سطح الأرض والظواهر البيئية من خلال الأقمار الصناعية والطائرات. وأصبح المركز جزءاً من الخدمات الحكومية الكندية، حيث عمل تحت إشراف وزارة الطاقة والمناجم والموارد. ويختص المركز بدراسة التغيرات التي تطرأ على سطح الأرض، ومراقبة الغابات والموارد المائية والظواهر المناخية والجيولوجية، من خلال تحليل الصور وقد أسهمت هذه التقنيات في توفير معلومات دقيقة تساعد الحكومة الكندية على فهم التغيرات البيئية وإدارة الموارد الطبيعية واتخاذ القرارات المناسبة بشأنها.",
+        positivePeople:
+          "نص الإيجابيين والسلبيين:\n«الإيجابيين يبعثون للحياة متعة بخلاف الأشخاص السلبيين فيحبون المشاكل».",
+        swordSteel:
+          "قطعة السيف والفولاذ:\nيُعتبر السيفُ السلاحَ الرئيسيّ في القتال، لأنه يُستعمل في الهجوم والدفاع، ويكونُ ذا حداً واحداً أو ذا حدين وربما يكون رأسُهُ مدبباً حاداً يستعملُ للطعن مثلاً، والسيفُ الجيدُ هو المصنوعُ من الحديد النقي ومن الفولاذ وفي العربية لفظُ فولاذ أيّ نوع مميز من أنواع الحديد، يعني أنه مُصاصُ الحديد المنقّى خبثُه، ويقال لحديد السيف (النصل) أما حدّه فيقال له (ظبة) وجمعها (ظُبى) الظباء حد السيف، ومنذ العصر الجاهلي تم إتقان صناعة السيف، وعمل أصحاب حرفة صناعة السيوف على توشيتها وتحليتها بالذهب والفضة.",
+        handicraftsPottery:
+          "قطعة الحرف اليدوية والفخار:\nالحرفة هي مهارة محددة يتعلمها أي شخص للقيام بمهمة محددة. يعمل الناس في الحرف والصناعات اليدوية منذ القدم لاستخدامها في الحياة اليومية لسد احتياجاتهم. الحرف اليدوية تعتمد على استخدام أدوات بسيطة ومواد من الطبيعة لغرض الإنتاج المحلي، وهي تتطلب إبداع.\n\nنص آخر:\nطوال التاريخ المصري كان الفخار جزء أساسي من أدوات الحياة فهو يعيش كترجمة للعديد من الاحتياجات الضرورية للإنسان، فقد كان مشاركاً في الممارسات العقائدية وفي العادات الحياتية، وفي سد الاحتياجات الأساسية من أدوات الطعام والشراب والتخزين والنقل للأغذية سوائل وحبوب، ليصبح الفخار شريك طوال العصور حتى وقتنا الحالي."
       };
-      statusEl.textContent = labels[state.filter] || `عدد الأسئلة: ${list.length}`;
-    }
 
-    function updateProgressBadge() {
-      const answeredCount = Object.keys(state.answers).length;
-      document.getElementById("progressBadge").textContent = `المجاب: ${answeredCount} / ${QUESTIONS.length}`;
-    }
+      // جميع الأسئلة الـ 93 مرتبة تسلسلياً من 1 إلى 93
+      const QUESTIONS = [
+        // المجموعة الأولى (1 - 25)
+        {
+          id: 1,
+          group: 1,
+          category: "استيعاب المقروء",
+          source: "قطعة السراب",
+          passage: PASSAGES.mirage,
+          prompt: "الضمير في (فيه) يعود على:",
+          options: ["أ. سراب الواحة", "ب. المسافر", "ج. الصحراء", "د. الماء"],
+          correctIndex: 0,
+          note: "من النص: «أكثر أنواع السراب شيوعاً سراب الواحة، فيه يرى المسافر...» فالضمير يعود على سراب الواحة."
+        },
+        {
+          id: 2,
+          group: 1,
+          category: "استيعاب المقروء",
+          source: "قطعة السراب",
+          passage: PASSAGES.mirage,
+          prompt: "ما هو السراب؟",
+          options: ["أ. تغير درجة الحرارة", "ب. التهيؤ البصري", "ج. ضعف البصر (بعد النظر / قصر النظر)", "د. أجسام تطفو في الهواء"],
+          correctIndex: 1,
+          note: "السراب ظاهرة وهمية وتهيؤ بصري ناتج عن انكسار الضوء في طبقات الهواء."
+        },
+        {
+          id: 3,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "الكلب : الوفاء",
+          options: ["أ. الحديد : صلابة", "ب. حلاوة : سكر", "ج. ماء : عذوبة", "د. نار : برودة"],
+          correctIndex: 0,
+          note: "العلاقة صفة لازمة للشيء: الكلب يُضرب به المثل في الوفاء، والحديد في الصلابة."
+        },
+        {
+          id: 4,
+          group: 1,
+          category: "المفردة الشاذة",
+          source: "المجموعة الأولى",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. أسود", "ب. برتقالي", "ج. أصفر", "د. أحمر"],
+          correctIndex: 0,
+          note: "الأحمر والأصفر والبرتقالي من ألوان الطيف النارية/الدفء، بينما (أسود) مختلف."
+        },
+        {
+          id: 5,
+          group: 1,
+          category: "المفردة الشاذة",
+          source: "المجموعة الأولى",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. شجن", "ب. أسى", "ج. حنين", "د. بؤس"],
+          correctIndex: 2,
+          note: "الشجن والأسى والبؤس تدل على الحزن والشدة، بينما (حنين) يدل على الشوق."
+        },
+        {
+          id: 6,
+          group: 1,
+          category: "إكمال الجمل",
+          source: "المجموعة الأولى",
+          prompt: "تفاءل بـ ..... فالتشاؤم ...... للضيق.",
+          options: ["أ. الخير - طاردة", "ب. الخير - مجلبة", "ج. الأفضل - مقبرة", "د. الأمل - مانعة"],
+          correctIndex: 1,
+          note: "العبارة الصحيحة: تفاءل بالخير فالتشاؤم مجلبة للضيق."
+        },
+        {
+          id: 7,
+          group: 1,
+          category: "الخطأ السياقي",
+          source: "المجموعة الأولى",
+          prompt: "رفعت الرمل وحملت الملح فلم أجد شيئاً أسهل من حمل الدين.",
+          options: ["أ. رفعت", "ب. حملت", "ج. أجد", "د. أسهل"],
+          correctIndex: 3,
+          note: "الخطأ في (أسهل) والصواب (أثقل)، فحمل الدَّين أثقل من حمل الرمل والملح."
+        },
+        {
+          id: 8,
+          group: 1,
+          category: "استيعاب المقروء",
+          source: "قطعة الغلاف الجوي",
+          passage: PASSAGES.atmosphere,
+          prompt: "النص يتحدث عن مكونات:",
+          options: ["أ. محيط الأرض", "ب. طبقات الجو", "ج. بخار الماء", "د. أشعة الشمس"],
+          correctIndex: 0,
+          note: "يتناول النص مكونات الغلاف الجوي المحيط بالأرض."
+        },
+        {
+          id: 9,
+          group: 1,
+          category: "استيعاب المقروء",
+          source: "قطعة الغلاف الجوي",
+          passage: PASSAGES.atmosphere,
+          prompt: "نوع النص:",
+          options: ["أ. علمي", "ب. قصصي", "ج. تاريخي", "د. أدبي"],
+          correctIndex: 0,
+          note: "النص يعرض نسب الغازات وخصائص الغلاف الجوي بأسلوب علمي."
+        },
+        {
+          id: 10,
+          group: 1,
+          category: "استيعاب المقروء",
+          source: "قطعة جبل طويق",
+          passage: PASSAGES.tuwaiq,
+          prompt: "الضمير في (بها) يعود على:",
+          options: ["أ. الزلفي", "ب. الهضبة", "ج. الجزيرة", "د. اليمامة"],
+          correctIndex: 0,
+          note: "«من صحراء نفود الثويرات في الزلفي شمالاً حيث يحيط بها الجبل...» يعود على الزلفي."
+        },
+        {
+          id: 11,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "هلال : بدر",
+          options: ["أ. نجم : كوكب", "ب. نطفة : علقة", "ج. قمح : طحين", "د. رجل : شاب"],
+          correctIndex: 1,
+          note: "تدرج مرحلي: الهلال يتحول إلى بدر، والنطفة تتحول إلى علقة."
+        },
+        {
+          id: 12,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "معول : صخر (هدم)",
+          options: ["أ. قلم : خط", "ب. إبرة : حياكة", "ج. طبيب : مشرط", "د. سيف : غمد"],
+          correctIndex: 1,
+          note: "أداة وعملها: المعول لهدم/تفتيت الصخر، والإبرة للحياكة."
+        },
+        {
+          id: 13,
+          group: 1,
+          category: "الخطأ السياقي",
+          source: "المجموعة الأولى",
+          prompt: "الأفعال تتحدث بصوت أهدأ من الكلمات.",
+          options: ["أ. الأفعال", "ب. تتحدث", "ج. أهدأ", "د. الكلمات"],
+          correctIndex: 2,
+          note: "المقولة الأصلية: الأفعال تتحدث بصوت أعلى من الكلمات."
+        },
+        {
+          id: 14,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "كِبَر : حق",
+          options: ["أ. طفل : حياء", "ب. جفاف : رطوبة", "ج. خشية : ذنوب", "د. دار : فقر"],
+          correctIndex: 2,
+          note: "الكبر يمنع من قبول الحق، والخشية تمنع من الذنوب."
+        },
+        {
+          id: 15,
+          group: 1,
+          category: "المفردة الشاذة",
+          source: "المجموعة الأولى",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. زيغ", "ب. جور", "ج. ميل", "د. انحراف"],
+          correctIndex: 1,
+          note: "الزيغ والميل والانحراف بمعنى العدول عن الاستقامة، أما (جور) فمعناه الظلم."
+        },
+        {
+          id: 16,
+          group: 1,
+          category: "الخطأ السياقي",
+          source: "المجموعة الأولى",
+          prompt: "القراءة الدورية (الانتقائية) تنقص من الذكاء وتطور العقل.",
+          options: ["أ. الدورية (الانتقائية)", "ب. تنقص", "ج. الذكاء", "د. تطور العقل"],
+          correctIndex: 1,
+          note: "الخطأ في (تنقص) والصواب (تزيد)، فالقراءة تنمي الذكاء وتطور العقل."
+        },
+        {
+          id: 17,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "قِدر : مطبخ",
+          options: ["أ. سبورة : فصل", "ب. مشرط : جراحة", "ج. قلم : كتابة", "د. سرير : مستشفى"],
+          correctIndex: 0,
+          note: "علاقة مكانية: القِدر في المطبخ، والسبورة في الفصل."
+        },
+        {
+          id: 18,
+          group: 1,
+          category: "إكمال الجمل",
+          source: "المجموعة الأولى",
+          prompt: "لو كانت ....... تقاس بالمال، لكان ...... سيد الرجال.",
+          options: ["أ. الرجولة - الموسر", "ب. السعادة - السعيد", "ج. الكرامة - البخيل", "د. الجاه - المبذر"],
+          correctIndex: 0,
+          note: "الجملة السليمة: لو كانت الرجولة تقاس بالمال، لكان الموسر سيد الرجال."
+        },
+        {
+          id: 19,
+          group: 1,
+          category: "الخطأ السياقي",
+          source: "المجموعة الأولى",
+          prompt: "توشك القرى أن تهلك وهي خراب، إذا علا فجّارها على أبرارها.",
+          options: ["أ. توشك", "ب. القرى", "ج. تهلك", "د. خراب"],
+          correctIndex: 3,
+          note: "المقولة الأصلية: توشك القرى أن تهلك وهي عامرة، إذا علا فجّارها على أبرارها."
+        },
+        {
+          id: 20,
+          group: 1,
+          category: "المفردة الشاذة",
+          source: "المجموعة الأولى",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. صلب", "ب. قاسي", "ج. ثابت", "د. غليظ"],
+          correctIndex: 2,
+          note: "الصلب والقاسي والغليظ تشترك في الشدة والغلظة، أما (ثابت) فبمعنى راسخ ومستقر."
+        },
+        {
+          id: 21,
+          group: 1,
+          category: "إكمال الجمل",
+          source: "المجموعة الأولى",
+          prompt: "لا ينمو الجسد إلا بالطعام و..........، ولا ينمو العقل إلا بـ............ والتفكير.",
+          options: ["أ. الرياضة - المطالعة", "ب. الغذاء - المثابرة", "ج. الراحة - الحفظ", "د. النوم - القراءة"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: لا ينمو الجسد إلا بالطعام والرياضة، ولا ينمو العقل إلا بالمطالعة والتفكير."
+        },
+        {
+          id: 22,
+          group: 1,
+          category: "إكمال الجمل",
+          source: "المجموعة الأولى",
+          prompt: "عندما يختفي ...... من القلب تهون عليه .......",
+          options: ["أ. الحياء - القبائح", "ب. الحب - المصائب", "ج. العقل - الخوف", "د. الأخطاء - الذنوب"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: عندما يختفي الحياء من القلب تهون عليه القبائح."
+        },
+        {
+          id: 23,
+          group: 1,
+          category: "الخطأ السياقي",
+          source: "المجموعة الأولى",
+          prompt: "الفزع يزيل العجلة، ويمنح الحلم وهو ضد السفه.",
+          options: ["أ. الفزع", "ب. العجلة", "ج. الحلم", "د. السفه"],
+          correctIndex: 0,
+          note: "الخطأ في (الفزع) لأن التأني هو الذي يزيل العجلة."
+        },
+        {
+          id: 24,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "رغد : فاقة",
+          options: ["أ. فضيلة : رذيلة", "ب. جميلة : مليحة", "ج. خوف : وجل", "د. كرم : جود"],
+          correctIndex: 0,
+          note: "علاقة تضاد: الرغد (سعة العيش) ضد الفاقة (الفقر)، والفضيلة ضد الرذيلة."
+        },
+        {
+          id: 25,
+          group: 1,
+          category: "تناظر لفظي",
+          source: "المجموعة الأولى",
+          prompt: "رخصة : قيادة",
+          options: ["أ. تذكرة : سفر", "ب. شهادة : قبول", "ج. وثيقة : عمل", "د. بطاقة : خبير"],
+          correctIndex: 0,
+          note: "علاقة اشتراط: الرخصة للقيادة، والتذكرة للسفر."
+        },
 
-    function renderQuestions() {
-      const container = document.getElementById("questionsList");
-      updateFilterUI();
-      updateProgressBadge();
-      renderErrorsSummaryPanel();
+        // المجموعة الثانية (26 - 57)
+        {
+          id: 26,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "لكل بداية نهاية، مهما نقص الأمد.",
+          options: ["أ. بداية", "ب. نهاية", "ج. نقص", "د. الأمد"],
+          correctIndex: 2,
+          note: "المقولة الأصلية: لكل بداية نهاية مهما طال الأمد."
+        },
+        {
+          id: 27,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "القلوب التي تقسو كثيراً، هي التي إن قررت الرحيل، فلن تعود يوماً.",
+          options: ["أ. القلوب", "ب. تقسو", "ج. قررت (الرحيل)", "د. يوماً"],
+          correctIndex: 1,
+          note: "المقولة الأصلية: القلوب التي تسامح كثيراً وتصبر طويلاً وتتنازل دوماً، هي التي إن قررت الرحيل فلن تعود يوماً."
+        },
+        {
+          id: 28,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "اغرس الشجرة اليوم ترى فيئها غداً.",
+          options: ["أ. اغرس", "ب. ترى", "ج. فيئها (ظلها)", "د. غداً"],
+          correctIndex: 1,
+          note: "المقولة الأصلية: اغرس اليوم شجرة تنم في ظلها غداً."
+        },
+        {
+          id: 29,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "ليس النجاح بـ......... الذي يتبوؤه الشخص، بل بقدر ......... التي تجاوزها.",
+          options: ["أ. بالموقع - الصعوبات", "ب. الإنجاز - الفجوات", "ج. المال - العقبات", "د. المنصب - الفرص"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: لا يُقاس النجاح بالموقع الذي يتبوؤه المرء، بقدر ما يُقاس بالصعاب التي تغلّب عليها."
+        },
+        {
+          id: 30,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "حدد أهدافك بـ ...... واعمل عليها بإصرار و...........",
+          options: ["أ. دقة - مثابرة", "ب. همة - تكاسل", "ج. سرعة - تردد", "د. عشوائية - اجتهاد"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: حدد أهدافك بدقة واعمل عليها بإصرار ومثابرة."
+        },
+        {
+          id: 31,
+          group: 2,
+          category: "استيعاب المقروء",
+          source: "قطعة البراكين",
+          passage: PASSAGES.volcanoes,
+          prompt: "معنى (صهارة) // ما المقصود بـ (الصخور المنصهرة)؟",
+          options: ["أ. صخور متفتتة", "ب. صخور مشتعلة", "ج. صخور ذائبة", "د. صخور محترقة (صخور مضيئة)"],
+          correctIndex: 2,
+          note: "الصهارة هي الصخور الذائبة بفعل الحرارة الشديدة في باطن الأرض."
+        },
+        {
+          id: 32,
+          group: 2,
+          category: "استيعاب المقروء",
+          source: "قطعة البراكين",
+          passage: PASSAGES.volcanoes,
+          prompt: "علاقة (تكوّن الجزر) و(انفجار البركان) :",
+          options: ["أ. نتيجة", "ب. تعليل", "ج. ترادف", "د. تضاد"],
+          correctIndex: 0,
+          note: "تؤدي الثورات البركانية في قاع البحار إلى تكوّن جزر جديدة، فالعلاقة نتيجة."
+        },
+        {
+          id: 33,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "الري : ماء",
+          options: ["أ. تنقل : سيارة", "ب. جوع : طعام", "ج. عطش : شراب", "د. ظلام : نور"],
+          correctIndex: 0,
+          note: "الري يتم بالماء، والتنقل يتم بالسيارة."
+        },
+        {
+          id: 34,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "صبر : فرج",
+          options: ["أ. كبر : فشل", "ب. اجتهاد : نجاح", "ج. بخل : ندم", "د. خطأ : عقاب"],
+          correctIndex: 1,
+          note: "الصبر يؤدي للفرج، والاجتهاد يؤدي للنجاح."
+        },
+        {
+          id: 35,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "كلب : حراسة (صيغة أخرى: كلب : حراسة)",
+          options: ["أ. نحلة : عسل", "ب. خروف : رعي", "ج. ثور : حراثة", "د. حصان : سباق"],
+          correctIndex: 2,
+          note: "الكائن ووظيفته: الكلب للحراسة، والثور للحراثة."
+        },
+        {
+          id: 36,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "من ............ ألا ............ أحد من الناس .",
+          options: ["أ. التواضع - تزدري", "ب. الكرم - تظلم", "ج. الحكمة - تحترم", "د. الصدق - تساعد"],
+          correctIndex: 0,
+          note: "من التواضع ألا تزدري (تحتقر) أحداً من الناس."
+        },
+        {
+          id: 37,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "فحم : شواء",
+          options: ["أ. نهر : سباحة", "ب. رخصة : قيادة", "ج. دم : وريد", "د. ماء : غرق"],
+          correctIndex: 1,
+          note: "الفحم لازم للشواء، والرخصة لازمة للقيادة."
+        },
+        {
+          id: 38,
+          group: 2,
+          category: "المفردة الشاذة",
+          source: "المجموعة الثانية",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. سجيّة", "ب. خُلق", "ج. عادة", "د. طبع"],
+          correctIndex: 2,
+          note: "السجية والخُلق والطبع فطرية، بينما (عادة) مكتسبة بالتكرار."
+        },
+        {
+          id: 39,
+          group: 2,
+          category: "المفردة الشاذة",
+          source: "المجموعة الثانية",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. تخطيط", "ب. تخيل", "ج. تصور", "د. افتراض"],
+          correctIndex: 0,
+          note: "التخيل والتصور والافتراض ذهنية، أما (تخطيط) فإجراء عملي منظم."
+        },
+        {
+          id: 40,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "إذا حاولت أن تلتقط شمعة وهي مشتعلة، فسوف تحرق يدك .",
+          options: ["أ. تلتقط", "ب. مشتعلة", "ج. تحرق", "د. يدك"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: لا تحرق أصابعك في إطفاء شمعة الآخرين."
+        },
+        {
+          id: 41,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "عظمة عقلك تخلق لك .........، وعظمة قلبك تخلق لك .............",
+          options: ["أ. البراعة (الإبداع) - التنوع", "ب. الحسّاد - الأصدقاء", "ج. الأعداء - الكارهين", "د. النجاح - الفشل"],
+          correctIndex: 1,
+          note: "المقولة الأصلية: عظمة عقلك تخلق لك الحسّاد، وعظمة قلبك تخلق لك الأصدقاء."
+        },
+        {
+          id: 42,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "إن لم تستطع الابتسامة فـ ......... فعقلك لا يستطيع .......... بين الحقيقة والكذب.",
+          options: ["أ. زيّفها - التفريق", "ب. اتركها - الجمع", "ج. أخفها - التمييز", "د. انسها - الربط"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: إذا لم تستطع الضحك فابتسم، وإذا لم تستطع الابتسام فزيّفها."
+        },
+        {
+          id: 43,
+          group: 2,
+          category: "المفردة الشاذة",
+          source: "المجموعة الثانية",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. إنتاج", "ب. تصنيع", "ج. تسويق", "د. تخزين"],
+          correctIndex: 2,
+          note: "الإنتاج والتصنيع والتخزين عمليات مرتبطة بالسلعة المادية، بينما (تسويق) ترويج وبيع."
+        },
+        {
+          id: 44,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "يجب عليك تناول الطعام ........ لكي تحافظ على .....",
+          options: ["أ. الصحي - الوزن", "ب. المدهن - الطاقة", "ج. السريعة - الرشاقة", "د. المتنوعة - راحة"],
+          correctIndex: 0,
+          note: "الجملة الصحيحة: يجب عليك تناول الطعام الصحي لكي تحافظ على الوزن."
+        },
+        {
+          id: 45,
+          group: 2,
+          category: "إكمال الجمل",
+          source: "المجموعة الثانية",
+          prompt: "من لا خير فيه لـ.........، فلا خير فيه لـ........",
+          options: ["أ. الخاصة - العامة", "ب. أصدقائه - جيرانه", "ج. غيره - نفسه", "د. أحبابه - أقاربه"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: من لا خير فيه لأهله (الخاصة) لا خير فيه للناس (العامة)."
+        },
+        {
+          id: 46,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "أيام الرخاء يعقبها يوم الغوث وإن طالت .",
+          options: ["أ. أيام", "ب. الرخاء", "ج. يعقبها", "د. طالت"],
+          correctIndex: 1,
+          note: "المقولة الأصلية: عجاف الأيام يعقبها يوم الغوث وإن طالت."
+        },
+        {
+          id: 47,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "إن الخلطة في بعض الأحيان أحسن وأفضل من بعض البشر .",
+          options: ["أ. الخلطة", "ب. الأحيان", "ج. بعض", "د. البشر"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: أحياناً العزلة أفضل من لقاء بعض البشر."
+        },
+        {
+          id: 48,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "نقود : محفظة",
+          options: ["أ. طعام : إناء", "ب. صورة : جدار", "ج. فحم : شواء", "د. غريق : بحر"],
+          correctIndex: 0,
+          note: "النقود توضع في المحفظة، والطعام يوضع في الإناء."
+        },
+        {
+          id: 49,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "الكلمة الصريحة التي تخرج من القلب قادرة على تغيير الشخص للأفضل .",
+          options: ["أ. الصريحة", "ب. القلب", "ج. تغيير", "د. للأفضل"],
+          correctIndex: 0,
+          note: "المقولة الأصلية: الكلمة الطيبة التي تخرج من القلب قادرة على تغيير حياة إنسان للأفضل."
+        },
+        {
+          id: 50,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "لست مضطراً لتكون شخصاً كاملاً، فقط استمتع بالحياة، فاحذر أن تكون شخصاً أفضل.",
+          options: ["أ. فقط", "ب. كاملاً", "ج. احذر", "د. أفضل"],
+          correctIndex: 2,
+          note: "المقولة الأصلية: لست مضطراً لتكون شخصاً كاملاً، فقط استمتع بالحياة، وحاول أن تكون شخصاً أفضل."
+        },
+        {
+          id: 51,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "السيارة : الوقود",
+          options: ["أ. الطلاب : المعلم", "ب. اللواء : الجند", "ج. البقرة : الحليب", "د. زملاء : مدير"],
+          correctIndex: 0,
+          note: "السيارة تعتمد على الوقود، والطلاب يعتمدون على المعلم."
+        },
+        {
+          id: 52,
+          group: 2,
+          category: "تناظر لفظي",
+          source: "المجموعة الثانية",
+          prompt: "حليب : جبن",
+          options: ["أ. بئر : ماء", "ب. نار : رماد", "ج. قمح : خبز", "د. قطن : ثوب"],
+          correctIndex: 1,
+          note: "الحليب يتحول إلى جبن، والنار تتحول إلى رماد."
+        },
+        {
+          id: 53,
+          group: 2,
+          category: "المفردة الشاذة",
+          source: "المجموعة الثانية",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. شعير", "ب. أرز", "ج. قمح", "د. عدس"],
+          correctIndex: 0,
+          note: "المظلل في التجميع (شعير) (يُعدّ علفاً للماشية مقارنة بالغذاء البشري المعتاد)."
+        },
+        {
+          id: 54,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "الصلابة تمكنك من السيطرة على إحساسك وتحقيق هدفك والنجاح، على عكس العناد .",
+          options: ["أ. الصلابة", "ب. إحساسك", "ج. هدفك", "د. العناد"],
+          correctIndex: 0,
+          note: "الكلمة المحددة كخطأ سياقي هي (الصلابة) والأصح المرونة/الثبات."
+        },
+        {
+          id: 55,
+          group: 2,
+          category: "استيعاب المقروء",
+          source: "قطعة الإيثار",
+          passage: PASSAGES.altruism,
+          prompt: "النص تناول صفة الإيثار من كل مما يلي عدا:",
+          options: ["أ. أهميتها", "ب. مكانتها", "ج. مفهومها", "د. آثارها"],
+          correctIndex: 2,
+          note: "لم يذكر النص تعريفاً أو مفهوماً للإيثار، بل ذكر مكانته وآثاره."
+        },
+        {
+          id: 56,
+          group: 2,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثانية",
+          prompt: "لا تجزع من التعب في فعل الخير، فإن التعب ........ والخير .........",
+          options: ["أ. يزول - يبور", "ب. يذهب - يبقى", "ج. يدوم - يزول", "د. ينتهي - يضيع"],
+          correctIndex: 1,
+          note: "المقولة الأصلية: إن تعبت في أعمال البر فإن التعب يزول والبر يبقى."
+        },
+        {
+          id: 57,
+          group: 2,
+          category: "استيعاب المقروء",
+          source: "قطعة الصدق والكذب",
+          passage: PASSAGES.honesty,
+          prompt: "لماذا يستسهل بعض الناس الكذب :",
+          options: ["أ. صعوبة الكذب وثقله", "ب. لذة الكذب وعذوبته", "ج. المغريات الكثيرة", "د. صعوبة الصدق"],
+          correctIndex: 3,
+          note: "لأن حمل الصدق ثقيل كالجبال لا يطيقه إلا أصحاب العزائم، فاستسهلوا الكذب هرباً من صعوبة الصدق."
+        },
 
-      const items = getFilteredQuestions();
-      if (items.length === 0) {
-        const emptyMsg = state.filter === "errors"
-          ? "لا توجد أخطاء معروضة حالياً؛ جميع الإجابات المختارة صحيحة أو لم يتم التسليم بعد."
-          : "لا توجد أسئلة مطابقة لهذا التصنيف.";
-        container.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
-        return;
+        // المجموعة الثالثة المضافة (58 - 93)
+        {
+          id: 58,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "رقيق : رفيع",
+          options: ["أ. عميق : واسع", "ب. ضحل : سطحي", "ج. حقد : حسد", "د. رفعة : تواضع"],
+          correctIndex: 1,
+          note: "علاقة ترادف: رقيق بمعنى رفيع (غير سميك)، وضحل بمعنى سطحي (غير عميق)."
+        },
+        {
+          id: 59,
+          group: 3,
+          category: "إكمال الجمل",
+          source: "المجموعة الثالثة",
+          prompt: "...... ينسى ، ولكن ....... يتذكر دائماً .",
+          options: ["أ. المسلم – المنافق", "ب. المضروب – الضارب", "ج. العقل : القلب", "د. السليم : المريض"],
+          correctIndex: 2,
+          note: "المقولة الأصلية: العقل ينسى ولكن القلب يتذكر دائماً."
+        },
+        {
+          id: 60,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحيّة والرجل",
+          passage: PASSAGES.snakeAndMan,
+          prompt: "«كيف أعاودك وهذا أثر فأسك؟» تعتبر :",
+          options: ["أ. تحذير", "ب. حكمة", "ج. مقالة", "د. تمثيل"],
+          correctIndex: 1,
+          note: "عبارة جامعة موجزة تحمل معنىً حكمياً في استحالة رجوع الثقة بعد الأذى."
+        },
+        {
+          id: 61,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحيّة والرجل",
+          passage: PASSAGES.snakeAndMan,
+          prompt: "(دعني أعيش مقابل أن أعطيك كل يوم دينار ذهب) معنى (مقابل) :",
+          options: ["أ. شرطية", "ب. أمام", "ج. خلف", "د. موازية"],
+          correctIndex: 0,
+          note: "جاءت بمعنى شرطي/مقايضة: أعيش بشرط أن أعطيك ديناراً كل يوم."
+        },
+        {
+          id: 62,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "قرقرة : بطن",
+          options: ["أ. شخير : نوم", "ب. تأتأة : نطق", "ج. غرغرة : حلق", "د. همس : صوت"],
+          correctIndex: 2,
+          note: "القرقرة صوت في البطن، والغرغرة صوت في الحلق."
+        },
+        {
+          id: 63,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "مرسى : سفن",
+          options: ["أ. محطة : قطارات", "ب. مطار : طائرة", "ج. سيارة : شارع", "د. ميناء : بحر"],
+          correctIndex: 0,
+          note: "المرسى مكان رسو السفن، والمحطة مكان توقف القطارات."
+        },
+        {
+          id: 64,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "سفينة : مرسى",
+          options: ["أ. طائرة : مدرج", "ب. قطار : محطة", "ج. سيارة : إشارات", "د. حافلة : طريق"],
+          correctIndex: 1,
+          note: "السفينة تقف في المرسى، والقطار يقف في المحطة."
+        },
+        {
+          id: 65,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "الثعبان : فحيح",
+          options: ["أ. الحمام : هديل", "ب. الأسد : غابة", "ج. الصقر : صيد", "د. الذئب : قطيع"],
+          correctIndex: 0,
+          note: "علاقة الكائن وصوته: فحيح الثعبان، وهديل الحمام."
+        },
+        {
+          id: 66,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "الخميس : الجمعة",
+          options: ["أ. يوم : أسبوع", "ب. شهر : سنة", "ج. شمس : قمر", "د. الصيف : الخريف"],
+          correctIndex: 3,
+          note: "تتابع زمني: الخميس يليه الجمعة، والصيف يليه الخريف."
+        },
+        {
+          id: 67,
+          group: 3,
+          category: "إكمال الجمل",
+          source: "المجموعة الثالثة",
+          prompt: "يثور التجار لارتفاع ....... ويضجون لانخفاض ......",
+          options: ["أ. الموارد - العملة", "ب. الأمطار - التكاليف", "ج. الرواتب - سعر السلع", "د. الربح - سعر المنازل"],
+          correctIndex: 0,
+          note: "الإجابة المعتمدة في التجميع: أ. الموارد - العملة."
+        },
+        {
+          id: 68,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "طحين : لبن",
+          options: ["أ. خس : برتقال", "ب. خيار : تفاح", "ج. موز : بصل", "د. توت : فراولة"],
+          correctIndex: 3,
+          note: "الإجابة المظللة في التجميع: د. توت : فراولة."
+        },
+        {
+          id: 69,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "ضرس : رحى",
+          options: ["أ. ريشة : محبرة", "ب. معدة : إناء", "ج. عين : نظارة", "د. يد : قفاز"],
+          correctIndex: 1,
+          note: "تشابه في الاحتواء/العمل: الضرس كالرحى، والمعدة كالإناء."
+        },
+        {
+          id: 70,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "معول : صخرة",
+          options: ["أ. منجل : زرع", "ب. قلم : كتابة", "ج. مفتاح : قفل", "د. سيف : غمد"],
+          correctIndex: 0,
+          note: "أداة ووظيفتها: المعول للصخرة، والمنجل للزرع."
+        },
+        {
+          id: 71,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة مركز الاستشعار عن بُعد الكندي",
+          passage: PASSAGES.remoteSensing,
+          prompt: "يعمل مركز المستشعرات عن بعد مع : // يشرف على الحملة عن بعد :",
+          options: ["أ. الحكومة الكندية", "ب. مركز المستشعرات", "ج. المركز الكندي", "د. وزارة الدفاع"],
+          correctIndex: 0,
+          note: "أنشأته الحكومة الكندية وعمل ضمن خدماتها وإشراف وزارتها."
+        },
+        {
+          id: 72,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة مركز الاستشعار عن بُعد الكندي",
+          passage: PASSAGES.remoteSensing,
+          prompt: "مركز المستشعرات عن بعد يهتم بعلم :",
+          options: ["أ. الطبيعة", "ب. الحاسب", "ج. التاريخ", "د. الجغرافيا"],
+          correctIndex: 3,
+          note: "دراسة سطح الأرض والظواهر البيئية والمناخية والجيولوجية من مجالات الجغرافيا."
+        },
+        {
+          id: 73,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "تمر : بلح",
+          options: ["أ. شبل : أسد", "ب. كلب : جرو", "ج. عجين : خبز", "د. شجرة : بذرة"],
+          correctIndex: 1,
+          note: "المرحلة النهائية ثم السابقة: التمر ثم البلح، والكلب ثم الجرو."
+        },
+        {
+          id: 74,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "محراث : حراثة",
+          options: ["أ. قلم : كتابة", "ب. منشار : خشب", "ج. سكين : لحم", "د. مفتاح : باب"],
+          correctIndex: 0,
+          note: "الأداة ومصدر عملها: المحراث للحراثة، والقلم للكتابة."
+        },
+        {
+          id: 75,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "تلعثم : خجل",
+          options: ["أ. دفء : نار", "ب. طلاقة : ثقة", "ج. تبرم : ندم", "د. تسرع : تهور"],
+          correctIndex: 0,
+          note: "نتيجة وسببها: التلعثم بسبب الخجل، والدفء بسبب النار."
+        },
+        {
+          id: 76,
+          group: 3,
+          category: "إكمال الجمل",
+          source: "المجموعة الثالثة",
+          prompt: "التعلم من أسس الحياة ....... ومن فوائده ......... (التعلم يجعل الحياة:)",
+          options: ["أ. جميلة", "ب. صعبة", "ج. محترمة", "د. سريعة"],
+          correctIndex: 0,
+          note: "التعلم يجعل الحياة جميلة."
+        },
+        {
+          id: 77,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "نص الإيجابيين والسلبيين",
+          passage: PASSAGES.positivePeople,
+          prompt: "«بخلاف» تدل على :",
+          options: ["أ. تعطي ما بعدها ضد ما قبلها", "ب. توافق ما قبلها", "ج. تفصيل لما قبلها", "د. تعليل لما قبلها"],
+          correctIndex: 0,
+          note: "تفيد المغايرة والمخالفة لما قبلها."
+        },
+        {
+          id: 78,
+          group: 3,
+          category: "الخطأ السياقي",
+          source: "قسم حديد السيوف",
+          prompt: "الكتب تجذب القارئ والأدنى تلك العناوين .",
+          options: ["أ. الأدنى", "ب. الكتب", "ج. القارئ", "د. العناوين"],
+          correctIndex: 0,
+          note: "الخطأ في (الأدنى) والصواب أن العناوين الجذابة هي الأهم والأجمل."
+        },
+        {
+          id: 79,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة السيف والفولاذ",
+          passage: PASSAGES.swordSteel,
+          prompt: "أي مما يلي أصح كما ورد ؟",
+          options: ["أ. كل حديد فولاذ", "ب. الفولاذ حديد مصنع", "ج. كل فولاذ حديد", "د. الفولاذ مختلط بالحديد"],
+          correctIndex: 2,
+          note: "الفولاذ نوع مميز من الحديد (مُصاص الحديد المنقّى)، إذن كل فولاذ هو حديد."
+        },
+        {
+          id: 80,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "اتهام : براءة",
+          options: ["أ. ضرب : اعتذار", "ب. وفاة : موت", "ج. اعتقال : قتل", "د. وصل : سفر"],
+          correctIndex: 0,
+          note: "الاتهام يزول بالبراءة، والضرب يُسترضى عنه بالاعتذار."
+        },
+        {
+          id: 81,
+          group: 3,
+          category: "تناظر لفظي",
+          source: "المجموعة الثالثة",
+          prompt: "مزلاج : قفل",
+          options: ["أ. قمح : شعير", "ب. سطح : درج", "ج. سور : حديقة", "د. باب : نافذة"],
+          correctIndex: 0,
+          note: "فئة واحدة: المزلاج والقفل، والقمح والشعير."
+        },
+        {
+          id: 82,
+          group: 3,
+          category: "المفردة الشاذة",
+          source: "المجموعة الثالثة",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. جاهل", "ب. غبي", "ج. أحمق", "د. شقي"],
+          correctIndex: 3,
+          note: "الجاهل والغبي والأحمق تتعلق بالجهل وقلة الفهم، بينما (شقي) تتعلق بالشقاء."
+        },
+        {
+          id: 83,
+          group: 3,
+          category: "المفردة الشاذة",
+          source: "المجموعة الثالثة",
+          prompt: "حدد المفردة الشاذة من بين الكلمات التالية:",
+          options: ["أ. كتابة", "ب. قراءة", "ج. مشاهدة", "د. مطالعة"],
+          correctIndex: 0,
+          note: "القراءة والمشاهدة والمطالعة تلقي واستقبال، بينما (كتابة) إنتاج وتعبير."
+        },
+        {
+          id: 84,
+          group: 3,
+          category: "إكمال الجمل",
+          source: "المجموعة الثالثة",
+          prompt: "إن ........ العمل خير من ........ فيه .",
+          options: ["أ. إنجاز - المماطلة", "ب. تأخير - تفريط", "ج. إهمال - إتقان", "د. ترك - السعي"],
+          correctIndex: 0,
+          note: "إن إنجاز العمل خير من المماطلة فيه."
+        },
+        {
+          id: 85,
+          group: 3,
+          category: "إكمال الجمل",
+          source: "المجموعة الثالثة",
+          prompt: "لا .......... أحداً على حساب ...........",
+          options: ["أ. تصاحب - الصحبة", "ب. تساعد - الراحة", "ج. تجامل - مبادئك", "د. تعاتب - نفسك"],
+          correctIndex: 2,
+          note: "لا تجامل أحداً على حساب مبادئك."
+        },
+        {
+          id: 86,
+          group: 3,
+          category: "إكمال الجمل",
+          source: "المجموعة الثالثة (صيغة أخرى)",
+          prompt: "لا ........ على حساب ...........",
+          options: ["أ. أحداً - مبادئك", "ب. نفسك - راحتك", "ج. غيرك - وقتك", "د. صديقك - مالك"],
+          correctIndex: 0,
+          note: "صيغة أخرى للمقولة: لا تجامل أحداً على حساب مبادئك."
+        },
+        {
+          id: 87,
+          group: 3,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثالثة",
+          prompt: "لن تحصل على الراحة النفسية إذا لم تقم بالابتعاد عن كل ما ينفع النفس والآخرين .",
+          options: ["أ. النفسية", "ب. بالابتعاد", "ج. ينفع", "د. الآخرين"],
+          correctIndex: 2,
+          note: "الخطأ في (ينفع) والصواب (يؤذي / يضر)."
+        },
+        {
+          id: 88,
+          group: 3,
+          category: "الخطأ السياقي",
+          source: "المجموعة الثالثة",
+          prompt: "لا تتوقع ممن لا يحترم الفاشلين أن يقدم شفيع له ليصعد سلم التميز",
+          options: ["أ. الفاشلين", "ب. شفيع", "ج. تميزه", "د. التميز"],
+          correctIndex: 0,
+          note: "الخطأ في (الفاشلين) والصواب (المتميزين)."
+        },
+        {
+          id: 89,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحرف اليدوية والفخار",
+          passage: PASSAGES.handicraftsPottery,
+          prompt: "يدل النص على أن الحرف اليدوية : // يدل النص على أن الصناعات اليدوية :",
+          options: ["أ. قديمة", "ب. محرفة", "ج. مبتكرة", "د. حديثة"],
+          correctIndex: 0,
+          note: "من النص: «يعمل الناس في الحرف والصناعات اليدوية منذ القدم...»."
+        },
+        {
+          id: 90,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحرف اليدوية والفخار",
+          passage: PASSAGES.handicraftsPottery,
+          prompt: "تدل القطعة على أن الأفراد يستخدمون في هذه الصناعات المواد :",
+          options: ["أ. المعقدة", "ب. الأولية", "ج. غالية", "د. مستوردة"],
+          correctIndex: 1,
+          note: "من النص: «تعتمد على استخدام أدوات بسيطة ومواد من الطبيعة» أي المواد الأولية."
+        },
+        {
+          id: 91,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحرف اليدوية والفخار",
+          passage: PASSAGES.handicraftsPottery,
+          prompt: "لماذا يقوم الناس بصناعة هذه المنتجات ؟",
+          options: ["أ. لاستغلال الثروات", "ب. لسد الاحتياج", "ج. لتنمية السياحة لبلدهم", "د. للتجارة الخارجية"],
+          correctIndex: 1,
+          note: "من النص: «لاستخدامها في الحياة اليومية لسد احتياجاتهم»."
+        },
+        {
+          id: 92,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحرف اليدوية والفخار",
+          passage: PASSAGES.handicraftsPottery,
+          prompt: "يعتمد أسلوب النص على : // النص قائم على :",
+          options: ["أ. تفصيل بعد إجمال", "ب. إجمال بعد تفصيل", "ج. تبرير", "د. تشبيه"],
+          correctIndex: 0,
+          note: "ذكر الفكرة مجملة ثم فصل استخداماته ومجالاته."
+        },
+        {
+          id: 93,
+          group: 3,
+          category: "استيعاب المقروء",
+          source: "قطعة الحرف اليدوية والفخار",
+          passage: PASSAGES.handicraftsPottery,
+          prompt: "علاقة (لاستخدامها في الحياة اليومية ...) بما قبلها // علاقة جملة (لغرض الإنتاج المحلي) بما قبلها :",
+          options: ["أ. تعليل", "ب. تفضيل", "ج. تبرير", "د. نتيجة"],
+          correctIndex: 0,
+          note: "لام التعليل تبين السبب والغرض مما قبلها."
+        }
+      ];
+
+      // حالة الاختبار
+      const state = {
+        answers: {},       // { [qid]: optionIndex }
+        finished: false,    // هل ضغط المستخدم على إنهاء الاختبار أو أكمل جميع الأسئلة
+        errorsOnly: false   // وضع عرض الأخطاء فقط
+      };
+
+      // عناصر الواجهة
+      const dom = {
+        progressText: document.getElementById("progressText"),
+        progressPct: document.getElementById("progressPct"),
+        progressBar: document.getElementById("progressBar"),
+        statAnswered: document.getElementById("statAnswered"),
+        statRemaining: document.getElementById("statRemaining"),
+        statCorrect: document.getElementById("statCorrect"),
+        statWrong: document.getElementById("statWrong"),
+        statusBadge: document.getElementById("statusBadge"),
+        summaryTitle: document.getElementById("summaryTitle"),
+        summarySub: document.getElementById("summarySub"),
+        filterErrorsBtn: document.getElementById("filterErrorsBtn"),
+        errorBtnCount: document.getElementById("errorBtnCount"),
+        noticeBanner: document.getElementById("noticeBanner"),
+        questionsContainer: document.getElementById("questionsContainer"),
+        emptyErrorsBox: document.getElementById("emptyErrorsBox"),
+        topHeader: document.getElementById("topHeader")
+      };
+
+      function showNotice(message) {
+        if (!dom.noticeBanner) return;
+        dom.noticeBanner.textContent = message;
+        dom.noticeBanner.classList.add("visible");
       }
 
-      container.innerHTML = items.map(q => {
-        const chosen = state.answers[q.id];
-        const hasAnswered = chosen !== undefined;
-        const showCorrection = hasAnswered || state.submitted || state.filter === "errors";
-        const isCorrect = hasAnswered && chosen === q.correctIndex;
+      function clearNotice() {
+        if (!dom.noticeBanner) return;
+        dom.noticeBanner.textContent = "";
+        dom.noticeBanner.classList.remove("visible");
+      }
 
-        let cardClass = "question-card";
-        let statusPill = "";
-        if (hasAnswered) {
-          if (isCorrect) {
-            cardClass += " state-correct";
-            statusPill = `<span class="q-status-pill correct">إجابة صحيحة</span>`;
-          } else {
-            cardClass += " state-wrong";
-            statusPill = `<span class="q-status-pill wrong">إجابة خاطئة</span>`;
-          }
-        } else if (state.submitted || state.filter === "errors") {
-          cardClass += " state-wrong";
-          statusPill = `<span class="q-status-pill wrong">لم يُجب عليه</span>`;
-        }
+      function computeStats() {
+        const total = QUESTIONS.length;
+        const ids = Object.keys(state.answers);
+        const answered = ids.length;
+        let correct = 0;
+        let wrong = 0;
 
-        const aiBadge = q.aiAssisted
-          ? `<span class="q-ai-badge">الذكاء الاصطناعي هو من قام بحله/إكماله</span>`
-          : "";
-
-        const passageHtml = q.passage
-          ? `
-            <div class="passage-box">
-              <div class="passage-title">${escapeHtml(q.passage.title)}</div>
-              <div class="passage-text">${escapeHtml(q.passage.text)}</div>
-            </div>
-          `
-          : "";
-
-        const optionsHtml = q.options.map((optText, idx) => {
-          let optClass = "option-btn";
-          let tagHtml = "";
-
-          if (showCorrection) {
-            if (idx === q.correctIndex) {
-              optClass += " opt-correct";
-              tagHtml = `<span class="opt-tag tag-ok">التصحيح</span>`;
-            } else if (hasAnswered && idx === chosen && chosen !== q.correctIndex) {
-              optClass += " opt-wrong";
-              tagHtml = `<span class="opt-tag tag-err">اختيارك</span>`;
+        for (let i = 0; i < ids.length; i++) {
+          const qid = Number(ids[i]);
+          const chosen = state.answers[qid];
+          const q = QUESTIONS.find((item) => item.id === qid);
+          if (q) {
+            if (chosen === q.correctIndex) {
+              correct++;
             } else {
-              optClass += " opt-dimmed";
+              wrong++;
             }
           }
+        }
 
-          return `
-            <button
-              type="button"
-              class="${optClass}"
-              onclick="selectOption(${q.id}, ${idx})"
-            >
-              <span>${escapeHtml(optText)}</span>
-              ${tagHtml}
-            </button>
-          `;
-        }).join("");
+        return {
+          total: total,
+          answered: answered,
+          remaining: Math.max(0, total - answered),
+          correct: correct,
+          wrong: wrong,
+          pct: total > 0 ? Math.round((answered / total) * 100) : 0
+        };
+      }
 
-        let expBoxClass = "explanation-box";
-        let verdictHtml = "";
-        if (showCorrection) {
-          expBoxClass += " visible";
-          if (hasAnswered && isCorrect) {
-            expBoxClass += " is-correct";
-            verdictHtml = `<div class="exp-verdict ok">إجابة صحيحة وفق المراجعة المعتمدة.</div>`;
-          } else if (hasAnswered && !isCorrect) {
-            expBoxClass += " is-wrong";
-            verdictHtml = `<div class="exp-verdict err">إجابتك غير صحيحة، إليك التصحيح والشرح:</div>`;
+      function updateUIHeader() {
+        const s = computeStats();
+
+        if (s.answered === s.total && s.total > 0) {
+          state.finished = true;
+        }
+
+        if (dom.progressText) dom.progressText.textContent = "تمت الإجابة على " + s.answered + " من " + s.total + " سؤالاً";
+        if (dom.progressPct) dom.progressPct.textContent = s.pct + "%";
+        if (dom.progressBar) dom.progressBar.style.width = s.pct + "%";
+        if (dom.statAnswered) dom.statAnswered.textContent = String(s.answered);
+        if (dom.statRemaining) dom.statRemaining.textContent = String(s.remaining);
+        if (dom.statCorrect) dom.statCorrect.textContent = String(s.correct);
+        if (dom.statWrong) dom.statWrong.textContent = String(s.wrong);
+
+        if (dom.filterErrorsBtn) {
+          if (state.errorsOnly) {
+            dom.filterErrorsBtn.className = "btn btn-active-filter";
+            dom.filterErrorsBtn.textContent = "عرض جميع الأسئلة (" + s.total + ")";
           } else {
-            expBoxClass += " is-wrong";
-            verdictHtml = `<div class="exp-verdict err">لم تقم باختيار إجابة لهذا السؤال، إليك التصحيح والشرح:</div>`;
+            dom.filterErrorsBtn.className = "btn btn-orange";
+            dom.filterErrorsBtn.innerHTML = 'عرض الأخطاء فقط (<span id="errorBtnCount">' + s.wrong + "</span>)";
           }
         }
 
-        const correctOptionText = q.options[q.correctIndex];
-
-        return `
-          <article class="${cardClass}" id="q-card-${q.id}">
-            <div class="q-meta">
-              <span class="q-num">سؤال ${q.id} من ${QUESTIONS.length}</span>
-              <span class="q-cat">${escapeHtml(q.category)}</span>
-              <span class="q-ref">${escapeHtml(q.sourceRef)}</span>
-              ${aiBadge}
-              ${statusPill}
-            </div>
-
-            ${passageHtml}
-
-            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
-
-            <div class="options-grid">
-              ${optionsHtml}
-            </div>
-
-            <div class="${expBoxClass}" id="exp-${q.id}">
-              ${verdictHtml}
-              <div class="exp-answer-line">الإجابة الصحيحة المعتمدة: ${escapeHtml(correctOptionText)}</div>
-              <div class="exp-text">${escapeHtml(q.explanation)}</div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function selectOption(questionId, optionIndex) {
-      state.answers[questionId] = optionIndex;
-      renderQuestions();
-      if (document.getElementById("resultBanner").classList.contains("visible")) {
-        computeAndShowResult(false);
+        if (state.finished) {
+          const scorePct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+          if (dom.statusBadge) {
+            dom.statusBadge.className = "badge-done";
+            dom.statusBadge.textContent = "تم إنهاء الاختبار";
+          }
+          if (dom.summaryTitle) {
+            dom.summaryTitle.textContent = "نتيجتك: " + s.correct + " من " + s.total + " (" + scorePct + "%)";
+          }
+          if (dom.summarySub) {
+            dom.summarySub.textContent =
+              s.wrong > 0
+                ? "لديك " + s.wrong + " أخطاء. يمكنك استخدام زر «عرض الأخطاء فقط» لمراجعتها."
+                : "أحسنت! لا توجد أي أخطاء في إجاباتك.";
+          }
+        } else {
+          if (dom.statusBadge) {
+            dom.statusBadge.className = "badge-orange";
+            dom.statusBadge.textContent = "التصحيح الفوري نشط";
+          }
+          if (dom.summaryTitle) {
+            dom.summaryTitle.textContent = "ابدأ بحل الأسئلة؛ سيظهر التصحيح والملاحظة فور اختيارك.";
+          }
+          if (dom.summarySub) {
+            dom.summarySub.textContent = "بعد الضغط على «إنهاء الاختبار وعرض النتيجة» أو إتمام الـ 93 سؤالاً يتفعل زر «عرض الأخطاء فقط».";
+          }
+        }
       }
-    }
 
-    function setFilter(filterName) {
-      state.filter = filterName;
-      renderQuestions();
-    }
+      function renderQuestions() {
+        if (!dom.questionsContainer) return;
 
-    function toggleErrorsFilter() {
-      if (state.filter === "errors") {
-        state.filter = "all";
-      } else {
-        state.filter = "errors";
+        const list = state.errorsOnly
+          ? QUESTIONS.filter((q) => {
+              const chosen = state.answers[q.id];
+              return chosen !== undefined && chosen !== q.correctIndex;
+            })
+          : QUESTIONS;
+
+        if (state.errorsOnly && list.length === 0) {
+          dom.questionsContainer.innerHTML = "";
+          if (dom.emptyErrorsBox) dom.emptyErrorsBox.classList.add("visible");
+          return;
+        }
+
+        if (dom.emptyErrorsBox) dom.emptyErrorsBox.classList.remove("visible");
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < list.length; i++) {
+          const q = list[i];
+          const hasAnswered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
+          const chosenIdx = hasAnswered ? state.answers[q.id] : -1;
+          const isCorrect = hasAnswered && chosenIdx === q.correctIndex;
+
+          const card = document.createElement("article");
+          card.className = "q-card" + (hasAnswered ? (isCorrect ? " is-correct" : " is-wrong") : "");
+          card.id = "q-" + q.id;
+
+          const topDiv = document.createElement("div");
+          topDiv.className = "q-top";
+
+          const numWrap = document.createElement("div");
+          numWrap.className = "q-num-wrap";
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "q-num-orange";
+          numSpan.textContent = String(q.id);
+
+          const catSpan = document.createElement("span");
+          catSpan.className = "q-cat";
+          catSpan.textContent = q.category;
+
+          numWrap.appendChild(numSpan);
+          numWrap.appendChild(catSpan);
+
+          const srcSpan = document.createElement("span");
+          srcSpan.className = "q-source";
+          srcSpan.textContent = q.source;
+
+          topDiv.appendChild(numWrap);
+          topDiv.appendChild(srcSpan);
+          card.appendChild(topDiv);
+
+          if (q.passage) {
+            const pBox = document.createElement("div");
+            pBox.className = "passage-box";
+
+            const pHead = document.createElement("span");
+            pHead.className = "passage-heading";
+            pHead.textContent = "قطعة استيعاب المقروء المرتبطة بالسؤال:";
+
+            const pBody = document.createTextNode(q.passage);
+            pBox.appendChild(pHead);
+            pBox.appendChild(pBody);
+            card.appendChild(pBox);
+          }
+
+          const promptH3 = document.createElement("h3");
+          promptH3.className = "q-prompt";
+          promptH3.textContent = q.prompt;
+          card.appendChild(promptH3);
+
+          const optList = document.createElement("div");
+          optList.className = "options-list";
+
+          for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn";
+            btn.dataset.qid = String(q.id);
+            btn.dataset.optIndex = String(optIdx);
+
+            if (hasAnswered) {
+              btn.disabled = true;
+              if (optIdx === q.correctIndex) {
+                btn.classList.add("opt-right");
+              } else if (optIdx === chosenIdx) {
+                btn.classList.add("opt-wrong");
+              } else {
+                btn.classList.add("opt-dimmed");
+              }
+            }
+
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = q.options[optIdx];
+            btn.appendChild(labelSpan);
+
+            if (hasAnswered) {
+              if (optIdx === q.correctIndex) {
+                const tag = document.createElement("span");
+                tag.className = "opt-tag tag-right";
+                tag.textContent = "صحيح ✓";
+                btn.appendChild(tag);
+              } else if (optIdx === chosenIdx) {
+                const tag = document.createElement("span");
+                tag.className = "opt-tag tag-wrong";
+                tag.textContent = "اختيارك ✗";
+                btn.appendChild(tag);
+              }
+            }
+
+            optList.appendChild(btn);
+          }
+
+          card.appendChild(optList);
+
+          if (hasAnswered) {
+            const fb = document.createElement("div");
+            fb.className = "feedback-box " + (isCorrect ? "feedback-right" : "feedback-wrong");
+
+            const st = document.createElement("div");
+            st.className = "feedback-status";
+            if (isCorrect) {
+              st.textContent = "✓ إجابة صحيحة! أحسنت.";
+            } else {
+              st.textContent = "✗ إجابة خاطئة — الإجابة الصحيحة هي: " + q.options[q.correctIndex];
+            }
+            fb.appendChild(st);
+
+            if (q.note) {
+              const noteDiv = document.createElement("div");
+              noteDiv.className = "feedback-note";
+
+              const noteLbl = document.createElement("span");
+              noteLbl.className = "note-label";
+              noteLbl.textContent = "شرح وملاحظة: ";
+
+              noteDiv.appendChild(noteLbl);
+              noteDiv.appendChild(document.createTextNode(q.note));
+              fb.appendChild(noteDiv);
+            }
+
+            card.appendChild(fb);
+          }
+
+          fragment.appendChild(card);
+        }
+
+        dom.questionsContainer.innerHTML = "";
+        dom.questionsContainer.appendChild(fragment);
       }
-      renderQuestions();
-      document.getElementById("errorsSummaryPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
 
-    function computeAndShowResult(shouldScroll = true) {
-      const total = QUESTIONS.length;
-      let correctCount = 0;
-      let answeredCount = 0;
+      function selectAnswer(qid, optIndex) {
+        if (Object.prototype.hasOwnProperty.call(state.answers, qid)) {
+          return;
+        }
+        state.answers[qid] = optIndex;
+        clearNotice();
+        updateUIHeader();
+        renderQuestions();
+      }
 
-      QUESTIONS.forEach(q => {
-        const chosen = state.answers[q.id];
-        if (chosen !== undefined) {
-          answeredCount++;
-          if (chosen === q.correctIndex) {
-            correctCount++;
+      function finishQuiz() {
+        state.finished = true;
+        clearNotice();
+        updateUIHeader();
+        const panel = document.getElementById("summaryPanel");
+        if (panel) {
+          panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      function toggleErrorsFilter() {
+        if (!state.finished) {
+          showNotice("يرجى الضغط على «إنهاء الاختبار وعرض النتيجة» أولاً (أو إتمام حل الأسئلة) لتفعيل عرض الأخطاء فقط.");
+          return;
+        }
+        clearNotice();
+        state.errorsOnly = !state.errorsOnly;
+        updateUIHeader();
+        renderQuestions();
+      }
+
+      function showAllQuestions() {
+        state.errorsOnly = false;
+        clearNotice();
+        updateUIHeader();
+        renderQuestions();
+      }
+
+      function resetQuiz() {
+        state.answers = {};
+        state.finished = false;
+        state.errorsOnly = false;
+        clearNotice();
+        updateUIHeader();
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function jumpToQuestion(qid) {
+        if (state.errorsOnly) {
+          state.errorsOnly = false;
+          clearNotice();
+          updateUIHeader();
+          renderQuestions();
+        }
+        const target = document.getElementById("q-" + qid);
+        if (!target) return;
+        const headerH = dom.topHeader ? dom.topHeader.offsetHeight + 14 : 90;
+        const y = target.getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+
+      // تفويض الأحداث على مستوى المستند لضمان سرعة الأداء وموثوقيته
+      document.addEventListener("click", function (event) {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const optBtn = target.closest(".opt-btn");
+        if (optBtn && !optBtn.hasAttribute("disabled")) {
+          const qid = Number(optBtn.dataset.qid);
+          const optIdx = Number(optBtn.dataset.optIndex);
+          if (!Number.isNaN(qid) && !Number.isNaN(optIdx)) {
+            selectAnswer(qid, optIdx);
+          }
+          return;
+        }
+
+        const jumpBtn = target.closest("[data-jump]");
+        if (jumpBtn) {
+          const qid = Number(jumpBtn.dataset.jump);
+          if (!Number.isNaN(qid)) {
+            jumpToQuestion(qid);
+          }
+          return;
+        }
+
+        const actionBtn = target.closest("[data-action]");
+        if (actionBtn) {
+          const act = actionBtn.dataset.action;
+          if (act === "finish-quiz") {
+            finishQuiz();
+          } else if (act === "toggle-errors") {
+            toggleErrorsFilter();
+          } else if (act === "show-all") {
+            showAllQuestions();
+          } else if (act === "reset-quiz") {
+            resetQuiz();
           }
         }
       });
 
-      const wrongOrMissing = total - correctCount;
-      const percent = Math.round((correctCount / total) * 100);
-
-      document.getElementById("metricCorrect").textContent = String(correctCount);
-      document.getElementById("metricWrong").textContent = String(wrongOrMissing);
-      document.getElementById("metricPercent").textContent = `${percent}%`;
-      document.getElementById("metricAnswered").textContent = `${answeredCount} / ${total}`;
-      document.getElementById("resultTitle").textContent =
-        `النتيجة النهائية: ${correctCount} من ${total} (${percent}%)`;
-
-      const banner = document.getElementById("resultBanner");
-      banner.classList.add("visible");
-
-      if (shouldScroll) {
-        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      // تهيئة أولية آمنة
+      try {
+        updateUIHeader();
+        renderQuestions();
+      } catch (err) {
+        showNotice("حدث خطأ أثناء تحميل الأسئلة: " + (err && err.message ? err.message : "خطأ غير معروف"));
       }
-    }
-
-    function submitExam() {
-      state.submitted = true;
-      renderQuestions();
-      computeAndShowResult(true);
-    }
-
-    function resetExam() {
-      state.answers = {};
-      state.filter = "all";
-      state.submitted = false;
-      document.getElementById("resultBanner").classList.remove("visible");
-      renderQuestions();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    // التشغيل الأولي عند تحميل الصفحة
-    renderQuestions();
+    })();
   </script>
 </body>
 </html>
-``` 
+```
