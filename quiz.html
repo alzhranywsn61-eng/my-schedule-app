@@ -4,1545 +4,706 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار القدرات العامة - القسم اللفظي (الأقسام الأكثر تكراراً)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>اختبار القدرات اللفظي - الأقسام الأكثر تكراراً</title>
+  <!-- خط تجوال العربي المريح للقراءة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F3EB',
+              200: '#ECE4D5',
+            },
+            navy: {
+              700: '#243B55',
+              800: '#1B2E43',
+              900: '#122030',
+            },
+            gold: {
+              400: '#C9A86A',
+              500: '#B08D4F',
+              600: '#94733B',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
     body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background-color: #090d16;
-      color: #f1f5f9;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #F7F3EB;
+      color: #1B2E43;
       -webkit-tap-highlight-color: transparent;
     }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* إخفاء شريط التمرير للتبويبات على الجوال مع بقاء التمرير متاحاً */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 999px;
-    }
-
-    .passage-card {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
-      border-right: 4px solid #3b82f6;
-    }
-
-    .option-btn {
-      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .option-btn:active:not(:disabled) {
-      transform: scale(0.985);
-    }
-
-    @keyframes revealFade {
+    @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
-    .animate-reveal {
-      animation: revealFade 0.22s ease-out forwards;
+    .animate-fade-in {
+      animation: fadeInUp 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+<body class="min-h-screen flex flex-col">
+
   <!-- الشريط العلوي الثابت -->
-  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
-    <div class="max-w-4xl mx-auto px-4 py-3.5 space-y-3">
-      <!-- العنوان وأزرار التحكم -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-xl shrink-0 shadow-md shadow-blue-950/60">
-            ق
+          <div class="w-10 h-10 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
           </div>
           <div>
-            <h1 class="text-base sm:text-xl font-extrabold text-white leading-snug">
-              اختبار القدرات العامة - القسم اللفظي (الأقسام الأكثر تكراراً)
+            <h1 class="text-base sm:text-xl font-extrabold text-navy-900 leading-tight">
+              اختبار القدرات اللفظي - الأقسام الأكثر تكراراً
             </h1>
-            <p class="text-xs text-slate-400 font-medium">
-              إعداد إيهاب عبد العظيم • 62 سؤالاً شاملاً مع تصحيح فوري وشرح
+            <p class="text-xs sm:text-sm text-navy-700/75 font-medium">
+              تدريب تفاعلي شامل مع التصحيح الفوري ومراجعة الأخطاء
             </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button
-            id="btn-open-summary"
-            type="button"
-            class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-500 text-white shadow-sm shadow-blue-950 transition cursor-pointer"
-          >
-            النتيجة النهائية
-          </button>
-          <button
-            id="btn-reset-quiz"
-            type="button"
-            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-          >
-            إعادة الاختبار
-          </button>
+        <!-- إحصائيات سريعة -->
+        <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+          <div class="bg-cream-100 border border-cream-200 px-3 py-1.5 rounded-lg text-navy-800">
+            المجاب: <span id="answered-count" class="text-gold-600">0</span> / <span id="total-count">75</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg text-emerald-800">
+            الصحيحة: <span id="correct-count">0</span>
+          </div>
         </div>
       </div>
 
-      <!-- الإحصائيات المباشرة -->
-      <div class="grid grid-cols-4 gap-2 text-center">
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl py-2 px-1.5">
-          <div class="text-[11px] text-slate-400 font-semibold">المجابة</div>
-          <div id="stat-answered" class="text-sm sm:text-base font-extrabold text-white mt-0.5">0 / 62</div>
-        </div>
-        <div class="bg-emerald-950/50 border border-emerald-800/60 rounded-xl py-2 px-1.5">
-          <div class="text-[11px] text-emerald-400 font-semibold">الصحيحة</div>
-          <div id="stat-correct" class="text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5">0</div>
-        </div>
-        <div class="bg-rose-950/50 border border-rose-800/60 rounded-xl py-2 px-1.5">
-          <div class="text-[11px] text-rose-400 font-semibold">الخاطئة</div>
-          <div id="stat-wrong" class="text-sm sm:text-base font-extrabold text-rose-400 mt-0.5">0</div>
-        </div>
-        <div class="bg-blue-950/50 border border-blue-800/60 rounded-xl py-2 px-1.5">
-          <div class="text-[11px] text-blue-400 font-semibold">نسبة الدقة</div>
-          <div id="stat-accuracy" class="text-sm sm:text-base font-extrabold text-blue-400 mt-0.5">0%</div>
-        </div>
+      <!-- شريط التقدم -->
+      <div class="mt-3 w-full bg-cream-200/80 h-2.5 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-l from-gold-400 to-navy-800 rounded-full transition-all duration-300" style="width: 0%;"></div>
       </div>
-
-      <!-- شريط التقدم المرئي -->
-      <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-        <div
-          id="progress-bar"
-          class="h-full bg-gradient-to-l from-blue-500 to-emerald-400 rounded-full transition-all duration-300"
-          style="width: 0%"
-        ></div>
-      </div>
-
-      <!-- فلاتر الأقسام -->
-      <nav id="filter-nav" aria-label="تصفية الأقسام" class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button
-          type="button"
-          data-filter="الكل"
-          class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-sm transition cursor-pointer"
-        >
-          الكل (62)
-        </button>
-        <button
-          type="button"
-          data-filter="التناظر اللفظي"
-          class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer"
-        >
-          التناظر اللفظي (21)
-        </button>
-        <button
-          type="button"
-          data-filter="إكمال الجمل"
-          class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer"
-        >
-          إكمال الجمل (7)
-        </button>
-        <button
-          type="button"
-          data-filter="الخطأ السياقي"
-          class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer"
-        >
-          الخطأ السياقي (10)
-        </button>
-        <button
-          type="button"
-          data-filter="استيعاب المقروء"
-          class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer"
-        >
-          استيعاب المقروء (24)
-        </button>
-      </nav>
     </div>
   </header>
 
   <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3">
-      <div class="text-xs sm:text-sm font-bold text-slate-300">
-        القسم المعروض: <span id="current-filter-label" class="text-blue-400 font-extrabold">الكل (62 سؤالاً)</span>
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+    <!-- تبويبات اختيار القسم -->
+    <nav class="mb-6" aria-label="أقسام الاختبار">
+      <div id="tabs-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <!-- يتم توليد التبويبات عبر JavaScript -->
       </div>
-      <div class="text-xs text-slate-400 font-medium">
-        اختر الإجابة الصحيحة للتصحيح الفوري وعرض الشرح
-      </div>
-    </div>
+    </nav>
 
     <!-- حاوية الأسئلة -->
-    <section id="questions-container" class="space-y-5" aria-live="polite"></section>
-
-    <!-- أزرار ختامية -->
-    <div class="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-      <button
-        id="btn-bottom-summary"
-        type="button"
-        class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-950/60 transition cursor-pointer"
-      >
-        عرض ملخص النتيجة النهائية
-      </button>
-      <button
-        id="btn-bottom-reset"
-        type="button"
-        class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm sm:text-base transition cursor-pointer"
-      >
-        إعادة الاختبار من البداية
-      </button>
+    <div id="questions-container" class="space-y-6">
+      <!-- يتم توليد الأسئلة عبر JavaScript -->
     </div>
-  </main>
 
-  <!-- نافذة ملخص النتيجة النهائية -->
-  <div
-    id="summary-modal"
-    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-heading"
-  >
-    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl animate-reveal">
-      <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-800">
-        <div>
-          <h2 id="modal-heading" class="text-lg sm:text-2xl font-extrabold text-white">
-            ملخص النتيجة النهائية
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            تقرير الأداء الكامل في اختبار القدرات العامة (القسم اللفظي)
-          </p>
-        </div>
-        <button
-          id="btn-close-modal"
-          type="button"
-          class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-extrabold flex items-center justify-center border border-slate-700 transition cursor-pointer"
-          aria-label="إغلاق"
-        >
-          ✕
+    <!-- أزرار الإجراءات السفلية -->
+    <div class="mt-10 bg-white border border-cream-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-right">
+        <p class="font-bold text-navy-900 text-base">هل أنهيت الإجابة على الأسئلة؟</p>
+        <p class="text-sm text-navy-700/75">يمكنك عرض نتيجتك النهائية ومراجعة جميع الأخطاء بالتفصيل.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+        <button id="show-results-btn" type="button" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          عرض النتيجة النهائية ومراجعة الأخطاء
         </button>
-      </div>
-
-      <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-        <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700">
-          <div class="text-xs text-slate-400 font-bold">الدرجة الكلية</div>
-          <div id="modal-score" class="text-xl sm:text-2xl font-extrabold text-white mt-1">0 / 62</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-blue-950/60 border border-blue-800/60">
-          <div class="text-xs text-blue-400 font-bold">النسبة المئوية</div>
-          <div id="modal-percent" class="text-xl sm:text-2xl font-extrabold text-blue-400 mt-1">0%</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-800/60">
-          <div class="text-xs text-emerald-400 font-bold">صحيحة</div>
-          <div id="modal-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1">0</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-rose-950/60 border border-rose-800/60">
-          <div class="text-xs text-rose-400 font-bold">خاطئة</div>
-          <div id="modal-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-400 mt-1">0</div>
-        </div>
-      </div>
-
-      <div
-        id="modal-feedback"
-        class="mt-4 p-4 rounded-2xl bg-slate-800/70 border border-slate-700 text-xs sm:text-sm font-bold text-slate-200 leading-relaxed"
-      ></div>
-
-      <div class="mt-5 space-y-3">
-        <h3 class="text-sm font-extrabold text-white">تفصيل الدرجات حسب الأقسام:</h3>
-        <div id="modal-sections" class="space-y-2.5"></div>
-      </div>
-
-      <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-end gap-2.5">
-        <button
-          id="btn-modal-reset"
-          type="button"
-          class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer"
-        >
+        <button id="reset-quiz-btn" type="button" class="px-5 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-[0.99] text-navy-800 border border-cream-200 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
           إعادة الاختبار
         </button>
-        <button
-          id="btn-modal-continue"
-          type="button"
-          class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
-        >
-          إغلاق ومتابعة الحل
+      </div>
+    </div>
+
+    <!-- قسم النتيجة النهائية ومراجعة الأخطاء (يظهر عند الضغط على الزر) -->
+    <section id="results-section" class="hidden mt-8 animate-fade-in">
+      <!-- يتم توليد النتيجة وقائمة الأخطاء عبر JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="mt-auto py-6 text-center text-xs sm:text-sm text-navy-700/60 border-t border-cream-200 bg-cream-50">
+    تم تصميم هذا الاختبار التفاعلي للمساعدة في التدريب على الأقسام الأكثر تكراراً في القدرات اللفظي.
+  </footer>
+
+  <!-- نافذة تأكيد إعادة الاختبار المخصصة (بدلاً من confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-navy-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-cream-200 animate-fade-in">
+      <div class="w-12 h-12 rounded-full bg-amber-50 text-gold-600 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-navy-900 text-center mb-2">إعادة الاختبار</h3>
+      <p class="text-sm text-navy-700/80 text-center mb-6">هل أنت متأكد من رغبتك في مسح جميع إجاباتك الحالية والبدء من جديد؟</p>
+      <div class="flex items-center gap-3">
+        <button id="confirm-reset-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm transition">
+          نعم، ابدأ من جديد
+        </button>
+        <button id="cancel-reset-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-800 font-bold text-sm transition">
+          إلغاء
         </button>
       </div>
     </div>
   </div>
 
-  <footer class="bg-slate-900 border-t border-slate-800 py-5 px-4 mt-8">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>اختبار القدرات العامة - القسم اللفظي (إعداد إيهاب عبد العظيم)</span>
-      <span>62 سؤالاً شاملاً • تصحيح فوري مباشر</span>
-    </div>
-  </footer>
-
-  <!-- قاعدة بيانات الأسئلة الـ 62 بصيغة JSON آمنة -->
-  <script id="full-quiz-data" type="application/json">
-    [
-      {
-        "id": 1,
-        "section": "التناظر اللفظي",
-        "question": "سماعة : ترمومتر",
-        "options": [
-          "أ. مطرقة : منشار (فأس : منشار)",
-          "ب. مباراة : حكم",
-          "ج. كتاب : مكتبة",
-          "د. سيارة : طريق"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (فئة واحدة / أدوات): السماعة والترمومتر من أدوات الطبيب، والمطرقة والمنشار من أدوات النجار."
-      },
-      {
-        "id": 2,
-        "section": "التناظر اللفظي",
-        "question": "حديد : خشب",
-        "options": [
-          "أ. بيت : كوخ",
-          "ب. زنجبيل : هيل",
-          "ج. سحابة : بخار",
-          "د. قميص : قطن"
-        ],
-        "correctIndex": 1,
-        "explanation": "العلاقة (فئة واحدة): الحديد والخشب من المواد الأولية، والزنجبيل والهيل من فئة التوابل والأعشاب."
-      },
-      {
-        "id": 3,
-        "section": "التناظر اللفظي",
-        "question": "سيارة : منبه",
-        "options": [
-          "أ. مستشفى : سرير",
-          "ب. سرعة : حادث",
-          "ج. ساعة : جرس",
-          "د. رجل : طاولة"
-        ],
-        "correctIndex": 2,
-        "explanation": "العلاقة (جزء للتنبيه): السيارة تصدر صوتاً للتنبيه عبر المنبه، والساعة تصدر صوتاً للتنبيه عبر الجرس."
-      },
-      {
-        "id": 4,
-        "section": "التناظر اللفظي",
-        "question": "ساطع : متوهج (ساطع : مشع)",
-        "options": [
-          "أ. واضح : منير",
-          "ب. خافت : مظلم",
-          "ج. دقيق : محدد",
-          "د. طويل : قصير"
-        ],
-        "correctIndex": 2,
-        "explanation": "العلاقة (ترادف): ساطع بمعنى متوهج ومشع، ودقيق بمعنى محدد."
-      },
-      {
-        "id": 5,
-        "section": "التناظر اللفظي",
-        "question": "نقود : محفظة",
-        "options": [
-          "أ. كتب : حقيبة",
-          "ب. ماء : بحر",
-          "ج. غصن : شجرة",
-          "د. قلم : ورقة"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (محتوى ومكان حفظه): النقود تُحفظ في المحفظة، والكتب تُحفظ في الحقيبة."
-      },
-      {
-        "id": 6,
-        "section": "التناظر اللفظي",
-        "question": "خطأ : صواب",
-        "options": [
-          "أ. هدم : بناء",
-          "ب. ذهاب : انطلاق",
-          "ج. علم : معرفة",
-          "د. كرم : جود"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (تضاد): الخطأ عكس الصواب، والهدم عكس البناء."
-      },
-      {
-        "id": 7,
-        "section": "التناظر اللفظي",
-        "question": "حداد : مبرد",
-        "options": [
-          "أ. خياط : إبرة",
-          "ب. جراح : سماعة",
-          "ج. نجار : مسمار",
-          "د. قماش : تاجر"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (الشخص وأداته الأساسية): الحداد يستخدم المبرد، والخياط يستخدم الإبرة."
-      },
-      {
-        "id": 8,
-        "section": "التناظر اللفظي",
-        "question": "معركة : ميدان",
-        "options": [
-          "أ. ملعب : مباراة",
-          "ب. مبارزة : ساحة",
-          "ج. فم : كلام",
-          "د. سيارة : حراج"
-        ],
-        "correctIndex": 1,
-        "explanation": "العلاقة (الحدث ومكانه): المعركة تقع في الميدان، والمبارزة تقع في الساحة."
-      },
-      {
-        "id": 9,
-        "section": "التناظر اللفظي",
-        "question": "خسوف : صلاة",
-        "options": [
-          "أ. شفاء : دواء",
-          "ب. جوع : شبع",
-          "ج. نوم : يقظة",
-          "د. سفر : إقامة"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (اقتران / سبب ووسيلة): الخسوف يُشرع له الصلاة، والشفاء يُطلب بالدواء."
-      },
-      {
-        "id": 10,
-        "section": "التناظر اللفظي",
-        "question": "صدقة : أجر",
-        "options": [
-          "أ. مصارحة : ارتياح",
-          "ب. قوة : صحة",
-          "ج. بصر : نعمة",
-          "د. كسل : نجاح"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (سبب ونتيجة): الصدقة ينتج عنها الأجر، والمصارحة ينتج عنها الارتياح."
-      },
-      {
-        "id": 11,
-        "section": "التناظر اللفظي",
-        "question": "رياضة : نشاط",
-        "options": [
-          "أ. حرب : نصر",
-          "ب. عامل : إخلاص",
-          "ج. جندي : أمن",
-          "د. مرض : صحة"
-        ],
-        "correctIndex": 2,
-        "explanation": "العلاقة (سبب ونتيجة / وظيفة): الرياضة تحقق النشاط، والجندي يحقق الأمن."
-      },
-      {
-        "id": 12,
-        "section": "التناظر اللفظي",
-        "question": "عين : عمى",
-        "options": [
-          "أ. جلد : جرب (جلد : برص)",
-          "ب. لسان : نطق",
-          "ج. يد : بطش",
-          "د. أذن : سماع"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (العضو وما يصيبه من آفة أو مرض): العين يصيبها العمى، والجلد يصيبه الجرب أو البرص."
-      },
-      {
-        "id": 13,
-        "section": "التناظر اللفظي",
-        "question": "شجاع : جبان",
-        "options": [
-          "أ. جسور : هياب",
-          "ب. بطل : مقدام",
-          "ج. كريم : سخي",
-          "د. ذكي : فطن"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (تضاد): الشجاع عكس الجبان، والجسور (الشجاع) عكس الهياب (الجبان)."
-      },
-      {
-        "id": 14,
-        "section": "التناظر اللفظي",
-        "question": "دودة القز : الحرير",
-        "options": [
-          "أ. دجاجة : بيض",
-          "ب. عصفور : عش",
-          "ج. أسد : عرين",
-          "د. سمكة : ماء"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (الكائن وما ينتجه): دودة القز تنتج الحرير، والدجاجة تنتج البيض."
-      },
-      {
-        "id": 15,
-        "section": "التناظر اللفظي",
-        "question": "مضمار : ركض",
-        "options": [
-          "أ. بحر : سباحة",
-          "ب. كرة : ملعب",
-          "ج. كتاب : قراءة",
-          "د. قلم : حبر"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (المكان والنشاط الذي يُمارس فيه): المضمار مكان للركض، والبحر مكان للسباحة."
-      },
-      {
-        "id": 16,
-        "section": "التناظر اللفظي",
-        "question": "أحد : بدر",
-        "options": [
-          "أ. ضباب : ندى",
-          "ب. طيب : المدينة",
-          "ج. معركة : نصر",
-          "د. جبل : سهل"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (فئة واحدة): أحد وبدر من الغزوات، والضباب والندى من الظواهر الجوية (ملاحظة: تأكد من باقي الاختيارات في هذا السؤال)."
-      },
-      {
-        "id": 17,
-        "section": "التناظر اللفظي",
-        "question": "حاسر : رأس",
-        "options": [
-          "أ. عريان : ثوب",
-          "ب. أشعث : شعر",
-          "ج. حافي : قدم",
-          "د. أعصب : رأس"
-        ],
-        "correctIndex": 2,
-        "explanation": "العلاقة (صفة الخلو من الغطاء): الحاسر هو مكشوف الرأس، والحافي هو مكشوف القدم."
-      },
-      {
-        "id": 18,
-        "section": "التناظر اللفظي",
-        "question": "وجل : هزع",
-        "options": [
-          "أ. نقص : زيادة",
-          "ب. كرب : تفريج",
-          "ج. جمع : تفريق",
-          "د. رفض : عزوف"
-        ],
-        "correctIndex": 3,
-        "explanation": "العلاقة (ترادف): الوجل والهزع كلاهما الخوف، والرفض والعزوف كلاهما الامتناع والترك."
-      },
-      {
-        "id": 19,
-        "section": "التناظر اللفظي",
-        "question": "عنب : زبيب",
-        "options": [
-          "أ. شبل : أسد",
-          "ب. كلب : جرو",
-          "ج. حليب : لبن",
-          "د. دقيق : قمح"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (مرحلية / تحول من مرحلة لأخرى): العنب يصبح زبيباً، والشبل يصبح أسداً."
-      },
-      {
-        "id": 20,
-        "section": "التناظر اللفظي",
-        "question": "نار : دفء",
-        "options": [
-          "أ. بارد : جامد",
-          "ب. إنسان : حياة (جبل : تل)",
-          "ج. أكل : شبع",
-          "د. سائل : تكثيف (كثافة)"
-        ],
-        "correctIndex": 2,
-        "explanation": "العلاقة (سبب ونتيجة): النار ينتج عنها الدفء، والأكل ينتج عنه الشبع."
-      },
-      {
-        "id": 21,
-        "section": "التناظر اللفظي",
-        "question": "ماعز : ضأن",
-        "options": [
-          "أ. بقرة : جاموس",
-          "ب. خيل : فرس",
-          "ج. مهرة : فلوة",
-          "د. عجل : ثور"
-        ],
-        "correctIndex": 0,
-        "explanation": "العلاقة (فئة واحدة من الأنعام): الماعز والضأن من فئة الغنم، والبقرة والجاموس من فئة البقر."
-      },
-      {
-        "id": 22,
-        "section": "إكمال الجمل",
-        "question": "إن الحوادث العظيمة في التاريخ على اختلاف ...... لا تعدو ثلاثة أمور: إما معنى أورثت الإنسانية أو علم وفكر، أو (جزء مفقود) في ...... وحرب.",
-        "options": [
-          "أ. أشكالها - سلم (أشكالها - بطولة)",
-          "ب. أوقاتها - سلام",
-          "ج. أسبابها - هدنة",
-          "د. نتائجها - صلح"
-        ],
-        "correctIndex": 0,
-        "explanation": "المقولة الأصلية: (إن الحوادث العظيمة في التاريخ على اختلاف مظاهرها وتنوع أشكالها لا تعدو أن تكون واحدة من ثلاث: عظمة حضارة وعمران، أو علم وفكر، أو بطولة وحرب)."
-      },
-      {
-        "id": 23,
-        "section": "إكمال الجمل",
-        "question": "أكثر الناس حكمة الذي يظن أنه .......... حكمة. (الحكيم من يظن أنه .......... الناس حكمة).",
-        "options": [
-          "أ. أقل",
-          "ب. أكثر",
-          "ج. أعظم",
-          "د. أوسع"
-        ],
-        "correctIndex": 0,
-        "explanation": "تواضع الحكيم يدفعه دائماً لطلب المزيد من العلم وظنّه بأنه أقل الناس حكمة."
-      },
-      {
-        "id": 24,
-        "section": "إكمال الجمل",
-        "question": "بعد ......... عندما تشعر بالثقة والرضا، فهذا يعني أنه جرى في جو من .........",
-        "options": [
-          "أ. الإنجاز - الإهمال",
-          "ب. الفشل - الوضوح",
-          "ج. الحوار - الصراحة",
-          "د. العمل - السكينة"
-        ],
-        "correctIndex": 2,
-        "explanation": "الشعور بالثقة والرضا بعد الحوار يدل على أنه جرى في جو تسوده الصراحة والشفافية."
-      },
-      {
-        "id": 25,
-        "section": "إكمال الجمل",
-        "question": "لا يتواضع إلا من كان واثقاً بنفسه ولا يتكبر إلا من كان عالماً بـ........",
-        "options": [
-          "أ. خصبه",
-          "ب. حاله",
-          "ج. اسمه",
-          "د. نقصه"
-        ],
-        "correctIndex": 3,
-        "explanation": "المقولة الأصلية: (لا يتواضع إلا من كان واثقاً بنفسه، ولا يتكبر إلا من كان عالماً بنقصه)."
-      },
-      {
-        "id": 26,
-        "section": "إكمال الجمل",
-        "question": "ليس شجاعاً من يطعن الأسد من .... ويخاف من وجه (مواجهة) .......",
-        "options": [
-          "أ. صدره - النمر",
-          "ب. قفاه - الفأر",
-          "ج. عينه - الذئب",
-          "د. رأسه - الأسد"
-        ],
-        "correctIndex": 1,
-        "explanation": "الغدر بالأسد من قفاه ليس شجاعة لمن يهاب مواجهة أضعف الكائنات كالفأر."
-      },
-      {
-        "id": 27,
-        "section": "إكمال الجمل",
-        "question": "تجاهل السفهاء .......... وكن مع العلماء ..........",
-        "options": [
-          "أ. تنعم - تسعد",
-          "ب. تندم - تشقى",
-          "ج. تخسر - تحزن",
-          "د. تتعب - تضل"
-        ],
-        "correctIndex": 0,
-        "explanation": "المقولة الأصلية: (من جالس العلماء وُقّر، ومن جالس السفهاء حُقّر)."
-      },
-      {
-        "id": 28,
-        "section": "إكمال الجمل",
-        "question": "الاتكال على .......... يعني .......... طوال الحياة. (إن واصلت حياتك بالاعتماد على ........ ستواصل حياتك في ........)",
-        "options": [
-          "أ. الآخرين - تعب",
-          "ب. الأحلام - النوم",
-          "ج. المال - الفقر",
-          "د. الحظ - النجاح"
-        ],
-        "correctIndex": 1,
-        "explanation": "الاعتماد على الأحلام والتمني دون عمل وسعي يجعل الإنسان غارقاً في النوم والوهم طوال حياته."
-      },
-      {
-        "id": 29,
-        "section": "الخطأ السياقي",
-        "question": "حين تصير المتعة واجباً يتحقق جمالها.",
-        "options": [
-          "أ. حين",
-          "ب. تصير",
-          "ج. يتحقق",
-          "د. جمالها"
-        ],
-        "correctIndex": 2,
-        "explanation": "المقولة الأصلية لعلي الطنطاوي: (وحين تصير المتعة واجباً تفقد جمالها، هذه هي طبيعة النفس البشرية)."
-      },
-      {
-        "id": 30,
-        "section": "الخطأ السياقي",
-        "question": "من قل كلامه فتأكد أن أفعاله أقل.",
-        "options": [
-          "أ. أفعاله",
-          "ب. تأكد",
-          "ج. أقل",
-          "د. كلامه"
-        ],
-        "correctIndex": 2,
-        "explanation": "المقولة الأصلية: (من كثر كلامه قل فعله) أو (من قل كلامه كثرت أفعاله)."
-      },
-      {
-        "id": 31,
-        "section": "الخطأ السياقي",
-        "question": "الحياة طويلة جداً فلماذا تضيعها على التوافه.",
-        "options": [
-          "أ. طويلة",
-          "ب. جداً",
-          "ج. تضيعها",
-          "د. توافه"
-        ],
-        "correctIndex": 0,
-        "explanation": "المعنى الصحيح: الحياة قصيرة جداً فلا ينبغي تضييعها في التوافه."
-      },
-      {
-        "id": 32,
-        "section": "الخطأ السياقي",
-        "question": "لو رأيت شخصاً يقوم بالأشياء المدهشة كما لو كانت خارقة فعليّ عليه بالتواجد.",
-        "options": [
-          "أ. الأشياء",
-          "ب. المدهشة",
-          "ج. خارقة",
-          "د. التواجد"
-        ],
-        "correctIndex": 2,
-        "explanation": "السياق يقتضي أن يقوم الشخص بالأشياء المدهشة وكأنها \"عادية\" وليست \"خارقة\"، فذلك يدل على تمكنه وبراعته."
-      },
-      {
-        "id": 33,
-        "section": "الخطأ السياقي",
-        "question": "يجدر بنا القراءة لنتميز عن غيرنا، لأن الكتابة مصباح في اليد.",
-        "options": [
-          "أ. يجدر",
-          "ب. القراءة",
-          "ج. غيرنا",
-          "د. الكتابة"
-        ],
-        "correctIndex": 3,
-        "explanation": "السياق يتحدث عن أهمية \"القراءة\" وفائدتها، لذا الكلمة الخاطئة سياقياً هي \"الكتابة\" والأصح \"القراءة\"."
-      },
-      {
-        "id": 34,
-        "section": "الخطأ السياقي",
-        "question": "إذا اعتدت أن تغضب من بعض ما يزعجك فلن تهدأ أبداً.",
-        "options": [
-          "أ. إذا",
-          "ب. ظللت",
-          "ج. بعض",
-          "د. أبداً"
-        ],
-        "correctIndex": 2,
-        "explanation": "الصواب: إذا اعتدت أن تغضب من \"كل\" ما يزعجك فلن تهدأ أبداً."
-      },
-      {
-        "id": 35,
-        "section": "الخطأ السياقي",
-        "question": "أعجب من الناس يأكلون مخافة الداء ولا يحتمون من الذنوب مخافة النار.",
-        "options": [
-          "أ. يأكلون",
-          "ب. الداء",
-          "ج. الذنوب",
-          "د. النار"
-        ],
-        "correctIndex": 0,
-        "explanation": "المقولة الأصلية: (عجبت للناس يحتمون من الطعام مخافة الداء، ولا يحتمون من الذنوب مخافة النار)."
-      },
-      {
-        "id": 36,
-        "section": "الخطأ السياقي",
-        "question": "تفكير كونك فتاة صدامة (صادمة) خير من أن تكون وردة ساقطة.",
-        "options": [
-          "أ. صدامة (صادمة)",
-          "ب. خير",
-          "ج. ساقطة",
-          "د. وردة"
-        ],
-        "correctIndex": 0,
-        "explanation": "المقولة الأصلية: (خير للفتاة أن تكون شوكة صامدة من أن تكون وردة ساقطة)."
-      },
-      {
-        "id": 37,
-        "section": "الخطأ السياقي",
-        "question": "لا تقارن نفسك بالآخرين حتى لا تكرمها أو تضعها أعلى من الآخرين.",
-        "options": [
-          "أ. تقارن",
-          "ب. نفسك",
-          "ج. تكرمها",
-          "د. أعلى"
-        ],
-        "correctIndex": 2,
-        "explanation": "المقولة الأصلية لبيل غيتس: (لا تقارن نفسك بالآخرين، فإذا قمت بذلك فإنك تهين نفسك)."
-      },
-      {
-        "id": 38,
-        "section": "الخطأ السياقي",
-        "question": "قلة الخوف من قلة الحزن في القلب، وإذا قل الحزن في القلب خرب، كما البيت إذا لم يهدم عاد خراباً.",
-        "options": [
-          "أ. قلة",
-          "ب. الخوف",
-          "ج. الحزن",
-          "د. يهدم"
-        ],
-        "correctIndex": 3,
-        "explanation": "المقولة الأصلية: (قلة الخوف من قلة الحزن في القلب، وإذا قل الحزن في القلب خرب، كما يخرب البيت إذا لم يُسكن)."
-      },
-      {
-        "id": 39,
-        "section": "استيعاب المقروء",
-        "passage": "معركة ذات الصواري في عهد سيدنا عثمان بن عفان بقيادة عبد الله بن سعد بن أبي سرح، معركة بحرية حدثت في عام 655م بين المسلمين والإمبراطورية البيزنطية وانتهت بنصر المسلمين وطردوا البيزنطيين من البحر الأبيض المتوسط واستولوا على البحر الأبيض المتوسط. ومثلت هذه المعركة نهاية سيطرة الدولة البيزنطية على البحر الأبيض المتوسط كما أنها أول معركة بحرية يخوضها المسلمون ولم يخوضوا معركة بحرية من قبلها.",
-        "question": "دارت المعركة بين المسلمين و....",
-        "options": [
-          "أ. الروم",
-          "ب. الفرس",
-          "ج. اليهود",
-          "د. التتار"
-        ],
-        "correctIndex": 0,
-        "explanation": "ورد في النص أن المعركة دارت بين المسلمين والإمبراطورية البيزنطية (الروم)."
-      },
-      {
-        "id": 40,
-        "section": "استيعاب المقروء",
-        "passage": "نوجه سهام النقد إلى الآخرين، لأننا نرى أنفسنا في صورة مثالية، ونرى أن الآخرين هم المرضى الذين اجتمعت فيهم علل الدنيا.",
-        "question": "يدل النص على:",
-        "options": [
-          "أ. النقد الهادف",
-          "ب. الاعتداد بالنفس",
-          "ج. الصورة السوداوية",
-          "د. الثقافة المنسية"
-        ],
-        "correctIndex": 1,
-        "explanation": "رؤية الإنسان لنفسه في صورة مثالية وانتقاده المستمر للآخرين يدل على الغرور والاعتداد بالنفس."
-      },
-      {
-        "id": 41,
-        "section": "استيعاب المقروء",
-        "passage": "من أسئلة المفردات والعلاقات اللغوية الواردة في قسم استيعاب المقروء.",
-        "question": "العلاقة بين (نادراً) و (غالباً):",
-        "options": [
-          "أ. تضاد",
-          "ب. ترادف",
-          "ج. تعليل",
-          "د. توضيح"
-        ],
-        "correctIndex": 0,
-        "explanation": "نادراً تعني قليل الحدوث وغالباً تعني كثير الحدوث، فالعلاقة بينهما تضاد."
-      },
-      {
-        "id": 42,
-        "section": "استيعاب المقروء",
-        "passage": "في البلدان النامية يعد توفير مصادر طاقة بأسعار جيدة وبطريقة موثوقة ومستدامة أمراً أساسياً للحد من الفقر وتعزيز القدرة التنافسية والنمو الاقتصادي فيها.",
-        "question": "الضمير في (فيها) يعود على:",
-        "options": [
-          "أ. القدرة",
-          "ب. البلدان",
-          "ج. الطاقة",
-          "د. الأسعار"
-        ],
-        "correctIndex": 1,
-        "explanation": "الضمير في كلمة (فيها) يعود على أقرب اسم جمع مؤنث مناسب للمعنى وهو (البلدان النامية)."
-      },
-      {
-        "id": 43,
-        "section": "استيعاب المقروء",
-        "passage": "في البلدان النامية يعد توفير مصادر طاقة بأسعار جيدة وبطريقة موثوقة ومستدامة أمراً أساسياً للحد من الفقر وتعزيز القدرة التنافسية والنمو الاقتصادي فيها.",
-        "question": "العلاقة بين (مستدامة) و (موثوقة):",
-        "options": [
-          "أ. ترادف",
-          "ب. تباين",
-          "ج. تضاد",
-          "د. سبب ونتيجة"
-        ],
-        "correctIndex": 1,
-        "explanation": "مستدامة تعني مستمرة، وموثوقة تعني مضمونة؛ فهما صفتان مختلفتان غير متضادتين، لذا العلاقة تباين."
-      },
-      {
-        "id": 44,
-        "section": "استيعاب المقروء",
-        "passage": "ثمة اعتقاد خاطئ يجعل من التكنولوجيا الحل السحري والناجع لمشكلة النفايات التي أصبحت خطراً على حياة الإنسان. فالتكنولوجيا تساعد في الحد من خطر النفايات إلى حدود معينة، وتوفر بيئة صحية بالمواد الرخيصة كالورق والعبوات المتولدة من تدوير النفايات، لكن التكنولوجيا بمفردها تعجز عن الوصول إلى بيئة صحية وخالية من المخاطر، من دون مساهمة الإنسان.",
-        "question": "جاء في النص أن التكنولوجيا \"توفر بيئة صحية\":",
-        "options": [
-          "أ. بالتخلص التام من النفايات",
-          "ب. بما تنتجه من تلك النفايات",
-          "ج. بجعل البيئة الصناعية ملائمة",
-          "د. بالاستفادة الاقتصادية من المصنوعات"
-        ],
-        "correctIndex": 1,
-        "explanation": "ورد في النص: \"وتوفر بيئة صحية بالمواد الرخيصة كالورق والعبوات المتولدة من تدوير النفايات\"."
-      },
-      {
-        "id": 45,
-        "section": "استيعاب المقروء",
-        "passage": "عندما تقوم العلاقات البشرية على أسس سليمة من الدين والقيم والمبادئ والعادات والتقاليد، فإنها تؤدي حتماً إلى التماسك والترابط بين البشر، وتقوي دعائم الاستقرار، وتبعث على النهوض والتقدم والازدهار في شتى ميادين الحياة، والعلاقات أنواع متعددة فمنها علاقات دراسة وعلاقات عمل وعلاقات عاطفية. تعتمد العلاقات العاطفية أساساً على الثقة، وتتأثر بطبيعة العلاقة نفسها والثقافة التي تترعرع فيها تلك العلاقة. وقد تشير درجة الراحة وفاعلية الأداء وتجربة التقارب المتبادل إلى وجود إشارات عاطفية بين الأشخاص ولكي تستمر يجب رعايتها وحفظها.",
-        "question": "الضمير في كلمة (رعايتها) بالفقرة الثانية يعود على؟",
-        "options": [
-          "أ. العلاقات العاطفية",
-          "ب. العلاقات البشرية",
-          "ج. العادات",
-          "د. التقاليد"
-        ],
-        "correctIndex": 0,
-        "explanation": "الفقرة الثانية تتحدث خصيصاً عن \"العلاقات العاطفية\" وكيفية استمرارها."
-      },
-      {
-        "id": 46,
-        "section": "استيعاب المقروء",
-        "passage": "عندما يغضب الإنسان فإنه يكون مثل البركان الثائر.",
-        "question": "(عندما يغضب الإنسان) العبارة تدل على أهمية:",
-        "options": [
-          "أ. مساعدة الإنسان عندما يغضب",
-          "ب. مراعاة الإنسان عندما يغضب",
-          "ج. الحذر من الإنسان عندما يغضب",
-          "د. علاج الغاضب"
-        ],
-        "correctIndex": 2,
-        "explanation": "تشبيه الغاضب بالبركان الثائر يدل على شدة خطورته وضرورة الحذر منه وتجنب ثورته."
-      },
-      {
-        "id": 47,
-        "section": "استيعاب المقروء",
-        "passage": "\"الدنيا من أولها إلى آخرها لا تساوي غمّ ساعة؛ فكيف بغمّ العمر؟!\"",
-        "question": "الاستفهام في نهاية الجملة يفيد:",
-        "options": [
-          "أ. التهويل",
-          "ب. التعظيم",
-          "ج. الانبهار",
-          "د. التمني"
-        ],
-        "correctIndex": 0,
-        "explanation": "الاستفهام يفيد التهويل (وإذا ورد في الخيارات الإنكار أو الاستنكار أو التعجب فهي صحيحة أيضاً)."
-      },
-      {
-        "id": 48,
-        "section": "استيعاب المقروء",
-        "passage": "... ومهما يكن من أمر العقاقير التي يتوصل إليها العلماء للفتك بالحشرات، فلن نستطيع القضاء على الذباب إلا إذا حرصنا على النظافة أشد الحرص، والتزمناها في كل شئوننا، ومنعنا الذباب أن يصل إلى أطعمتنا بالوسائل الناجحة، في مقدمتها النظافة، ولم نسمح له بأن يسقط على أجسامنا وثيابنا وكل شيء يتعلق بنا جهد الاستطاعة.",
-        "question": "المقصود بجملة (مهما كان من أمر العقاقير ........) الواردة بالفقرة (4) تعني:",
-        "options": [
-          "أ. يتحدث عنها العلماء",
-          "ب. تأثيرها (كان تأثيره)",
-          "ج. استخدامه بكثرة",
-          "د. تعدد أنواعه"
-        ],
-        "correctIndex": 1,
-        "explanation": "المقصود مهما بلغت قوة وتأثير العقاقير المبيدة للحشرات فلن تغني عن النظافة."
-      },
-      {
-        "id": 49,
-        "section": "استيعاب المقروء",
-        "passage": "إن الفشل هو أن تتبع نفس الأسلوب بنفس الخطوات وتنتظر نتيجة مختلفة.",
-        "question": "يُفهم من النص أن النجاح هو أساليب مختلفة و.........",
-        "options": [
-          "أ. خطوات مختلفة مع نتائج مختلفة",
-          "ب. خطوات مختلفة ونتائج مختلفة",
-          "ج. نتائج مختلفة بعد خطوات مختلفة",
-          "د. نتائج مختلفة مع خطوات مختلفة"
-        ],
-        "correctIndex": 2,
-        "explanation": "النتائج تترتب وتأتي \"بعد\" تغيير الأساليب والخطوات."
-      },
-      {
-        "id": 50,
-        "section": "استيعاب المقروء",
-        "passage": "اللغة العربية هي لغة القرآن ويجب الافتخار بها وعدم الانغماس في اللغات الجديدة الدخيلة علينا.",
-        "question": "أي من الآتي يمكن أن نستبدل به كلمة (انغماس) بدون أن يتغير المعنى؟",
-        "options": [
-          "أ. الذوبان",
-          "ب. الدخول (التدخل)",
-          "ج. التفريط",
-          "د. الاستهانة"
-        ],
-        "correctIndex": 0,
-        "explanation": "الانغماس في اللغات الدخيلة يعني الذوبان فيها وفقدان الهوية اللغوية."
-      },
-      {
-        "id": 51,
-        "section": "استيعاب المقروء",
-        "passage": "اسم الصدّيق على وزن فعّيل، وهو من أبنية المبالغة، من أكثر استخداماتها المدح والذم، ومن المدح مثل الصدّيق ومن الذم مثل الفسّيق وفي حديث ابن مالك (إن أبا سفيان رَجُلٌ مسيك).",
-        "question": "(اسم الصديق وزنه فعيل، وهو من أبنية المبالغة). (هو) تعود على:",
-        "options": [
-          "أ. اسم",
-          "ب. الصديق",
-          "ج. فعيل",
-          "د. وزن"
-        ],
-        "correctIndex": 2,
-        "explanation": "الضمير (هو) يعود على الوزن الصرفي (فعّيل) لأنه هو الذي يُعد من أبنية المبالغة."
-      },
-      {
-        "id": 52,
-        "section": "استيعاب المقروء",
-        "passage": "اسم الصدّيق على وزن فعّيل، وهو من أبنية المبالغة، من أكثر استخداماتها المدح والذم، ومن المدح مثل الصدّيق ومن الذم مثل الفسّيق وفي حديث ابن مالك (إن أبا سفيان رَجُلٌ مسيك).",
-        "question": "كلمة صديق ذكرت في النص بـ..... // القطعة تتحدث عن الصديق في.....",
-        "options": [
-          "أ. مرادفاتها",
-          "ب. استعمالاتها",
-          "ج. محتواها",
-          "د. بنيتها"
-        ],
-        "correctIndex": 3,
-        "explanation": "القطعة تتناول الوزن الصرفي وبنية الكلمة (فعّيل)."
-      },
-      {
-        "id": 53,
-        "section": "استيعاب المقروء",
-        "passage": "اسم الصدّيق على وزن فعّيل، وهو من أبنية المبالغة، من أكثر استخداماتها المدح والذم، ومن المدح مثل الصدّيق ومن الذم مثل الفسّيق وفي حديث ابن مالك (إن أبا سفيان رَجُلٌ مسيك).",
-        "question": "لماذا ذكر حديث في آخر النص // الحديث المذكور في القطعة غرضه:",
-        "options": [
-          "أ. استشهاد",
-          "ب. التقرير",
-          "ج. التوضيح",
-          "د. التعليل"
-        ],
-        "correctIndex": 0,
-        "explanation": "ذكر الحديث أو الأثر في نهاية القاعدة اللغوية غرضه الاستشهاد والتمثيل."
-      },
-      {
-        "id": 54,
-        "section": "استيعاب المقروء",
-        "passage": "وقفت بجانب المنزل، أتأمل العراك المستمر في ساحة المدينة، وأسمع جلبة باعة الشوارع... اقترب مني صبي ابن خمس، يرتدي أطماراً بالية ويحمل على ذراعيه طبقاً من الزهر، وبصوت ضعيف يخفضه الذل الموروث والانكسار الأليم. قال: \"أتشتري زهراً يا سيدي؟\"، فنظرت إلى وجهه الصغير المصفر، وتأملت بعينيه المكحولتين بخيالات التعاسة والفقر...",
-        "question": "الصفات التي رآها الكاتب في الطفل:",
-        "options": [
-          "أ. الحزن والفقر",
-          "ب. الصغر والفقر",
-          "ج. الجوع والمسكنة",
-          "د. النشاط والحيوية"
-        ],
-        "correctIndex": 0,
-        "explanation": "ورد في النص: \"وتأملت بعينيه المكحولتين بخيالات التعاسة (الحزن) والفقر\"."
-      },
-      {
-        "id": 55,
-        "section": "استيعاب المقروء",
-        "passage": "وَيُقضى الأمرُ حينَ تَغيبُ تيمٌ ... وَلا يُستأمَرونَ وَهُم شُهودُ",
-        "question": "يدل النص على:",
-        "options": [
-          "أ. الزعامة",
-          "ب. الإمارة",
-          "ج. الشهادة",
-          "د. الإهانة"
-        ],
-        "correctIndex": 3,
-        "explanation": "عدم استشارتهم وأخذ رأيهم حتى وهم حاضرون يدل على الإهانة والتهميش."
-      },
-      {
-        "id": 56,
-        "section": "استيعاب المقروء",
-        "passage": "انتشرت الجرائم عن طريق الإنترنت مما يعني أنها لا تعترف بحدود المكان والزمان.",
-        "question": "أفضل معنى لكلمة (تعترف):",
-        "options": [
-          "أ. تؤثر",
-          "ب. تهتم",
-          "ج. تلتزم",
-          "د. تقر"
-        ],
-        "correctIndex": 1,
-        "explanation": "المعنى السياقي هنا أن الجرائم الإلكترونية لا تهتم ولا تتقيد بحدود المكان والزمان."
-      },
-      {
-        "id": 57,
-        "section": "استيعاب المقروء",
-        "passage": "(1) تنبثق أهمية التواصل بين البشر من ارتباطه بحاجاته الإنسانية. فالإنسان كائن يتحرك في الحياة مدفوعاً بحاجاته الفسيولوجية (العضوية) مثل الطعام والشراب، وحاجاته النفسية والاجتماعية مثل الحاجة إلى الانتماء والمعرفة وتقدير الذات وتحقيقها... (2) يضاف إلى ذلك أننا نعدل من أفعالنا التواصلية ونعدّها لإشباع حاجاتنا، ففي أثناء المواقف الاتصالية تتغير طرائق التواصل وفق إدراكاتنا وتوقعاتنا لإشباع حاجاتنا... (3) أضف إلى ما سبق، أن عملية التواصل ليست بسيطة إلى درجة تجعلنا نركن إلى التعود على ممارستها، بل إنها عملية معقدة تخطئ وتصيب...",
-        "question": "تدور الفكرة الرئيسة للنص حول:",
-        "options": [
-          "أ. عيوب أساليب الاتصال",
-          "ب. دور التواصل في حياة الإنسان",
-          "ج. إيجاد وعي بمعوقات التواصل",
-          "د. بساطة آليات التواصل الإنساني"
-        ],
-        "correctIndex": 1,
-        "explanation": "النص بفقراته الثلاث يوضح أهمية التواصل ودوره الأساسي في إشباع حاجات الإنسان وتفاعله."
-      },
-      {
-        "id": 58,
-        "section": "استيعاب المقروء",
-        "passage": "(1) تنبثق أهمية التواصل بين البشر من ارتباطه بحاجاته الإنسانية. فالإنسان كائن يتحرك في الحياة مدفوعاً بحاجاته الفسيولوجية (العضوية) مثل الطعام والشراب، وحاجاته النفسية والاجتماعية مثل الحاجة إلى الانتماء والمعرفة وتقدير الذات وتحقيقها...",
-        "question": "أنسب عنوان للفقرة (1):",
-        "options": [
-          "أ. أهمية التواصل للكائنات الحية",
-          "ب. أنواع الحاجات الإنسانية",
-          "ج. التواصل وارتباطه بحاجات الإنسان",
-          "د. التواصل ضرورة وطنية"
-        ],
-        "correctIndex": 2,
-        "explanation": "تستهل الفقرة الأولى بـ: \"تنبثق أهمية التواصل بين البشر من ارتباطه بحاجاته الإنسانية\"."
-      },
-      {
-        "id": 59,
-        "section": "استيعاب المقروء",
-        "passage": "(1) تنبثق أهمية التواصل بين البشر من ارتباطه بحاجاته الإنسانية. فالإنسان كائن يتحرك في الحياة مدفوعاً بحاجاته الفسيولوجية (العضوية) مثل الطعام والشراب، وحاجاته النفسية والاجتماعية مثل الحاجة إلى الانتماء والمعرفة وتقدير الذات وتحقيقها...",
-        "question": "من حاجات الإنسان المادية الحاجة إلى:",
-        "options": [
-          "أ. المعرفة",
-          "ب. الانتماء",
-          "ج. الغذاء",
-          "د. العلم"
-        ],
-        "correctIndex": 2,
-        "explanation": "الحاجات العضوية (المادية) المذكورة في النص هي الطعام والشراب (الغذاء)."
-      },
-      {
-        "id": 60,
-        "section": "استيعاب المقروء",
-        "passage": "(1) تنبثق أهمية التواصل بين البشر من ارتباطه بحاجاته الإنسانية... (2) يضاف إلى ذلك أننا نعدل من أفعالنا التواصلية ونعدّها لإشباع حاجاتنا، ففي أثناء المواقف الاتصالية تتغير طرائق التواصل وفق إدراكاتنا وتوقعاتنا لإشباع حاجاتنا... (3) أضف إلى ما سبق، أن عملية التواصل ليست بسيطة إلى درجة تجعلنا نركن إلى التعود على ممارستها، بل إنها عملية معقدة تخطئ وتصيب...",
-        "question": "وفقاً للنص، أي الآتي غير صحيح؟",
-        "options": [
-          "أ. التواصل مرتبط بالحاجات الإنسانية",
-          "ب. التواصل غير قابل للتكيف",
-          "ج. التواصل ضروري للتفاهم مع الآخرين",
-          "د. التواصل ليس له نموذج معين"
-        ],
-        "correctIndex": 1,
-        "explanation": "النص يذكر في الفقرة (2) أننا نعدل من أفعالنا التواصلية وتتغير طرائق التواصل، مما يعني أنه قابل للتكيف."
-      },
-      {
-        "id": 61,
-        "section": "استيعاب المقروء",
-        "passage": "قطعة الأحصنة الواردة في الصفحة 20 من تجميعات الأقسام الأكثر تكراراً في المحوسب.",
-        "question": "كم عدد أنواع الأحصنة؟",
-        "options": [
-          "أ. 210",
-          "ب. 200",
-          "ج. 250",
-          "د. 400"
-        ],
-        "correctIndex": 2,
-        "explanation": "الإجابة المعتمدة في التجميع هي (250). معلومة علمية: يوجد أكثر من 350 سلالة معترف بها عالمياً، لكن العدد يختلف باختلاف التصنيف."
-      },
-      {
-        "id": 62,
-        "section": "استيعاب المقروء",
-        "passage": "قطعة الأحصنة الواردة في الصفحة 20 من تجميعات الأقسام الأكثر تكراراً في المحوسب.",
-        "question": "كم عدد الألوان الأساسية للخيول؟",
-        "options": [
-          "أ. 3",
-          "ب. 4",
-          "ج. 5",
-          "د. 2"
-        ],
-        "correctIndex": 0,
-        "explanation": "الألوان الأساسية وراثياً للخيول هي 3 ألوان: (الأسود - الكستنائي - الكميت) وبقية الألوان تنتج عن تأثير جينات أخرى."
-      }
-    ]
-  </script>
-
   <script>
-    (function () {
-      'use strict';
+    // بيانات الأقسام
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل' },
+      { id: 'analogy', label: 'التناظر اللفظي' },
+      { id: 'completion', label: 'إكمال الجمل' },
+      { id: 'contextual', label: 'الخطأ السياقي' },
+      { id: 'reading', label: 'استيعاب المقروء' },
+    ];
 
-      var QUESTIONS = [];
-      try {
-        QUESTIONS = JSON.parse(document.getElementById('full-quiz-data').textContent);
-      } catch (e) {
-        console.error('فشل تحميل الأسئلة:', e);
+    // نصوص قطع استيعاب المقروء
+    const PASSAGES = {
+      1: {
+        title: 'القطعة 1: بائع الورد الفقير',
+        text: 'وقفت بجانب المنزل، أتأمل العراك المستمر في ساحة المدينة... اقترب مني صبي ابن خمس، يرتدي أطماراً بالية ويحمل على ذراعيه طبقاً من الزهر، وبصوت ضعيف يخفضه الذل الموروث والانكسار الأليم. قال: أتشتري زهراً يا سيدي؟ ... ثم ابتعت بعض أزهاره وبغيتي ابتياع محادثته لأنني شعرت بأن من وراء نظراته المحزنة قلباً صغيراً ينطوي على فصل من مأساة الفقير...'
+      },
+      2: {
+        title: 'القطعة 2: الجمال',
+        text: 'الجمال الذي يمكننا الاستمتاع به هو الجمال الذي ينبض فينا، لأنه وحده هو الذي يحررنا من جمال الأشياء وقبحها. وكلما كانت الذات الإنسانية مصقولة بقيم إنسانية نبيلة، زاد الإحساس بقيم الجمال السامية.'
+      },
+      3: {
+        title: 'القطعة 3: الحج',
+        text: 'بلغ عدد المسلمين حسب التعداد الرسمي أكثر من مليار نسمة وعشر هذا العدد راغبون في أداء فريضة الحج. وأما عشر هذا العشر فهم الذين يستطيعون تأدية الحج...'
+      },
+      4: {
+        title: 'القطعة 4: الكوليسترول',
+        text: 'الكوليسترول هو عبارة عن مادة دهنية شمعية وتعتبر المادة الأساسية في تكوين أغشية الخلايا في جميع أنسجة الكائنات الحية... وله دور في تكوين الهرمونات الستيرويدية مثل هرمون الكورتيزون.'
+      },
+      5: {
+        title: 'القطعة 5: الشخير أثناء النوم',
+        text: 'يعتبر الشخير من الأصوات المزعجة التي تصدر خلال النوم، ويختلف من شخص لآخر من حيث الصوت، فمنه الهادئ، وهذا الذي يحدث مع أغلب الناس، وقد ينتج عن عدم ضبط وضعية الرأس والعنق أثناء النوم، ومنه ما يصاحبه صوت آخر نتيجة انقطاع التنفس لفترة قصيرة.'
+      },
+      6: {
+        title: 'القطعة 6: مكتبة الإسكندرية',
+        text: 'تتحدث عن مكتبة الإسكندرية واحتراق وثائقها قديماً، وتتساءل: (فهل نحن في مأمن من أن يعيد التاريخ نفسه وتضيع البيانات في الشبكة العنكبوتية على الرغم من أنها ليست ورقية؟).'
+      },
+      7: {
+        title: 'القطعة 7: الزراعة الكثيفة',
+        text: 'تسود الزراعة الكثيفة في المناطق المزدحمة بالسكان مثل دول جنوب وشرق آسيا كالهند والصين وفي مناطق السهول النهرية مثل سهول نهر النيل في مصر وتتميز بزراعة الأرض أكثر من مرة في العام واستخدام الدورات الزراعية واعتمادها على الأيدي العاملة.'
+      },
+      8: {
+        title: 'القطعة 8: الرياضة والدماغ',
+        text: 'يربط الخبراء بين ممارسة الرياضة يومياً وبين تعزيز صحة الدماغ من خلال تنشيط خلايا المخ، وزيادة قدرات الذاكرة لدى الإنسان، وبالتالي تحمي الرياضة مدارك الإنسان من مرضي الزهايمر والخرف كونها تزيد مستويات السيروتونين في المخ.'
+      },
+      9: {
+        title: 'القطعة 9: الحجامة',
+        text: 'الحجامة الجافة تستخدم كاسات الهواء، وتقوم بتوزيع الدم الفاسد من مواضع الألم، وبالتالي تخفف الآلام. والحجامة الرطبة تشبه إلى حد كبير الحجامة الجافة، حيث يتم استخدام الكؤوس المفرغة من الهواء أيضاً، ولكن يتم عمل تشريط، أي جروح خفيفة في الجلد، وذلك من أجل السماح للدم الفاسد من الخروج.'
+      },
+      10: {
+        title: 'القطعة 10: الابتسامة',
+        text: 'ذات مرة قام شخص بعمل حوار على التلفاز فسأل صديقه عن رأيه في المقابلة... قال: لماذا لا تبتسم، وجهك مناسب للمقابلات التلفزيونية. البسمة كالعدوى يمكن نشرها بسهولة، ابتسم لأهلك وأولادك ولأمك وزوجتك...'
+      },
+      11: {
+        title: 'القطعة 11: العنبر',
+        text: 'يستخدم العنبر لعلاج التهابات المفاصل والأعراض المفصلية والروماتيزم وأوجاع الظهر... ومزيج العنبر مع المسك نافع لليرقان وآلام المعدة والخفقان. ويجب التفريق بين هذا العنبر الذي هو من أصل نباتي وبين العنبر الحيواني الذي يستحصل عليه من الحوت.'
+      },
+      12: {
+        title: 'القطعة 12: خلق الرجولة',
+        text: 'أريد بالرجولة صفة جامعة لكل صفات الشرف... وينطق بالجمل في وصف الرجولة فتجري مجرى الأمثال.'
+      },
+      13: {
+        title: 'القطعة 13: العدوانية والمقارنة',
+        text: 'يشعر كثير من الناس بالعدوانية والسبب في هذه المشاعر السيئة هو الاستغراق في مستنقع مخيف وهو المقارنة، والإشكالية في هذا أن هؤلاء قد غاب عنهم أنهم نسيج وحدهم وغاب عنهم أنهم ليسوا مطالبين بأن يكونوا مثل فلان وفلان. قد خلق الله كل إنسان بصفة تميز ولمسة تفرد، إن النجاح الحقيقي لا يكون بمقارنة أوضاعك بالآخرين أو إنجازاتك بإنجازاتهم أو موقعك بموقعهم فهذا درب ينسف العطاءات ويقتل الطموحات. إن الرأي القاصر يكمن في الحكم على ذواتنا بمعايير عالمية ومقاييس جادة في حين نحكم على الآخرين بأفعالهم، ونجاحك الحقيقي يحدده التقارب بين إنجازاتك وقدراتك وباستغلال مواهبك واستثمار قدراتك، وإن كنت ولابد من طلاب النجاح فلا خيار لديك غير بذل الجهد والاستعداد التام لدفع الثمن والصعود خطوة خطوة على قدميك.'
+      }
+    };
+
+    // جميع الأسئلة الـ 72 مع الإجابات الصحيحة والتلميحات
+    const QUESTIONS = [
+      // أولاً: التناظر اللفظي (1-30)
+      { id: 1, category: 'analogy', text: 'ملك : عرش', options: ['ميت : نعش', 'رأس : تاج', 'سيف : غمد', 'كرسي : مكتب'], correctIndex: 0, hint: 'علاقة (يُحمل على / مكان الجلوس أو الوضع): الملك على العرش، والميت على النعش.' },
+      { id: 2, category: 'analogy', text: 'بغض : حب', options: ['كره : حقد', 'برد : حر', 'ملح : سكر', 'فول : عدس'], correctIndex: 1, hint: 'علاقة تضاد.' },
+      { id: 3, category: 'analogy', text: 'العين : الرؤية', options: ['خشم : رائحة', 'أذن : سماع', 'يد : قدرة', 'قدم : جري'], correctIndex: 1, hint: 'علاقة العضو ووظيفته الحسية.' },
+      { id: 4, category: 'analogy', text: 'منزل : باب', options: ['زواج : خطوبة', 'كتاب : خاتمة', 'سيارة : شارع', 'بحر : ميناء'], correctIndex: 1, hint: 'علاقة كل وجزء.' },
+      { id: 5, category: 'analogy', text: 'باب : بيت', options: ['خاتمة : كتاب', 'شباك : غرفة', 'مفتاح : قفل', 'سقف : جدار'], correctIndex: 0, hint: 'علاقة جزء من كل (مع الترتيب من اليمين لليسار).' },
+      { id: 6, category: 'analogy', text: 'انحراف : قطار', options: ['انزلاق : سيارة', 'سرعة : فهد', 'قوة : حصان', 'هبوط : طائرة'], correctIndex: 0, hint: 'علاقة خلل أو حادث يصيب وسيلة النقل.' },
+      { id: 7, category: 'analogy', text: 'الكلام : الهمس', options: ['الفواكه : كرز', 'الصمت : السكوت', 'برتقال : حمضيات', 'هدوء : ضوضاء'], correctIndex: 0, hint: 'الهمس نوع من الكلام، والكرز نوع من الفواكه (عام إلى خاص).' },
+      { id: 8, category: 'analogy', text: 'ماء : خرير', options: ['ليل : سكون', 'قلم : صرير', 'برد : زمهریر', 'رعد : برق'], correctIndex: 1, hint: 'علاقة الشيء وصوته.' },
+      { id: 9, category: 'analogy', text: 'عين : جفن', options: ['سيارة : مظلة', 'غمد : سيف', 'سقف : منزل', 'قبعة : رأس'], correctIndex: 0, hint: 'الجفن يغطي العين ويحميها، والمظلة تغطي السيارة وتحميها.' },
+      { id: 10, category: 'analogy', text: 'ماء : سائل', options: ['حديد : صلب', 'بخار : ماء', 'ثلج : بارد', 'هواء : رياح'], correctIndex: 0, hint: 'علاقة المادة وحالتها الفيزيائية.' },
+      { id: 11, category: 'analogy', text: 'سائق : قيادة', options: ['ضابط : أمن', 'ملعقة : أكل', 'معلم : مدرسة', 'قلم : كتابة'], correctIndex: 0, hint: 'علاقة الشخص ومهمته الوظيفية.' },
+      { id: 12, category: 'analogy', text: 'ثقة : غرور', options: ['طيبة : ضعف', 'كرم : بخل', 'صدق : كذب', 'أمل : يأس'], correctIndex: 0, hint: 'الصفة الإيجابية إذا زادت عن حدها تحولت إلى صفة سلبية.' },
+      { id: 13, category: 'analogy', text: 'سلاسل : حديد', options: ['حبل : خيوط', 'باب : خشب', 'ذهب : خاتم', 'زجاج : نافذة'], correctIndex: 1, hint: 'علاقة المصنوع والمادة الصلبة المصنوع منها.' },
+      { id: 14, category: 'analogy', text: 'سرور : حبور', options: ['وجع : ألم', 'يقظة : حلم', 'حزن : فرح', 'ليل : نهار'], correctIndex: 0, hint: 'علاقة ترادف.' },
+      { id: 15, category: 'analogy', text: 'بعوضة : دم', options: ['نحل : عسل', 'فراشة : رحيق', 'جرادة : ورق', 'أسد : غزال'], correctIndex: 1, hint: 'علاقة الكائن وما يتغذى عليه أو يمتصه.' },
+      { id: 16, category: 'analogy', text: 'ماعز : ضأن', options: ['بقرة : جاموس', 'خيل : فرس', 'مهرة : لبوة', 'أسد : شبل'], correctIndex: 0, hint: 'علاقة فئتين متقاربتين من نفس الفصيلة.' },
+      { id: 17, category: 'analogy', text: 'اختراع : مخترع', options: ['عسل : نحل', 'أنبوب : سباك', 'سيارة : سائق', 'لوحة : فنان'], correctIndex: 0, hint: 'علاقة المنتج ومصدره.' },
+      { id: 18, category: 'analogy', text: 'ليمون : برتقال', options: ['تفاح : موز', 'توت : خوخ', 'بطيخ : شمام', 'فراولة : كمثرى'], correctIndex: 2, hint: 'علاقة فاكهتين من نفس الفصيلة (الحمضيات / القرعيات).' },
+      { id: 19, category: 'analogy', text: 'ثمرة (فاكهة) : نضج', options: ['قمر : بدر', 'إنسان : هرم', 'غصن : اعتدال', 'درجة : نجاح'], correctIndex: 0, hint: 'علاقة الوصول إلى مرحلة الاكتمال.' },
+      { id: 20, category: 'analogy', text: 'النملة : النشاط', options: ['المرأة : الحياء', 'الرجل : الفقر', 'السجاد : المجلس', 'الأسد : القوة'], correctIndex: 0, hint: 'علاقة اتصاف.' },
+      { id: 21, category: 'analogy', text: 'حسنة : سيئة', options: ['سخط : رضا', 'هداية : عذاب', 'خطيئة : ذنب', 'خير : إحسان'], correctIndex: 0, hint: 'علاقة تضاد.' },
+      { id: 22, category: 'analogy', text: 'تبختر : مشي', options: ['كلام : ترنم', 'نحيب : بكاء', 'همس : صوت', 'ركض : جري'], correctIndex: 1, hint: 'نوع من الشيء (التبختر نوع من المشي، والنحيب نوع من البكاء).' },
+      { id: 23, category: 'analogy', text: 'جرس : نائم', options: ['بوق : ماش', 'أسد : حيوان', 'قليل : كثير', 'سماء : سحاب'], correctIndex: 0, hint: 'علاقة أداة تنبيه ومُنبَّه.' },
+      { id: 24, category: 'analogy', text: 'حسن : حسناء', options: ['غلام : غليمة', 'حليم : حليمة', 'فقر : غناء', 'رجل : امرأة'], correctIndex: 1, hint: 'علاقة مذكر ومؤنث (صفة).' },
+      { id: 25, category: 'analogy', text: 'زهو : خيلاء', options: ['صفح : عفو', 'فرش : نافلة', 'عدل : قضاء', 'دهاء : إنسان'], correctIndex: 0, hint: 'علاقة ترادف.' },
+      { id: 26, category: 'analogy', text: 'جمهور : هيبة', options: ['ملاحظة : تحليل', 'مركز : نفوذ', 'أهداف : تحقيق', 'نجاح : اجتهاد'], correctIndex: 1, hint: 'الأول يورث أو يعطي الثاني.' },
+      { id: 27, category: 'analogy', text: 'بئر : ماء', options: ['منجم : ذهب', 'حبر : قلم', 'نهر : سمك', 'بحر : سفينة'], correctIndex: 0, hint: 'علاقة المكان وما يُستخرج منه من جوف الأرض.' },
+      { id: 28, category: 'analogy', text: 'خلق : صبر (خلق : كرم)', options: ['عبادة : صلاة', 'تكريم : احترام', 'زاجر : ناشب', 'حلم : أناة'], correctIndex: 0, hint: 'فئة ومثال عليها (الصبر من الأخلاق، والصلاة من العبادات).' },
+      { id: 29, category: 'analogy', text: 'نار : ماء', options: ['تراب : وحل', 'حر : قر', 'نمر : قط', 'ليل : سهر'], correctIndex: 1, hint: 'علاقة تضاد (القر هو البرد).' },
+      { id: 30, category: 'analogy', text: 'هواء : طيران', options: ['وقود : سيارة', 'مشي : رجل', 'قلم : غطاء', 'إسطبل : خيل'], correctIndex: 0, hint: 'علاقة احتياج (الطيران يحتاج لهواء، والسيارة تحتاج لوقود).' },
+
+      // ثانياً: إكمال الجمل (31-46)
+      { id: 31, category: 'completion', text: 'اللؤم هو ........ الندى والنطق بـ ........', options: ['قلة - الخنا', 'حب - الشر', 'أخذ - اللسان', 'قلة - المعروف'], correctIndex: 0, hint: 'الخنا هو الفُحش في الكلام، والندى هو الكرم.' },
+      { id: 32, category: 'completion', text: 'اهتم الإسلام بالنظافة، وما أعظم أن تكون ........ لذاتها قبل أن تكون ........ لمنع الأمراض.', options: ['عاجلة - واجبة', 'شرطاً - دافعاً', 'سلوكاً - خلقاً', 'غاية - وسيلة'], correctIndex: 3, hint: 'المقصود أن تكون النظافة هدفاً (غاية) بذاتها قبل أن تكون مجرد أداة (وسيلة).' },
+      { id: 33, category: 'completion', text: 'حسن تربية الفرد وأخلاقه ........ البيئة التي نشأ فيها، وتبرز دور ........ في التنشئة.', options: ['تعكس - الأسرة', 'تخفي - المدرسة', 'تظهر - الشارع', 'تشوه - المجتمع'], correctIndex: 0 },
+      { id: 34, category: 'completion', text: 'من قال فيك ........ وهو لا يعلمه، يوشك أن يقول فيك ........', options: ['خير - شر', 'حق - باطل', 'صدق - كذب', 'خير - معروف'], correctIndex: 0 },
+      { id: 35, category: 'completion', text: 'صاحب من إذا وعد ........ وإذا اؤتمن ........', options: ['وفى - أدى', 'أتم - اهتم', 'خلف - خان', 'صدق - أهمل'], correctIndex: 0 },
+      { id: 36, category: 'completion', text: 'الأجانب لا ........ المأكولات الشرقية في بداية الأمر لكن سرعان ما ........ أكثر من أهل البلد.', options: ['يطهون - يطلبونها', 'يحبون - يطهونها', 'يستسيغون - يستطيبونها', 'يحبون - يجربونها'], correctIndex: 2 },
+      { id: 37, category: 'completion', text: 'يقود التعصب للرأي إلى إغلاق منافذ ........، وتسهيل سبل الفرقة، وإذكاء ........ بين أبناء المجتمع.', options: ['الشر - الخير', 'الهوى - العصبية', 'الحوار - الفتنة', 'الجدل - التسامح'], correctIndex: 2 },
+      { id: 38, category: 'completion', text: 'من ........ الدنيا أنها ........ من لا يستحق.', options: ['سفالة - تحب', 'حقارة - تعطي', 'بشاعة - تكره', 'عدالة - تمنع'], correctIndex: 1 },
+      { id: 39, category: 'completion', text: 'لا ........ إلا من شعر بنقص ولا ........ إلا من شعر بهوان في نفسه.', options: ['يسخر - يتشاءم', 'يتكبر - يتطاول', 'يحزن - يسخر', 'يضعف - ييأس'], correctIndex: 1 },
+      { id: 40, category: 'completion', text: 'الماء ........ لا يطيب به ........', options: ['الكدر - العيش', 'القراح - الهناء', 'النقي - الصفاء', 'الصافي - الطعم'], correctIndex: 0, hint: 'الماء الكدر هو الماء العَكِر غير الصافي.' },
+      { id: 41, category: 'completion', text: 'الحكيم يظن أنه ........ الناس حكمة.', options: ['أقل', 'أكثر', 'أعظم', 'أفضل'], correctIndex: 0, hint: 'من تواضع الحكيم أنه لا يرى نفسه أعلم من غيره.' },
+      { id: 42, category: 'completion', text: 'كشف علماء ........ أن الحد من ساعات مشاهدة برامج التلفاز للأطفال يقلل من احتمال إصابتهم بـ ........', options: ['الصيدلة - الأنيميا', 'التغذية - الإدمان', 'الصحة - السمنة', 'الصحة - الإدمان'], correctIndex: 2 },
+      { id: 43, category: 'completion', text: 'البدانة ........ صحية وتتحول إلى ........ عند الأطفال.', options: ['أزمة - قلق', 'آفة - نقمة', 'هموم - عدوى', 'مشكلة - مرض'], correctIndex: 1 },
+      { id: 44, category: 'completion', text: 'قال حكيم: من عرف سرك ........', options: ['ساعدك', 'فضحك', 'خدعك', 'أسرك'], correctIndex: 3, hint: 'أي صار له عليك سلطان كالأسر.' },
+      { id: 45, category: 'completion', text: 'لكل شيء رأس ورأس المعروف ........', options: ['إمساكه', 'تأخيره', 'تعجيله', 'تركه'], correctIndex: 2 },
+      { id: 46, category: 'completion', text: 'يجب أن نأخذ الأمور بـ ........ وهدوء ومرح ويجب أن نبتعد عن الأمور الـ ........', options: ['حيطة - مزعجة', 'تفاؤل - سلبية', 'تضاؤل - سياسية', 'فرح - سياسة'], correctIndex: 1 },
+
+      // ثالثاً: الخطأ السياقي (47-54)
+      { id: 47, category: 'contextual', text: 'إذا (عرف) الإنسان إلى أين (يتجه) تأخذه (خطواته) حيثما يكره.', options: ['عرف', 'خطواته', 'يتجه', 'يكره'], correctIndex: 0, hint: 'الصحيح: إذا (جهل) الإنسان إلى أين يتجه تأخذه خطواته حيثما يكره.' },
+      { id: 48, category: 'contextual', text: 'من (الأدب) أن (تجيب) من لا يسألك، وأن تنصت لمن لا ينصت لك.', options: ['الأدب', 'تجيب', 'تنصت', 'يسألك'], correctIndex: 0, hint: 'الصحيح: (ليس) من الأدب أن تجيب من لا يسألك.' },
+      { id: 49, category: 'contextual', text: 'بمجرد أن (تصيب)، يتعاظم خطؤك في أعين الناس، وينسون كل ما قدمته لهم.', options: ['تصيب', 'خطؤك', 'أعين', 'قدمته'], correctIndex: 0, hint: 'الصحيح: بمجرد أن (تخطئ).' },
+      { id: 50, category: 'contextual', text: 'قيل لحكيم: أي (الكنوز) خير؟ قال: الصاحب الصالح والأخ الصالح فإن (أوهن) إخواني من (كثرت) أيادي عنده.', options: ['الكنوز', 'كثرت', 'أوهن', 'أيادي'], correctIndex: 2, hint: 'الصحيح: فإن (أفضل / أكرم) إخواني من كثرت أيادي عنده.' },
+      { id: 51, category: 'contextual', text: 'أفعال بلا أقوال (أسوأ) من أقوال بلا أفعال.', options: ['أفعال', 'أقوال', 'أسوأ', 'بلا'], correctIndex: 2, hint: 'الصحيح: أفعال بلا أقوال (أفضل) من أقوال بلا أفعال.' },
+      { id: 52, category: 'contextual', text: 'تتوقع ماليزيا بحلول عام (2020) أنها ستصبح من أول (خمس) دول في اقتصاد العالم وذلك بسبب المعاملات (البيولوجية) الحلال والمصارف الإسلامية.', options: ['2020', 'خمس', 'البيولوجية', 'المصارف'], correctIndex: 2, hint: 'الصحيح: المعاملات (المصرفية / التجارية) وليست البيولوجية.' },
+      { id: 53, category: 'contextual', text: 'الطالب (المهمل) يذاكر دون (تسويف) ويضع (مبررات) ليقنع نفسه أنه غير (مقصر).', options: ['المهمل', 'تسويف', 'مبررات', 'مقصر'], correctIndex: 1, hint: 'الصحيح: الطالب المهمل لا يذاكر، بل يماطل ويسوّف (بـ تسويف).' },
+      { id: 54, category: 'contextual', text: 'من مهارات (القيادة) السيطرة على (مشكلات) العمل و(تعقيدها) وحسم (الخلافات) والترجيح بين الآراء.', options: ['القيادة', 'مشكلات', 'تعقيدها', 'الخلافات'], correctIndex: 2, hint: 'الصحيح: و(حلّها) أو (تبسيطها) بدلاً من تعقيدها.' },
+
+      // رابعاً: استيعاب المقروء (55-72)
+      { id: 55, category: 'reading', passageId: 1, text: 'العنوان المناسب للنص:', options: ['وصف الأديب', 'بائع الورد الفقير', 'مأساة الفقراء'], correctIndex: 1 },
+      { id: 56, category: 'reading', passageId: 2, text: 'وردت كلمة "جمال" في النص أربع مرات، فأي الآتي صحيح فيما يتعلق بمعناها في كل مرة؟', options: ['الأولى والثانية جمال معنوي', 'الثالثة والرابعة جمال حسي', 'الثانية والرابعة جمال معنوي', 'الثانية والثالثة جمال حسي'], correctIndex: 2 },
+      { id: 57, category: 'reading', passageId: 3, text: 'نسبة الراغبين في أداء الحج:', options: ['1 / 1000', '10 / 1000', '15 / 100', '5 / 100'], correctIndex: 1, hint: 'عُشر المليار (10%)؛ أي 10 من كل 1000.' },
+      { id: 58, category: 'reading', passageId: 4, text: 'نفهم من الفقرة أن (الكورتيزون) من:', options: ['الأنسجة', 'الخلايا', 'البروتينات', 'الهرمونات'], correctIndex: 3 },
+      { id: 59, category: 'reading', passageId: 5, text: 'من النص يتبين أن عدد غير المصابين بالشخير:', options: ['أغلب الناس', 'قليل من الناس', 'جل الناس', 'كثير من الناس'], correctIndex: 1 },
+      { id: 60, category: 'reading', passageId: 5, text: 'تقسيم أنواع الشخير يكون على حسب:', options: ['الصوت', 'التأثير', 'الإنسان', 'الوسادة'], correctIndex: 0 },
+      { id: 61, category: 'reading', passageId: 5, text: 'كلمة "فمنه" تفيد:', options: ['التمثيل', 'التفسير', 'التعليل'], correctIndex: 0 },
+      { id: 62, category: 'reading', passageId: 6, text: 'ما الغرض من الاستفهام في (فهل نحن في مأمن من أن يعيد التاريخ نفسه...)؟', options: ['الحث على الإجابة', 'التأكيد على خطورة الأمر', 'الاستنكار من عدم الوعي بحجم المشكلة'], correctIndex: 1 },
+      { id: 63, category: 'reading', passageId: 7, text: 'ما المقصود بـ (الدورات الزراعية)؟', options: ['عدد مرات الزراعة في السنة', 'الحصاد بشكل منتظم', 'تعاقب الفصول', 'كثرة الإنتاج'], correctIndex: 0 },
+      { id: 64, category: 'reading', passageId: 7, text: 'عبارة (واستغلال الأراضي بقدر ما يمكن) تدل على:', options: ['التربة الخصبة', 'توفر الأيدي العاملة', 'الدول الفقيرة'], correctIndex: 1 },
+      { id: 65, category: 'reading', passageId: 8, text: 'تعد عبارة "كونها تزيد مستويات السيروتونين في المخ" لما قبلها:', options: ['اختصاراً', 'جمالاً', 'طلباً', 'سبباً'], correctIndex: 3 },
+      { id: 66, category: 'reading', passageId: 8, text: 'العلاقة بين (ممارسة الرياضة) و(صحة الدماغ) علاقة:', options: ['طردية', 'عكسية', 'وقتية', 'عرضية'], correctIndex: 0 },
+      { id: 67, category: 'reading', passageId: 9, text: 'العلاقة بين أنواع الحجامة:', options: ['متوافقان في الغرض والفائدة والطريقة', 'مختلفان في الغرض والفائدة والطريقة', 'متوافقان في الغرض والفائدة دون الطريقة', 'مختلفان في الغرض والفائدة دون الطريقة'], correctIndex: 2 },
+      { id: 68, category: 'reading', passageId: 10, text: 'أنسب عنوان للنص:', options: ['هل تضحك بسهولة؟', 'هل تبتسم بسهولة؟', 'هل تحزن بسهولة؟'], correctIndex: 1 },
+      { id: 69, category: 'reading', passageId: 11, text: 'العنبر الخام يستخدم في علاج:', options: ['العضلات', 'العظام'], correctIndex: 1 },
+      { id: 70, category: 'reading', passageId: 11, text: 'عند دمج العنبر فإنه يعالج:', options: ['الأمراض الباطنية', 'الأمراض الظاهرية'], correctIndex: 0 },
+      { id: 71, category: 'reading', passageId: 11, text: 'الغرض من جملة (من أصل نباتي):', options: ['التخصيص', 'التقسيم', 'تعميم'], correctIndex: 0 },
+      { id: 72, category: 'reading', passageId: 11, text: 'الضمير في (مزجه) يعود على:', options: ['العنبر', 'صمغ'], correctIndex: 0 },
+      { id: 73, category: 'reading', passageId: 12, text: 'وردت عبارة (فتجري مجرى الأمثال) في الفقرة (1) ويقصد بها ......', options: ['استعمالها ينتشر بين الناس لكثرة وقوعها', 'يصدقها الناس دون البحث عن أصلها', 'يتجاهلها الناس على الألسنة', 'يتناساها الناس'], correctIndex: 0, hint: 'يقصد بقوله "فتجري مجرى الأمثال" أي يتناقلها الناس على الألسنة لما يرونه منها ويتخذونها حكمة لكثرة تداولها ووقوعها.' },
+      { id: 74, category: 'reading', passageId: 13, text: 'معنى كلمة (ينسف) الواردة في النص:', options: ['يلغي', 'يعطل', 'يبعد', 'يدمّر'], correctIndex: 3, hint: 'في سياق الجملة "فهذا درب ينسف العطاءات ويقتل الطموحات"، كلمة (ينسف) تعني يدمّر تماماً.' },
+      { id: 75, category: 'reading', passageId: 13, text: '(فهذا درب ينسف العطاءات) معنى (ينسف):', options: ['يمدد', 'يقوّض', 'ينشر', 'يزيد'], correctIndex: 1, hint: 'يقوّض تعني يهدم ويزيل الأساس، وهو المعنى الأدق لكلمة (ينسف) في هذا السياق.' },
+    ];
+
+    const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const CATEGORY_MAP = {
+      analogy: 'التناظر اللفظي',
+      completion: 'إكمال الجمل',
+      contextual: 'الخطأ السياقي',
+      reading: 'استيعاب المقروء'
+    };
+
+    // حالة التطبيق
+    let currentCategory = 'all';
+    const userAnswers = {}; // { [questionId]: optionIndex }
+
+    // مراجع عناصر DOM
+    const tabsContainer = document.getElementById('tabs-container');
+    const questionsContainer = document.getElementById('questions-container');
+    const answeredCountEl = document.getElementById('answered-count');
+    const totalCountEl = document.getElementById('total-count');
+    const correctCountEl = document.getElementById('correct-count');
+    const progressBarEl = document.getElementById('progress-bar');
+    const resultsSection = document.getElementById('results-section');
+    const showResultsBtn = document.getElementById('show-results-btn');
+    const resetQuizBtn = document.getElementById('reset-quiz-btn');
+    const resetModal = document.getElementById('reset-modal');
+    const confirmResetBtn = document.getElementById('confirm-reset-btn');
+    const cancelResetBtn = document.getElementById('cancel-reset-btn');
+
+    // تحديث الإحصائيات وشريط التقدم
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      let correctCount = 0;
+
+      for (const qId of answeredKeys) {
+        const q = QUESTIONS.find(item => item.id === Number(qId));
+        if (q && userAnswers[qId] === q.correctIndex) {
+          correctCount++;
+        }
       }
 
-      var state = {
-        activeFilter: 'الكل',
-        userAnswers: {}
-      };
+      answeredCountEl.textContent = answeredCount;
+      totalCountEl.textContent = QUESTIONS.length;
+      correctCountEl.textContent = correctCount;
 
-      var questionsContainer = document.getElementById('questions-container');
-      var filterNav = document.getElementById('filter-nav');
-      var currentFilterLabel = document.getElementById('current-filter-label');
-      var statAnswered = document.getElementById('stat-answered');
-      var statCorrect = document.getElementById('stat-correct');
-      var statWrong = document.getElementById('stat-wrong');
-      var statAccuracy = document.getElementById('stat-accuracy');
-      var progressBar = document.getElementById('progress-bar');
-      var summaryModal = document.getElementById('summary-modal');
+      const percent = Math.round((answeredCount / QUESTIONS.length) * 100);
+      progressBarEl.style.width = `${percent}%`;
+    }
 
-      function updateStats() {
-        var total = QUESTIONS.length;
-        var answered = 0;
-        var correct = 0;
-        var wrong = 0;
+    // رسم التبويبات
+    function renderTabs() {
+      tabsContainer.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const isActive = cat.id === currentCategory;
+        const count = cat.id === 'all'
+          ? QUESTIONS.length
+          : QUESTIONS.filter(q => q.category === cat.id).length;
 
-        for (var i = 0; i < QUESTIONS.length; i++) {
-          var q = QUESTIONS[i];
-          if (Object.prototype.hasOwnProperty.call(state.userAnswers, q.id)) {
-            answered++;
-            if (state.userAnswers[q.id] === q.correctIndex) {
-              correct++;
-            } else {
-              wrong++;
-            }
-          }
-        }
-
-        var accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-        var progressPct = total > 0 ? Math.round((answered / total) * 100) : 0;
-
-        statAnswered.textContent = answered + ' / ' + total;
-        statCorrect.textContent = String(correct);
-        statWrong.textContent = String(wrong);
-        statAccuracy.textContent = accuracy + '%';
-        progressBar.style.width = progressPct + '%';
-      }
-
-      function getFilteredQuestions() {
-        if (state.activeFilter === 'الكل') {
-          return QUESTIONS;
-        }
-        return QUESTIONS.filter(function (q) {
-          return q.section === state.activeFilter;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border flex items-center gap-2 ${
+          isActive
+            ? 'bg-navy-800 text-white border-navy-800 shadow-sm'
+            : 'bg-white text-navy-800 border-cream-200 hover:bg-cream-100'
+        }`;
+        btn.innerHTML = `
+          <span>${cat.label}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs ${
+            isActive ? 'bg-gold-500/25 text-gold-400' : 'bg-cream-100 text-navy-700/70'
+          }">${count}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentCategory = cat.id;
+          renderTabs();
+          renderQuestions();
         });
-      }
+        tabsContainer.appendChild(btn);
+      });
+    }
 
-      function updateFilterButtons() {
-        var btns = filterNav.querySelectorAll('.filter-btn');
-        for (var i = 0; i < btns.length; i++) {
-          var btn = btns[i];
-          var fName = btn.getAttribute('data-filter');
-          if (fName === state.activeFilter) {
-            btn.className =
-              'filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-sm transition cursor-pointer';
-          } else {
-            btn.className =
-              'filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/70 transition cursor-pointer';
-          }
-        }
+    // إنشاء بطاقة سؤال واحدة
+    function createQuestionCard(q) {
+      const card = document.createElement('article');
+      card.id = `question-card-${q.id}`;
+      card.className = 'bg-white rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-sm transition-shadow hover:shadow-md animate-fade-in';
 
-        var count = getFilteredQuestions().length;
-        currentFilterLabel.textContent = state.activeFilter + ' (' + count + ' سؤالاً)';
-      }
+      const selectedIdx = userAnswers[q.id];
+      const isAnswered = selectedIdx !== undefined;
 
-      function createQuestionCard(q) {
-        var isAnswered = Object.prototype.hasOwnProperty.call(state.userAnswers, q.id);
-        var chosenIdx = isAnswered ? state.userAnswers[q.id] : -1;
-        var isCorrect = isAnswered && chosenIdx === q.correctIndex;
+      // رأس البطاقة
+      const headerHtml = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-navy-800 text-gold-400 text-sm font-extrabold">
+              ${q.id}
+            </span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cream-100 text-navy-700 border border-cream-200">
+              ${CATEGORY_MAP[q.category]}
+            </span>
+          </div>
+          ${isAnswered ? (
+            selectedIdx === q.correctIndex
+              ? '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">إجابة صحيحة ✓</span>'
+              : '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">إجابة خاطئة ✗</span>'
+          ) : ''}
+        </div>
+      `;
 
-        var card = document.createElement('article');
-        card.id = 'q-card-' + q.id;
-        card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-md';
+      // نص السؤال
+      const questionTextHtml = `
+        <h3 class="text-base sm:text-lg font-bold text-navy-900 leading-relaxed mb-4">
+          ${q.text}
+        </h3>
+      `;
 
-        // رأس البطاقة
-        var header = document.createElement('div');
-        header.className = 'flex flex-wrap items-center justify-between gap-2 mb-3.5';
+      // حاوية الخيارات
+      const optionsGrid = document.createElement('div');
+      optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
 
-        var leftGroup = document.createElement('div');
-        leftGroup.className = 'flex items-center gap-2 flex-wrap';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
 
-        var numBadge = document.createElement('span');
-        numBadge.className =
-          'px-2.5 py-1 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-extrabold';
-        numBadge.textContent = 'سؤال ' + q.id;
+        let btnClasses = 'w-full text-right px-4 py-3 rounded-xl border-2 font-medium text-sm sm:text-base transition-all flex items-center gap-3 ';
+        let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ';
 
-        var secBadge = document.createElement('span');
-        secBadge.className =
-          'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold';
-        secBadge.textContent = q.section;
-
-        leftGroup.appendChild(numBadge);
-        leftGroup.appendChild(secBadge);
-        header.appendChild(leftGroup);
-
-        if (isAnswered) {
-          var statusPill = document.createElement('span');
-          if (isCorrect) {
-            statusPill.className =
-              'px-2.5 py-1 rounded-lg bg-emerald-950/90 text-emerald-400 border border-emerald-700/70 text-xs font-extrabold';
-            statusPill.textContent = 'صحيحة ✓';
-          } else {
-            statusPill.className =
-              'px-2.5 py-1 rounded-lg bg-rose-950/90 text-rose-400 border border-rose-700/70 text-xs font-extrabold';
-            statusPill.textContent = 'خاطئة ✗';
-          }
-          header.appendChild(statusPill);
-        }
-
-        card.appendChild(header);
-
-        // القطعة النصية (إن وجدت)
-        if (q.passage) {
-          var passageBox = document.createElement('div');
-          passageBox.className =
-            'passage-card rounded-xl p-3.5 sm:p-4 mb-4 text-sm sm:text-base text-slate-300 leading-relaxed';
-
-          var pLabel = document.createElement('div');
-          pLabel.className = 'text-xs font-extrabold text-blue-400 mb-1.5';
-          pLabel.textContent = 'النص:';
-          passageBox.appendChild(pLabel);
-
-          var pText = document.createElement('p');
-          pText.textContent = q.passage;
-          passageBox.appendChild(pText);
-
-          card.appendChild(passageBox);
-        }
-
-        // نص السؤال
-        var qTitle = document.createElement('h2');
-        qTitle.className = 'text-base sm:text-lg font-extrabold text-white leading-relaxed';
-        qTitle.textContent = q.question;
-        card.appendChild(qTitle);
-
-        // الخيارات الأربعة
-        var optionsWrap = document.createElement('div');
-        optionsWrap.className = 'mt-4 space-y-2.5';
-
-        for (var idx = 0; idx < q.options.length; idx++) {
-          var optText = q.options[idx];
-          var isRightOpt = idx === q.correctIndex;
-          var isSelectedOpt = idx === chosenIdx;
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('data-qid', String(q.id));
-          btn.setAttribute('data-opt-idx', String(idx));
-
-          var btnClasses =
-            'option-btn w-full text-right flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border text-sm sm:text-base font-bold ';
-          var iconText = '';
-
-          if (!isAnswered) {
-            btnClasses +=
-              'bg-slate-800/70 border-slate-700/90 text-slate-100 hover:bg-slate-800 hover:border-blue-500 cursor-pointer';
-          } else {
-            btn.disabled = true;
-            btnClasses += 'cursor-default ';
-            if (isRightOpt) {
-              btnClasses +=
-                'bg-emerald-950/60 border-emerald-500 text-emerald-100 ring-1 ring-emerald-500/70';
-              iconText = '✓';
-            } else if (isSelectedOpt && !isRightOpt) {
-              btnClasses +=
-                'bg-rose-950/60 border-rose-500 text-rose-100 ring-1 ring-rose-500/70';
-              iconText = '✗';
-            } else {
-              btnClasses += 'bg-slate-900/60 border-slate-800 text-slate-500 opacity-70';
-            }
-          }
-
-          btn.className = btnClasses;
-
-          var labelSpan = document.createElement('span');
-          labelSpan.className = 'leading-snug';
-          labelSpan.textContent = optText;
-          btn.appendChild(labelSpan);
-
-          if (iconText) {
-            var markSpan = document.createElement('span');
-            markSpan.className =
-              'w-7 h-7 rounded-lg flex items-center justify-center text-sm font-extrabold shrink-0 ' +
-              (isRightOpt ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white');
-            markSpan.textContent = iconText;
-            btn.appendChild(markSpan);
-          }
-
-          optionsWrap.appendChild(btn);
-        }
-
-        card.appendChild(optionsWrap);
-
-        // الشرح الفوري والمقولة الأصلية
-        if (isAnswered) {
-          var expBox = document.createElement('div');
-          expBox.className =
-            'animate-reveal mt-4 p-4 rounded-xl border ' +
-            (isCorrect
-              ? 'bg-emerald-950/35 border-emerald-800/70 text-emerald-200'
-              : 'bg-rose-950/35 border-rose-800/70 text-rose-200');
-
-          var statusTitle = document.createElement('div');
-          statusTitle.className = 'text-xs sm:text-sm font-extrabold mb-1.5';
-          statusTitle.textContent = isCorrect
-            ? '✓ إجابة صحيحة!'
-            : '✗ إجابة خاطئة — الإجابة الصحيحة هي: ' + q.options[q.correctIndex];
-          expBox.appendChild(statusTitle);
-
-          if (q.explanation) {
-            var expPara = document.createElement('p');
-            expPara.className =
-              'text-xs sm:text-sm text-slate-300 leading-relaxed pt-2 border-t border-white/10';
-            expPara.innerHTML =
-              '<span class="font-extrabold text-white">الشرح: </span>' + q.explanation;
-            expBox.appendChild(expPara);
-          }
-
-          card.appendChild(expBox);
-        }
-
-        return card;
-      }
-
-      function renderAllQuestions() {
-        var list = getFilteredQuestions();
-        questionsContainer.innerHTML = '';
-        var frag = document.createDocumentFragment();
-        for (var i = 0; i < list.length; i++) {
-          frag.appendChild(createQuestionCard(list[i]));
-        }
-        questionsContainer.appendChild(frag);
-      }
-
-      function updateSingleCard(qId) {
-        var existing = document.getElementById('q-card-' + qId);
-        if (!existing) return;
-
-        var targetQ = null;
-        for (var i = 0; i < QUESTIONS.length; i++) {
-          if (QUESTIONS[i].id === qId) {
-            targetQ = QUESTIONS[i];
-            break;
-          }
-        }
-        if (!targetQ) return;
-
-        existing.replaceWith(createQuestionCard(targetQ));
-      }
-
-      function openSummaryModal() {
-        var total = QUESTIONS.length;
-        var correct = 0;
-        var wrong = 0;
-
-        for (var i = 0; i < QUESTIONS.length; i++) {
-          var q = QUESTIONS[i];
-          if (Object.prototype.hasOwnProperty.call(state.userAnswers, q.id)) {
-            if (state.userAnswers[q.id] === q.correctIndex) {
-              correct++;
-            } else {
-              wrong++;
-            }
-          }
-        }
-
-        var answered = correct + wrong;
-        var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-
-        document.getElementById('modal-score').textContent = correct + ' / ' + total;
-        document.getElementById('modal-percent').textContent = pct + '%';
-        document.getElementById('modal-correct').textContent = String(correct);
-        document.getElementById('modal-wrong').textContent = String(wrong);
-
-        var feedbackEl = document.getElementById('modal-feedback');
-        if (answered === 0) {
-          feedbackEl.textContent =
-            'لم تقم بالإجابة على أي سؤال حتى الآن. ابدأ بحل الأسئلة وستظهر لك نتيجتك المفصلة هنا.';
-        } else if (pct >= 90) {
-          feedbackEl.textContent =
-            'مستوى ممتاز (' + pct + '%)! إتقان عالٍ جداً للأقسام اللفظية الأكثر تكراراً.';
-        } else if (pct >= 75) {
-          feedbackEl.textContent =
-            'مستوى جيد جداً (' + pct + '%)! أداء قوي، راجع الأسئلة الخاطئة لرفع درجتك إلى الكمال.';
-        } else if (pct >= 50) {
-          feedbackEl.textContent =
-            'مستوى متوسط (' + pct + '%) — يُنصح بمراجعة المقولات والملاحظات وإعادة المحاولة.';
+        if (!isAnswered) {
+          btnClasses += 'bg-cream-50/60 border-cream-200 text-navy-900 hover:border-gold-400 hover:bg-cream-100 cursor-pointer';
+          badgeClasses += 'bg-white border border-cream-200 text-navy-800';
         } else {
-          feedbackEl.textContent =
-            'النتيجة الحالية (' + pct + '%) — تم إكمال ' + answered + ' من أصل ' + total + ' سؤالاً. واصل التدريب والمراجعة.';
-        }
-
-        var sections = ['التناظر اللفظي', 'إكمال الجمل', 'الخطأ السياقي', 'استيعاب المقروء'];
-        var sectionsWrap = document.getElementById('modal-sections');
-        sectionsWrap.innerHTML = '';
-
-        for (var s = 0; s < sections.length; s++) {
-          var secName = sections[s];
-          var secQuestions = QUESTIONS.filter(function (item) {
-            return item.section === secName;
-          });
-          var secTotal = secQuestions.length;
-          var secCorrect = 0;
-          var secAnswered = 0;
-
-          for (var j = 0; j < secQuestions.length; j++) {
-            var sq = secQuestions[j];
-            if (Object.prototype.hasOwnProperty.call(state.userAnswers, sq.id)) {
-              secAnswered++;
-              if (state.userAnswers[sq.id] === sq.correctIndex) {
-                secCorrect++;
-              }
-            }
+          btn.disabled = true;
+          if (idx === q.correctIndex) {
+            btnClasses += 'bg-emerald-50 border-emerald-500 text-emerald-900 cursor-default';
+            badgeClasses += 'bg-emerald-500 text-white';
+          } else if (idx === selectedIdx && selectedIdx !== q.correctIndex) {
+            btnClasses += 'bg-rose-50 border-rose-500 text-rose-900 cursor-default';
+            badgeClasses += 'bg-rose-500 text-white';
+          } else {
+            btnClasses += 'bg-cream-50/40 border-cream-200/70 text-navy-700/50 cursor-default';
+            badgeClasses += 'bg-cream-100 text-navy-700/50';
           }
-
-          var secPct = secTotal > 0 ? Math.round((secCorrect / secTotal) * 100) : 0;
-
-          var row = document.createElement('div');
-          row.className = 'p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/80';
-
-          var topRow = document.createElement('div');
-          topRow.className = 'flex items-center justify-between text-xs sm:text-sm font-bold mb-2';
-
-          var nameSpan = document.createElement('span');
-          nameSpan.className = 'text-slate-200';
-          nameSpan.textContent = secName;
-
-          var scoreSpan = document.createElement('span');
-          scoreSpan.className = 'text-blue-400';
-          scoreSpan.textContent = secCorrect + ' / ' + secTotal + ' (' + secPct + '%) • مجاب: ' + secAnswered;
-
-          topRow.appendChild(nameSpan);
-          topRow.appendChild(scoreSpan);
-
-          var track = document.createElement('div');
-          track.className = 'w-full h-2 bg-slate-900 rounded-full overflow-hidden';
-
-          var fill = document.createElement('div');
-          fill.className = 'h-full bg-blue-500 rounded-full transition-all duration-300';
-          fill.style.width = secPct + '%';
-
-          track.appendChild(fill);
-          row.appendChild(topRow);
-          row.appendChild(track);
-          sectionsWrap.appendChild(row);
         }
 
-        summaryModal.classList.remove('hidden');
-      }
+        btn.className = btnClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${ARABIC_LETTERS[idx]}</span>
+          <span class="flex-1">${opt}</span>
+          ${isAnswered && idx === q.correctIndex ? '<span class="text-emerald-600 font-bold text-lg">✓</span>' : ''}
+          ${isAnswered && idx === selectedIdx && idx !== q.correctIndex ? '<span class="text-rose-600 font-bold text-lg">✗</span>' : ''}
+        `;
 
-      function closeSummaryModal() {
-        summaryModal.classList.add('hidden');
-      }
-
-      function resetQuiz() {
-        state.userAnswers = {};
-        updateStats();
-        renderAllQuestions();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      questionsContainer.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-qid]');
-        if (!btn || btn.disabled) return;
-
-        var qId = Number(btn.getAttribute('data-qid'));
-        var optIdx = Number(btn.getAttribute('data-opt-idx'));
-
-        if (Object.prototype.hasOwnProperty.call(state.userAnswers, qId)) {
-          return;
+        if (!isAnswered) {
+          btn.addEventListener('click', () => handleAnswer(q.id, idx));
         }
 
-        state.userAnswers[qId] = optIdx;
-        updateSingleCard(qId);
-        updateStats();
+        optionsGrid.appendChild(btn);
       });
 
-      filterNav.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-filter]');
-        if (!btn) return;
+      card.innerHTML = headerHtml + questionTextHtml;
+      card.appendChild(optionsGrid);
 
-        state.activeFilter = btn.getAttribute('data-filter');
-        updateFilterButtons();
-        renderAllQuestions();
-      });
+      // عرض التلميح / الشرح عند الإجابة
+      if (isAnswered && q.hint) {
+        const hintDiv = document.createElement('div');
+        hintDiv.className = 'mt-4 p-3.5 rounded-xl bg-cream-100/90 border border-gold-400/40 text-sm text-navy-800 flex items-start gap-2.5 animate-fade-in';
+        hintDiv.innerHTML = `
+          <span class="text-gold-600 shrink-0 mt-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <div><strong class="text-navy-900">توضيح:</strong> ${q.hint}</div>
+        `;
+        card.appendChild(hintDiv);
+      }
 
-      document.getElementById('btn-open-summary').addEventListener('click', openSummaryModal);
-      document.getElementById('btn-bottom-summary').addEventListener('click', openSummaryModal);
-      document.getElementById('btn-close-modal').addEventListener('click', closeSummaryModal);
-      document.getElementById('btn-modal-continue').addEventListener('click', closeSummaryModal);
+      return card;
+    }
 
-      document.getElementById('btn-reset-quiz').addEventListener('click', resetQuiz);
-      document.getElementById('btn-bottom-reset').addEventListener('click', resetQuiz);
-      document.getElementById('btn-modal-reset').addEventListener('click', function () {
-        closeSummaryModal();
-        resetQuiz();
-      });
+    // معالجة اختيار الإجابة (تصحيح فوري)
+    function handleAnswer(questionId, optionIndex) {
+      if (userAnswers[questionId] !== undefined) return;
+      userAnswers[questionId] = optionIndex;
 
-      summaryModal.addEventListener('click', function (e) {
-        if (e.target === summaryModal) {
-          closeSummaryModal();
-        }
-      });
+      const q = QUESTIONS.find(item => item.id === questionId);
+      const oldCard = document.getElementById(`question-card-${questionId}`);
+      if (oldCard && q) {
+        const newCard = createQuestionCard(q);
+        oldCard.replaceWith(newCard);
+      }
 
-      updateFilterButtons();
       updateStats();
-      renderAllQuestions();
-    })();
+
+      // إذا كان قسم النتائج ظاهراً، نحدّثه تلقائياً
+      if (!resultsSection.classList.contains('hidden')) {
+        renderResults();
+      }
+    }
+
+    // رسم قائمة الأسئلة مع تجميع نصوص استيعاب المقروء فوق أسئلتها
+    function renderQuestions() {
+      questionsContainer.innerHTML = '';
+      const filtered = currentCategory === 'all'
+        ? QUESTIONS
+        : QUESTIONS.filter(q => q.category === currentCategory);
+
+      let lastPassageId = null;
+
+      filtered.forEach(q => {
+        if (q.category === 'reading' && q.passageId && q.passageId !== lastPassageId) {
+          lastPassageId = q.passageId;
+          const passage = PASSAGES[q.passageId];
+          if (passage) {
+            const passageBox = document.createElement('div');
+            passageBox.className = 'bg-navy-800 text-cream-50 rounded-2xl p-5 sm:p-6 shadow-md border-r-4 border-gold-400 animate-fade-in mt-8 first:mt-0';
+            passageBox.innerHTML = `
+              <div class="flex items-center gap-2 mb-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                </svg>
+                <h2 class="text-base sm:text-lg font-extrabold text-gold-400">${passage.title}</h2>
+              </div>
+              <p class="text-sm sm:text-base leading-loose text-cream-100/95 font-normal">
+                ${passage.text}
+              </p>
+            `;
+            questionsContainer.appendChild(passageBox);
+          }
+        }
+
+        const card = createQuestionCard(q);
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    // عرض النتيجة النهائية ومراجعة الأخطاء
+    function renderResults() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(userAnswers);
+      const answered = answeredIds.length;
+      let correct = 0;
+      const mistakes = [];
+
+      QUESTIONS.forEach(q => {
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          if (ans === q.correctIndex) {
+            correct++;
+          } else {
+            mistakes.push({
+              question: q,
+              userOption: q.options[ans],
+              userLetter: ARABIC_LETTERS[ans],
+              correctOption: q.options[q.correctIndex],
+              correctLetter: ARABIC_LETTERS[q.correctIndex],
+            });
+          }
+        }
+      });
+
+      const percentage = Math.round((correct / total) * 100);
+      const unansweredCount = total - answered;
+
+      let feedbackMsg = 'أداء ممتاز جداً! واصل المراجعة لتحقيق الدرجة الكاملة.';
+      let badgeColor = 'text-emerald-700 bg-emerald-50 border-emerald-200';
+      if (percentage < 50) {
+        feedbackMsg = 'تحتاج إلى مزيد من المراجعة والتدريب. راجع أخطاءك بالأسفل وحاول مرة أخرى.';
+        badgeColor = 'text-rose-700 bg-rose-50 border-rose-200';
+      } else if (percentage < 80) {
+        feedbackMsg = 'مستوى جيد جداً! ركز على الأسئلة التي أخطأت فيها لتتحسن أكثر.';
+        badgeColor = 'text-amber-700 bg-amber-50 border-amber-200';
+      }
+
+      let mistakesHtml = '';
+      if (mistakes.length === 0) {
+        mistakesHtml = `
+          <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <p class="text-emerald-800 font-extrabold text-lg">رائع! لا توجد أخطاء مسجلة في إجاباتك حتى الآن.</p>
+            ${unansweredCount > 0 ? `<p class="text-sm text-emerald-700 mt-1">يتبقى لديك ${unansweredCount} سؤالاً لم تُجب عنها بعد.</p>` : ''}
+          </div>
+        `;
+      } else {
+        mistakesHtml = `
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-navy-900 flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              قائمة الأسئلة التي أخطأت فيها (${mistakes.length})
+            </h3>
+            ${mistakes.map(m => `
+              <div class="bg-white border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-navy-800 text-gold-400 text-xs font-extrabold">س ${m.question.id}</span>
+                  <span class="text-xs font-bold text-navy-700/70">${CATEGORY_MAP[m.question.category]}</span>
+                </div>
+                <p class="font-bold text-navy-900 text-sm sm:text-base mb-3">${m.question.text}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+                    <span class="font-bold">إجابتك:</span> ${m.userLetter}. ${m.userOption} ✗
+                  </div>
+                  <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                    <span class="font-bold">الإجابة الصحيحة:</span> ${m.correctLetter}. ${m.correctOption} ✓
+                  </div>
+                </div>
+                ${m.question.hint ? `<p class="mt-2.5 text-xs sm:text-sm text-navy-700/80 bg-cream-100 p-2.5 rounded-lg border border-cream-200"><strong>توضيح:</strong> ${m.question.hint}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      resultsSection.innerHTML = `
+        <div class="bg-white border border-cream-200 rounded-2xl p-6 sm:p-8 shadow-md">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="inline-block px-4 py-1 rounded-full text-xs font-bold border mb-3 ${badgeColor}">
+              ملخص الأداء والنتيجة النهائية
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">
+              ${percentage}%
+            </h2>
+            <p class="text-navy-700 font-medium text-sm sm:text-base mb-5">${feedbackMsg}</p>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-700">${correct}</div>
+                <div class="text-xs font-bold text-emerald-800">صحيحة</div>
+              </div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                <div class="text-xl sm:text-2xl font-extrabold text-rose-700">${mistakes.length}</div>
+                <div class="text-xs font-bold text-rose-800">خاطئة</div>
+              </div>
+              <div class="bg-cream-100 border border-cream-200 rounded-xl p-3">
+                <div class="text-xl sm:text-2xl font-extrabold text-navy-800">${unansweredCount}</div>
+                <div class="text-xs font-bold text-navy-700">غير مجابة</div>
+              </div>
+            </div>
+          </div>
+
+          ${mistakesHtml}
+        </div>
+      `;
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // إعادة الاختبار
+    function resetQuiz() {
+      for (const key of Object.keys(userAnswers)) {
+        delete userAnswers[key];
+      }
+      resultsSection.classList.add('hidden');
+      resultsSection.innerHTML = '';
+      updateStats();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ربط الأحداث
+    showResultsBtn.addEventListener('click', renderResults);
+    resetQuizBtn.addEventListener('click', () => resetModal.classList.remove('hidden'));
+    cancelResetBtn.addEventListener('click', () => resetModal.classList.add('hidden'));
+    confirmResetBtn.addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetQuiz();
+    });
+    // إغلاق النافذة عند الضغط خارجها
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) resetModal.classList.add('hidden');
+    });
+
+    // التشغيل الأولي
+    updateStats();
+    renderTabs();
+    renderQuestions();
   </script>
 </body>
 </html>
-``` 
+```
