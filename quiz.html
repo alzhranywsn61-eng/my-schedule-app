@@ -2,708 +2,925 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار القدرات اللفظي - الأقسام الأكثر تكراراً</title>
-  <!-- خط تجوال العربي المريح للقراءة -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- تحميل Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            tajawal: ['Tajawal', 'sans-serif'],
-          },
-          colors: {
-            cream: {
-              50: '#FDFBF7',
-              100: '#F7F3EB',
-              200: '#ECE4D5',
-            },
-            navy: {
-              700: '#243B55',
-              800: '#1B2E43',
-              900: '#122030',
-            },
-            gold: {
-              400: '#C9A86A',
-              500: '#B08D4F',
-              600: '#94733B',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراجعة الرياضيات - أسئلة مختارة (الجزء الثاني)</title>
+    <!-- خط تجوال العربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#faf8f5',
+                            100: '#f3efe8',
+                            200: '#e7e0d4',
+                            300: '#d5cbb9',
+                        },
+                        sage: {
+                            50: '#f0f7f5',
+                            100: '#d9ebe7',
+                            600: '#2d6a62',
+                            700: '#23534d',
+                        },
+                        slatecalm: {
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background-color: #F7F3EB;
-      color: #1B2E43;
-      -webkit-tap-highlight-color: transparent;
-    }
-    /* إخفاء شريط التمرير للتبويبات على الجوال مع بقاء التمرير متاحاً */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-in {
-      animation: fadeInUp 0.25s ease-out forwards;
-    }
-  </style>
+    </script>
+    <!-- إعدادات ومكتبة MathJax 3 لعرض المعادلات الرياضية LTR داخل النص العربي RTL -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            },
+            startup: {
+                typeset: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #faf8f5 0%, #f1f5f9 55%, #eef6f4 100%);
+            min-height: 100vh;
+        }
+        /* ضبط اتجاه المعادلات الرياضية LTR داخل النص العربي RTL */
+        mjx-container {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-block !important;
+            margin: 0 3px !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* شريط تمرير ناعم */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3efe8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased flex flex-col items-center justify-center p-3 sm:p-6">
 
-  <!-- الشريط العلوي الثابت -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center shadow-sm shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-base sm:text-xl font-extrabold text-navy-900 leading-tight">
-              اختبار القدرات اللفظي - الأقسام الأكثر تكراراً
-            </h1>
-            <p class="text-xs sm:text-sm text-navy-700/75 font-medium">
-              تدريب تفاعلي شامل مع التصحيح الفوري ومراجعة الأخطاء
-            </p>
-          </div>
-        </div>
+    <!-- الحاوية الرئيسية -->
+    <div class="w-full max-w-4xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-slate-200/70 border border-sand-200 overflow-hidden">
+        
+        <!-- شريط علوي هادئ -->
+        <div class="h-2 w-full bg-gradient-to-l from-sage-700 via-sage-600 to-slatecalm-800"></div>
 
-        <!-- إحصائيات سريعة -->
-        <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
-          <div class="bg-cream-100 border border-cream-200 px-3 py-1.5 rounded-lg text-navy-800">
-            المجاب: <span id="answered-count" class="text-gold-600">0</span> / <span id="total-count">75</span>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg text-emerald-800">
-            الصحيحة: <span id="correct-count">0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- شريط التقدم -->
-      <div class="mt-3 w-full bg-cream-200/80 h-2.5 rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full bg-gradient-to-l from-gold-400 to-navy-800 rounded-full transition-all duration-300" style="width: 0%;"></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
-
-    <!-- تبويبات اختيار القسم -->
-    <nav class="mb-6" aria-label="أقسام الاختبار">
-      <div id="tabs-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
-        <!-- يتم توليد التبويبات عبر JavaScript -->
-      </div>
-    </nav>
-
-    <!-- حاوية الأسئلة -->
-    <div id="questions-container" class="space-y-6">
-      <!-- يتم توليد الأسئلة عبر JavaScript -->
-    </div>
-
-    <!-- أزرار الإجراءات السفلية -->
-    <div class="mt-10 bg-white border border-cream-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-right">
-        <p class="font-bold text-navy-900 text-base">هل أنهيت الإجابة على الأسئلة؟</p>
-        <p class="text-sm text-navy-700/75">يمكنك عرض نتيجتك النهائية ومراجعة جميع الأخطاء بالتفصيل.</p>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
-        <button id="show-results-btn" type="button" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          عرض النتيجة النهائية ومراجعة الأخطاء
-        </button>
-        <button id="reset-quiz-btn" type="button" class="px-5 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-[0.99] text-navy-800 border border-cream-200 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          إعادة الاختبار
-        </button>
-      </div>
-    </div>
-
-    <!-- قسم النتيجة النهائية ومراجعة الأخطاء (يظهر عند الضغط على الزر) -->
-    <section id="results-section" class="hidden mt-8 animate-fade-in">
-      <!-- يتم توليد النتيجة وقائمة الأخطاء عبر JavaScript -->
-    </section>
-
-  </main>
-
-  <!-- تذييل الصفحة -->
-  <footer class="mt-auto py-6 text-center text-xs sm:text-sm text-navy-700/60 border-t border-cream-200 bg-cream-50">
-    تم تصميم هذا الاختبار التفاعلي للمساعدة في التدريب على الأقسام الأكثر تكراراً في القدرات اللفظي.
-  </footer>
-
-  <!-- نافذة تأكيد إعادة الاختبار المخصصة (بدلاً من confirm) -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-navy-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-cream-200 animate-fade-in">
-      <div class="w-12 h-12 rounded-full bg-amber-50 text-gold-600 flex items-center justify-center mx-auto mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-      </div>
-      <h3 class="text-lg font-extrabold text-navy-900 text-center mb-2">إعادة الاختبار</h3>
-      <p class="text-sm text-navy-700/80 text-center mb-6">هل أنت متأكد من رغبتك في مسح جميع إجاباتك الحالية والبدء من جديد؟</p>
-      <div class="flex items-center gap-3">
-        <button id="confirm-reset-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm transition">
-          نعم، ابدأ من جديد
-        </button>
-        <button id="cancel-reset-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-800 font-bold text-sm transition">
-          إلغاء
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // بيانات الأقسام
-    const CATEGORIES = [
-      { id: 'all', label: 'الكل' },
-      { id: 'analogy', label: 'التناظر اللفظي' },
-      { id: 'completion', label: 'إكمال الجمل' },
-      { id: 'contextual', label: 'الخطأ السياقي' },
-      { id: 'reading', label: 'استيعاب المقروء' },
-    ];
-
-    // نصوص قطع استيعاب المقروء
-    const PASSAGES = {
-      1: {
-        title: 'القطعة 1: بائع الورد الفقير',
-        text: 'وقفت بجانب المنزل، أتأمل العراك المستمر في ساحة المدينة... اقترب مني صبي ابن خمس، يرتدي أطماراً بالية ويحمل على ذراعيه طبقاً من الزهر، وبصوت ضعيف يخفضه الذل الموروث والانكسار الأليم. قال: أتشتري زهراً يا سيدي؟ ... ثم ابتعت بعض أزهاره وبغيتي ابتياع محادثته لأنني شعرت بأن من وراء نظراته المحزنة قلباً صغيراً ينطوي على فصل من مأساة الفقير...'
-      },
-      2: {
-        title: 'القطعة 2: الجمال',
-        text: 'الجمال الذي يمكننا الاستمتاع به هو الجمال الذي ينبض فينا، لأنه وحده هو الذي يحررنا من جمال الأشياء وقبحها. وكلما كانت الذات الإنسانية مصقولة بقيم إنسانية نبيلة، زاد الإحساس بقيم الجمال السامية.'
-      },
-      3: {
-        title: 'القطعة 3: الحج',
-        text: 'بلغ عدد المسلمين حسب التعداد الرسمي أكثر من مليار نسمة وعشر هذا العدد راغبون في أداء فريضة الحج. وأما عشر هذا العشر فهم الذين يستطيعون تأدية الحج...'
-      },
-      4: {
-        title: 'القطعة 4: الكوليسترول',
-        text: 'الكوليسترول هو عبارة عن مادة دهنية شمعية وتعتبر المادة الأساسية في تكوين أغشية الخلايا في جميع أنسجة الكائنات الحية... وله دور في تكوين الهرمونات الستيرويدية مثل هرمون الكورتيزون.'
-      },
-      5: {
-        title: 'القطعة 5: الشخير أثناء النوم',
-        text: 'يعتبر الشخير من الأصوات المزعجة التي تصدر خلال النوم، ويختلف من شخص لآخر من حيث الصوت، فمنه الهادئ، وهذا الذي يحدث مع أغلب الناس، وقد ينتج عن عدم ضبط وضعية الرأس والعنق أثناء النوم، ومنه ما يصاحبه صوت آخر نتيجة انقطاع التنفس لفترة قصيرة.'
-      },
-      6: {
-        title: 'القطعة 6: مكتبة الإسكندرية',
-        text: 'تتحدث عن مكتبة الإسكندرية واحتراق وثائقها قديماً، وتتساءل: (فهل نحن في مأمن من أن يعيد التاريخ نفسه وتضيع البيانات في الشبكة العنكبوتية على الرغم من أنها ليست ورقية؟).'
-      },
-      7: {
-        title: 'القطعة 7: الزراعة الكثيفة',
-        text: 'تسود الزراعة الكثيفة في المناطق المزدحمة بالسكان مثل دول جنوب وشرق آسيا كالهند والصين وفي مناطق السهول النهرية مثل سهول نهر النيل في مصر وتتميز بزراعة الأرض أكثر من مرة في العام واستخدام الدورات الزراعية واعتمادها على الأيدي العاملة.'
-      },
-      8: {
-        title: 'القطعة 8: الرياضة والدماغ',
-        text: 'يربط الخبراء بين ممارسة الرياضة يومياً وبين تعزيز صحة الدماغ من خلال تنشيط خلايا المخ، وزيادة قدرات الذاكرة لدى الإنسان، وبالتالي تحمي الرياضة مدارك الإنسان من مرضي الزهايمر والخرف كونها تزيد مستويات السيروتونين في المخ.'
-      },
-      9: {
-        title: 'القطعة 9: الحجامة',
-        text: 'الحجامة الجافة تستخدم كاسات الهواء، وتقوم بتوزيع الدم الفاسد من مواضع الألم، وبالتالي تخفف الآلام. والحجامة الرطبة تشبه إلى حد كبير الحجامة الجافة، حيث يتم استخدام الكؤوس المفرغة من الهواء أيضاً، ولكن يتم عمل تشريط، أي جروح خفيفة في الجلد، وذلك من أجل السماح للدم الفاسد من الخروج.'
-      },
-      10: {
-        title: 'القطعة 10: الابتسامة',
-        text: 'ذات مرة قام شخص بعمل حوار على التلفاز فسأل صديقه عن رأيه في المقابلة... قال: لماذا لا تبتسم، وجهك مناسب للمقابلات التلفزيونية. البسمة كالعدوى يمكن نشرها بسهولة، ابتسم لأهلك وأولادك ولأمك وزوجتك...'
-      },
-      11: {
-        title: 'القطعة 11: العنبر',
-        text: 'يستخدم العنبر لعلاج التهابات المفاصل والأعراض المفصلية والروماتيزم وأوجاع الظهر... ومزيج العنبر مع المسك نافع لليرقان وآلام المعدة والخفقان. ويجب التفريق بين هذا العنبر الذي هو من أصل نباتي وبين العنبر الحيواني الذي يستحصل عليه من الحوت.'
-      },
-      12: {
-        title: 'القطعة 12: خلق الرجولة',
-        text: 'أريد بالرجولة صفة جامعة لكل صفات الشرف... وينطق بالجمل في وصف الرجولة فتجري مجرى الأمثال.'
-      },
-      13: {
-        title: 'القطعة 13: العدوانية والمقارنة',
-        text: 'يشعر كثير من الناس بالعدوانية والسبب في هذه المشاعر السيئة هو الاستغراق في مستنقع مخيف وهو المقارنة، والإشكالية في هذا أن هؤلاء قد غاب عنهم أنهم نسيج وحدهم وغاب عنهم أنهم ليسوا مطالبين بأن يكونوا مثل فلان وفلان. قد خلق الله كل إنسان بصفة تميز ولمسة تفرد، إن النجاح الحقيقي لا يكون بمقارنة أوضاعك بالآخرين أو إنجازاتك بإنجازاتهم أو موقعك بموقعهم فهذا درب ينسف العطاءات ويقتل الطموحات. إن الرأي القاصر يكمن في الحكم على ذواتنا بمعايير عالمية ومقاييس جادة في حين نحكم على الآخرين بأفعالهم، ونجاحك الحقيقي يحدده التقارب بين إنجازاتك وقدراتك وباستغلال مواهبك واستثمار قدراتك، وإن كنت ولابد من طلاب النجاح فلا خيار لديك غير بذل الجهد والاستعداد التام لدفع الثمن والصعود خطوة خطوة على قدميك.'
-      }
-    };
-
-    // جميع الأسئلة الـ 72 مع الإجابات الصحيحة والتلميحات
-    const QUESTIONS = [
-      // أولاً: التناظر اللفظي (1-30)
-      { id: 1, category: 'analogy', text: 'ملك : عرش', options: ['ميت : نعش', 'رأس : تاج', 'سيف : غمد', 'كرسي : مكتب'], correctIndex: 0, hint: 'علاقة (يُحمل على / مكان الجلوس أو الوضع): الملك على العرش، والميت على النعش.' },
-      { id: 2, category: 'analogy', text: 'بغض : حب', options: ['كره : حقد', 'برد : حر', 'ملح : سكر', 'فول : عدس'], correctIndex: 1, hint: 'علاقة تضاد.' },
-      { id: 3, category: 'analogy', text: 'العين : الرؤية', options: ['خشم : رائحة', 'أذن : سماع', 'يد : قدرة', 'قدم : جري'], correctIndex: 1, hint: 'علاقة العضو ووظيفته الحسية.' },
-      { id: 4, category: 'analogy', text: 'منزل : باب', options: ['زواج : خطوبة', 'كتاب : خاتمة', 'سيارة : شارع', 'بحر : ميناء'], correctIndex: 1, hint: 'علاقة كل وجزء.' },
-      { id: 5, category: 'analogy', text: 'باب : بيت', options: ['خاتمة : كتاب', 'شباك : غرفة', 'مفتاح : قفل', 'سقف : جدار'], correctIndex: 0, hint: 'علاقة جزء من كل (مع الترتيب من اليمين لليسار).' },
-      { id: 6, category: 'analogy', text: 'انحراف : قطار', options: ['انزلاق : سيارة', 'سرعة : فهد', 'قوة : حصان', 'هبوط : طائرة'], correctIndex: 0, hint: 'علاقة خلل أو حادث يصيب وسيلة النقل.' },
-      { id: 7, category: 'analogy', text: 'الكلام : الهمس', options: ['الفواكه : كرز', 'الصمت : السكوت', 'برتقال : حمضيات', 'هدوء : ضوضاء'], correctIndex: 0, hint: 'الهمس نوع من الكلام، والكرز نوع من الفواكه (عام إلى خاص).' },
-      { id: 8, category: 'analogy', text: 'ماء : خرير', options: ['ليل : سكون', 'قلم : صرير', 'برد : زمهریر', 'رعد : برق'], correctIndex: 1, hint: 'علاقة الشيء وصوته.' },
-      { id: 9, category: 'analogy', text: 'عين : جفن', options: ['سيارة : مظلة', 'غمد : سيف', 'سقف : منزل', 'قبعة : رأس'], correctIndex: 0, hint: 'الجفن يغطي العين ويحميها، والمظلة تغطي السيارة وتحميها.' },
-      { id: 10, category: 'analogy', text: 'ماء : سائل', options: ['حديد : صلب', 'بخار : ماء', 'ثلج : بارد', 'هواء : رياح'], correctIndex: 0, hint: 'علاقة المادة وحالتها الفيزيائية.' },
-      { id: 11, category: 'analogy', text: 'سائق : قيادة', options: ['ضابط : أمن', 'ملعقة : أكل', 'معلم : مدرسة', 'قلم : كتابة'], correctIndex: 0, hint: 'علاقة الشخص ومهمته الوظيفية.' },
-      { id: 12, category: 'analogy', text: 'ثقة : غرور', options: ['طيبة : ضعف', 'كرم : بخل', 'صدق : كذب', 'أمل : يأس'], correctIndex: 0, hint: 'الصفة الإيجابية إذا زادت عن حدها تحولت إلى صفة سلبية.' },
-      { id: 13, category: 'analogy', text: 'سلاسل : حديد', options: ['حبل : خيوط', 'باب : خشب', 'ذهب : خاتم', 'زجاج : نافذة'], correctIndex: 1, hint: 'علاقة المصنوع والمادة الصلبة المصنوع منها.' },
-      { id: 14, category: 'analogy', text: 'سرور : حبور', options: ['وجع : ألم', 'يقظة : حلم', 'حزن : فرح', 'ليل : نهار'], correctIndex: 0, hint: 'علاقة ترادف.' },
-      { id: 15, category: 'analogy', text: 'بعوضة : دم', options: ['نحل : عسل', 'فراشة : رحيق', 'جرادة : ورق', 'أسد : غزال'], correctIndex: 1, hint: 'علاقة الكائن وما يتغذى عليه أو يمتصه.' },
-      { id: 16, category: 'analogy', text: 'ماعز : ضأن', options: ['بقرة : جاموس', 'خيل : فرس', 'مهرة : لبوة', 'أسد : شبل'], correctIndex: 0, hint: 'علاقة فئتين متقاربتين من نفس الفصيلة.' },
-      { id: 17, category: 'analogy', text: 'اختراع : مخترع', options: ['عسل : نحل', 'أنبوب : سباك', 'سيارة : سائق', 'لوحة : فنان'], correctIndex: 0, hint: 'علاقة المنتج ومصدره.' },
-      { id: 18, category: 'analogy', text: 'ليمون : برتقال', options: ['تفاح : موز', 'توت : خوخ', 'بطيخ : شمام', 'فراولة : كمثرى'], correctIndex: 2, hint: 'علاقة فاكهتين من نفس الفصيلة (الحمضيات / القرعيات).' },
-      { id: 19, category: 'analogy', text: 'ثمرة (فاكهة) : نضج', options: ['قمر : بدر', 'إنسان : هرم', 'غصن : اعتدال', 'درجة : نجاح'], correctIndex: 0, hint: 'علاقة الوصول إلى مرحلة الاكتمال.' },
-      { id: 20, category: 'analogy', text: 'النملة : النشاط', options: ['المرأة : الحياء', 'الرجل : الفقر', 'السجاد : المجلس', 'الأسد : القوة'], correctIndex: 0, hint: 'علاقة اتصاف.' },
-      { id: 21, category: 'analogy', text: 'حسنة : سيئة', options: ['سخط : رضا', 'هداية : عذاب', 'خطيئة : ذنب', 'خير : إحسان'], correctIndex: 0, hint: 'علاقة تضاد.' },
-      { id: 22, category: 'analogy', text: 'تبختر : مشي', options: ['كلام : ترنم', 'نحيب : بكاء', 'همس : صوت', 'ركض : جري'], correctIndex: 1, hint: 'نوع من الشيء (التبختر نوع من المشي، والنحيب نوع من البكاء).' },
-      { id: 23, category: 'analogy', text: 'جرس : نائم', options: ['بوق : ماش', 'أسد : حيوان', 'قليل : كثير', 'سماء : سحاب'], correctIndex: 0, hint: 'علاقة أداة تنبيه ومُنبَّه.' },
-      { id: 24, category: 'analogy', text: 'حسن : حسناء', options: ['غلام : غليمة', 'حليم : حليمة', 'فقر : غناء', 'رجل : امرأة'], correctIndex: 1, hint: 'علاقة مذكر ومؤنث (صفة).' },
-      { id: 25, category: 'analogy', text: 'زهو : خيلاء', options: ['صفح : عفو', 'فرش : نافلة', 'عدل : قضاء', 'دهاء : إنسان'], correctIndex: 0, hint: 'علاقة ترادف.' },
-      { id: 26, category: 'analogy', text: 'جمهور : هيبة', options: ['ملاحظة : تحليل', 'مركز : نفوذ', 'أهداف : تحقيق', 'نجاح : اجتهاد'], correctIndex: 1, hint: 'الأول يورث أو يعطي الثاني.' },
-      { id: 27, category: 'analogy', text: 'بئر : ماء', options: ['منجم : ذهب', 'حبر : قلم', 'نهر : سمك', 'بحر : سفينة'], correctIndex: 0, hint: 'علاقة المكان وما يُستخرج منه من جوف الأرض.' },
-      { id: 28, category: 'analogy', text: 'خلق : صبر (خلق : كرم)', options: ['عبادة : صلاة', 'تكريم : احترام', 'زاجر : ناشب', 'حلم : أناة'], correctIndex: 0, hint: 'فئة ومثال عليها (الصبر من الأخلاق، والصلاة من العبادات).' },
-      { id: 29, category: 'analogy', text: 'نار : ماء', options: ['تراب : وحل', 'حر : قر', 'نمر : قط', 'ليل : سهر'], correctIndex: 1, hint: 'علاقة تضاد (القر هو البرد).' },
-      { id: 30, category: 'analogy', text: 'هواء : طيران', options: ['وقود : سيارة', 'مشي : رجل', 'قلم : غطاء', 'إسطبل : خيل'], correctIndex: 0, hint: 'علاقة احتياج (الطيران يحتاج لهواء، والسيارة تحتاج لوقود).' },
-
-      // ثانياً: إكمال الجمل (31-46)
-      { id: 31, category: 'completion', text: 'اللؤم هو ........ الندى والنطق بـ ........', options: ['قلة - الخنا', 'حب - الشر', 'أخذ - اللسان', 'قلة - المعروف'], correctIndex: 0, hint: 'الخنا هو الفُحش في الكلام، والندى هو الكرم.' },
-      { id: 32, category: 'completion', text: 'اهتم الإسلام بالنظافة، وما أعظم أن تكون ........ لذاتها قبل أن تكون ........ لمنع الأمراض.', options: ['عاجلة - واجبة', 'شرطاً - دافعاً', 'سلوكاً - خلقاً', 'غاية - وسيلة'], correctIndex: 3, hint: 'المقصود أن تكون النظافة هدفاً (غاية) بذاتها قبل أن تكون مجرد أداة (وسيلة).' },
-      { id: 33, category: 'completion', text: 'حسن تربية الفرد وأخلاقه ........ البيئة التي نشأ فيها، وتبرز دور ........ في التنشئة.', options: ['تعكس - الأسرة', 'تخفي - المدرسة', 'تظهر - الشارع', 'تشوه - المجتمع'], correctIndex: 0 },
-      { id: 34, category: 'completion', text: 'من قال فيك ........ وهو لا يعلمه، يوشك أن يقول فيك ........', options: ['خير - شر', 'حق - باطل', 'صدق - كذب', 'خير - معروف'], correctIndex: 0 },
-      { id: 35, category: 'completion', text: 'صاحب من إذا وعد ........ وإذا اؤتمن ........', options: ['وفى - أدى', 'أتم - اهتم', 'خلف - خان', 'صدق - أهمل'], correctIndex: 0 },
-      { id: 36, category: 'completion', text: 'الأجانب لا ........ المأكولات الشرقية في بداية الأمر لكن سرعان ما ........ أكثر من أهل البلد.', options: ['يطهون - يطلبونها', 'يحبون - يطهونها', 'يستسيغون - يستطيبونها', 'يحبون - يجربونها'], correctIndex: 2 },
-      { id: 37, category: 'completion', text: 'يقود التعصب للرأي إلى إغلاق منافذ ........، وتسهيل سبل الفرقة، وإذكاء ........ بين أبناء المجتمع.', options: ['الشر - الخير', 'الهوى - العصبية', 'الحوار - الفتنة', 'الجدل - التسامح'], correctIndex: 2 },
-      { id: 38, category: 'completion', text: 'من ........ الدنيا أنها ........ من لا يستحق.', options: ['سفالة - تحب', 'حقارة - تعطي', 'بشاعة - تكره', 'عدالة - تمنع'], correctIndex: 1 },
-      { id: 39, category: 'completion', text: 'لا ........ إلا من شعر بنقص ولا ........ إلا من شعر بهوان في نفسه.', options: ['يسخر - يتشاءم', 'يتكبر - يتطاول', 'يحزن - يسخر', 'يضعف - ييأس'], correctIndex: 1 },
-      { id: 40, category: 'completion', text: 'الماء ........ لا يطيب به ........', options: ['الكدر - العيش', 'القراح - الهناء', 'النقي - الصفاء', 'الصافي - الطعم'], correctIndex: 0, hint: 'الماء الكدر هو الماء العَكِر غير الصافي.' },
-      { id: 41, category: 'completion', text: 'الحكيم يظن أنه ........ الناس حكمة.', options: ['أقل', 'أكثر', 'أعظم', 'أفضل'], correctIndex: 0, hint: 'من تواضع الحكيم أنه لا يرى نفسه أعلم من غيره.' },
-      { id: 42, category: 'completion', text: 'كشف علماء ........ أن الحد من ساعات مشاهدة برامج التلفاز للأطفال يقلل من احتمال إصابتهم بـ ........', options: ['الصيدلة - الأنيميا', 'التغذية - الإدمان', 'الصحة - السمنة', 'الصحة - الإدمان'], correctIndex: 2 },
-      { id: 43, category: 'completion', text: 'البدانة ........ صحية وتتحول إلى ........ عند الأطفال.', options: ['أزمة - قلق', 'آفة - نقمة', 'هموم - عدوى', 'مشكلة - مرض'], correctIndex: 1 },
-      { id: 44, category: 'completion', text: 'قال حكيم: من عرف سرك ........', options: ['ساعدك', 'فضحك', 'خدعك', 'أسرك'], correctIndex: 3, hint: 'أي صار له عليك سلطان كالأسر.' },
-      { id: 45, category: 'completion', text: 'لكل شيء رأس ورأس المعروف ........', options: ['إمساكه', 'تأخيره', 'تعجيله', 'تركه'], correctIndex: 2 },
-      { id: 46, category: 'completion', text: 'يجب أن نأخذ الأمور بـ ........ وهدوء ومرح ويجب أن نبتعد عن الأمور الـ ........', options: ['حيطة - مزعجة', 'تفاؤل - سلبية', 'تضاؤل - سياسية', 'فرح - سياسة'], correctIndex: 1 },
-
-      // ثالثاً: الخطأ السياقي (47-54)
-      { id: 47, category: 'contextual', text: 'إذا (عرف) الإنسان إلى أين (يتجه) تأخذه (خطواته) حيثما يكره.', options: ['عرف', 'خطواته', 'يتجه', 'يكره'], correctIndex: 0, hint: 'الصحيح: إذا (جهل) الإنسان إلى أين يتجه تأخذه خطواته حيثما يكره.' },
-      { id: 48, category: 'contextual', text: 'من (الأدب) أن (تجيب) من لا يسألك، وأن تنصت لمن لا ينصت لك.', options: ['الأدب', 'تجيب', 'تنصت', 'يسألك'], correctIndex: 0, hint: 'الصحيح: (ليس) من الأدب أن تجيب من لا يسألك.' },
-      { id: 49, category: 'contextual', text: 'بمجرد أن (تصيب)، يتعاظم خطؤك في أعين الناس، وينسون كل ما قدمته لهم.', options: ['تصيب', 'خطؤك', 'أعين', 'قدمته'], correctIndex: 0, hint: 'الصحيح: بمجرد أن (تخطئ).' },
-      { id: 50, category: 'contextual', text: 'قيل لحكيم: أي (الكنوز) خير؟ قال: الصاحب الصالح والأخ الصالح فإن (أوهن) إخواني من (كثرت) أيادي عنده.', options: ['الكنوز', 'كثرت', 'أوهن', 'أيادي'], correctIndex: 2, hint: 'الصحيح: فإن (أفضل / أكرم) إخواني من كثرت أيادي عنده.' },
-      { id: 51, category: 'contextual', text: 'أفعال بلا أقوال (أسوأ) من أقوال بلا أفعال.', options: ['أفعال', 'أقوال', 'أسوأ', 'بلا'], correctIndex: 2, hint: 'الصحيح: أفعال بلا أقوال (أفضل) من أقوال بلا أفعال.' },
-      { id: 52, category: 'contextual', text: 'تتوقع ماليزيا بحلول عام (2020) أنها ستصبح من أول (خمس) دول في اقتصاد العالم وذلك بسبب المعاملات (البيولوجية) الحلال والمصارف الإسلامية.', options: ['2020', 'خمس', 'البيولوجية', 'المصارف'], correctIndex: 2, hint: 'الصحيح: المعاملات (المصرفية / التجارية) وليست البيولوجية.' },
-      { id: 53, category: 'contextual', text: 'الطالب (المهمل) يذاكر دون (تسويف) ويضع (مبررات) ليقنع نفسه أنه غير (مقصر).', options: ['المهمل', 'تسويف', 'مبررات', 'مقصر'], correctIndex: 1, hint: 'الصحيح: الطالب المهمل لا يذاكر، بل يماطل ويسوّف (بـ تسويف).' },
-      { id: 54, category: 'contextual', text: 'من مهارات (القيادة) السيطرة على (مشكلات) العمل و(تعقيدها) وحسم (الخلافات) والترجيح بين الآراء.', options: ['القيادة', 'مشكلات', 'تعقيدها', 'الخلافات'], correctIndex: 2, hint: 'الصحيح: و(حلّها) أو (تبسيطها) بدلاً من تعقيدها.' },
-
-      // رابعاً: استيعاب المقروء (55-72)
-      { id: 55, category: 'reading', passageId: 1, text: 'العنوان المناسب للنص:', options: ['وصف الأديب', 'بائع الورد الفقير', 'مأساة الفقراء'], correctIndex: 1 },
-      { id: 56, category: 'reading', passageId: 2, text: 'وردت كلمة "جمال" في النص أربع مرات، فأي الآتي صحيح فيما يتعلق بمعناها في كل مرة؟', options: ['الأولى والثانية جمال معنوي', 'الثالثة والرابعة جمال حسي', 'الثانية والرابعة جمال معنوي', 'الثانية والثالثة جمال حسي'], correctIndex: 2 },
-      { id: 57, category: 'reading', passageId: 3, text: 'نسبة الراغبين في أداء الحج:', options: ['1 / 1000', '10 / 1000', '15 / 100', '5 / 100'], correctIndex: 1, hint: 'عُشر المليار (10%)؛ أي 10 من كل 1000.' },
-      { id: 58, category: 'reading', passageId: 4, text: 'نفهم من الفقرة أن (الكورتيزون) من:', options: ['الأنسجة', 'الخلايا', 'البروتينات', 'الهرمونات'], correctIndex: 3 },
-      { id: 59, category: 'reading', passageId: 5, text: 'من النص يتبين أن عدد غير المصابين بالشخير:', options: ['أغلب الناس', 'قليل من الناس', 'جل الناس', 'كثير من الناس'], correctIndex: 1 },
-      { id: 60, category: 'reading', passageId: 5, text: 'تقسيم أنواع الشخير يكون على حسب:', options: ['الصوت', 'التأثير', 'الإنسان', 'الوسادة'], correctIndex: 0 },
-      { id: 61, category: 'reading', passageId: 5, text: 'كلمة "فمنه" تفيد:', options: ['التمثيل', 'التفسير', 'التعليل'], correctIndex: 0 },
-      { id: 62, category: 'reading', passageId: 6, text: 'ما الغرض من الاستفهام في (فهل نحن في مأمن من أن يعيد التاريخ نفسه...)؟', options: ['الحث على الإجابة', 'التأكيد على خطورة الأمر', 'الاستنكار من عدم الوعي بحجم المشكلة'], correctIndex: 1 },
-      { id: 63, category: 'reading', passageId: 7, text: 'ما المقصود بـ (الدورات الزراعية)؟', options: ['عدد مرات الزراعة في السنة', 'الحصاد بشكل منتظم', 'تعاقب الفصول', 'كثرة الإنتاج'], correctIndex: 0 },
-      { id: 64, category: 'reading', passageId: 7, text: 'عبارة (واستغلال الأراضي بقدر ما يمكن) تدل على:', options: ['التربة الخصبة', 'توفر الأيدي العاملة', 'الدول الفقيرة'], correctIndex: 1 },
-      { id: 65, category: 'reading', passageId: 8, text: 'تعد عبارة "كونها تزيد مستويات السيروتونين في المخ" لما قبلها:', options: ['اختصاراً', 'جمالاً', 'طلباً', 'سبباً'], correctIndex: 3 },
-      { id: 66, category: 'reading', passageId: 8, text: 'العلاقة بين (ممارسة الرياضة) و(صحة الدماغ) علاقة:', options: ['طردية', 'عكسية', 'وقتية', 'عرضية'], correctIndex: 0 },
-      { id: 67, category: 'reading', passageId: 9, text: 'العلاقة بين أنواع الحجامة:', options: ['متوافقان في الغرض والفائدة والطريقة', 'مختلفان في الغرض والفائدة والطريقة', 'متوافقان في الغرض والفائدة دون الطريقة', 'مختلفان في الغرض والفائدة دون الطريقة'], correctIndex: 2 },
-      { id: 68, category: 'reading', passageId: 10, text: 'أنسب عنوان للنص:', options: ['هل تضحك بسهولة؟', 'هل تبتسم بسهولة؟', 'هل تحزن بسهولة؟'], correctIndex: 1 },
-      { id: 69, category: 'reading', passageId: 11, text: 'العنبر الخام يستخدم في علاج:', options: ['العضلات', 'العظام'], correctIndex: 1 },
-      { id: 70, category: 'reading', passageId: 11, text: 'عند دمج العنبر فإنه يعالج:', options: ['الأمراض الباطنية', 'الأمراض الظاهرية'], correctIndex: 0 },
-      { id: 71, category: 'reading', passageId: 11, text: 'الغرض من جملة (من أصل نباتي):', options: ['التخصيص', 'التقسيم', 'تعميم'], correctIndex: 0 },
-      { id: 72, category: 'reading', passageId: 11, text: 'الضمير في (مزجه) يعود على:', options: ['العنبر', 'صمغ'], correctIndex: 0 },
-      { id: 73, category: 'reading', passageId: 12, text: 'وردت عبارة (فتجري مجرى الأمثال) في الفقرة (1) ويقصد بها ......', options: ['استعمالها ينتشر بين الناس لكثرة وقوعها', 'يصدقها الناس دون البحث عن أصلها', 'يتجاهلها الناس على الألسنة', 'يتناساها الناس'], correctIndex: 0, hint: 'يقصد بقوله "فتجري مجرى الأمثال" أي يتناقلها الناس على الألسنة لما يرونه منها ويتخذونها حكمة لكثرة تداولها ووقوعها.' },
-      { id: 74, category: 'reading', passageId: 13, text: 'معنى كلمة (ينسف) الواردة في النص:', options: ['يلغي', 'يعطل', 'يبعد', 'يدمّر'], correctIndex: 3, hint: 'في سياق الجملة "فهذا درب ينسف العطاءات ويقتل الطموحات"، كلمة (ينسف) تعني يدمّر تماماً.' },
-      { id: 75, category: 'reading', passageId: 13, text: '(فهذا درب ينسف العطاءات) معنى (ينسف):', options: ['يمدد', 'يقوّض', 'ينشر', 'يزيد'], correctIndex: 1, hint: 'يقوّض تعني يهدم ويزيل الأساس، وهو المعنى الأدق لكلمة (ينسف) في هذا السياق.' },
-    ];
-
-    const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
-    const CATEGORY_MAP = {
-      analogy: 'التناظر اللفظي',
-      completion: 'إكمال الجمل',
-      contextual: 'الخطأ السياقي',
-      reading: 'استيعاب المقروء'
-    };
-
-    // حالة التطبيق
-    let currentCategory = 'all';
-    const userAnswers = {}; // { [questionId]: optionIndex }
-
-    // مراجع عناصر DOM
-    const tabsContainer = document.getElementById('tabs-container');
-    const questionsContainer = document.getElementById('questions-container');
-    const answeredCountEl = document.getElementById('answered-count');
-    const totalCountEl = document.getElementById('total-count');
-    const correctCountEl = document.getElementById('correct-count');
-    const progressBarEl = document.getElementById('progress-bar');
-    const resultsSection = document.getElementById('results-section');
-    const showResultsBtn = document.getElementById('show-results-btn');
-    const resetQuizBtn = document.getElementById('reset-quiz-btn');
-    const resetModal = document.getElementById('reset-modal');
-    const confirmResetBtn = document.getElementById('confirm-reset-btn');
-    const cancelResetBtn = document.getElementById('cancel-reset-btn');
-
-    // تحديث الإحصائيات وشريط التقدم
-    function updateStats() {
-      const answeredKeys = Object.keys(userAnswers);
-      const answeredCount = answeredKeys.length;
-      let correctCount = 0;
-
-      for (const qId of answeredKeys) {
-        const q = QUESTIONS.find(item => item.id === Number(qId));
-        if (q && userAnswers[qId] === q.correctIndex) {
-          correctCount++;
-        }
-      }
-
-      answeredCountEl.textContent = answeredCount;
-      totalCountEl.textContent = QUESTIONS.length;
-      correctCountEl.textContent = correctCount;
-
-      const percent = Math.round((answeredCount / QUESTIONS.length) * 100);
-      progressBarEl.style.width = `${percent}%`;
-    }
-
-    // رسم التبويبات
-    function renderTabs() {
-      tabsContainer.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const isActive = cat.id === currentCategory;
-        const count = cat.id === 'all'
-          ? QUESTIONS.length
-          : QUESTIONS.filter(q => q.category === cat.id).length;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border flex items-center gap-2 ${
-          isActive
-            ? 'bg-navy-800 text-white border-navy-800 shadow-sm'
-            : 'bg-white text-navy-800 border-cream-200 hover:bg-cream-100'
-        }`;
-        btn.innerHTML = `
-          <span>${cat.label}</span>
-          <span class="px-2 py-0.5 rounded-full text-xs ${
-            isActive ? 'bg-gold-500/25 text-gold-400' : 'bg-cream-100 text-navy-700/70'
-          }">${count}</span>
-        `;
-        btn.addEventListener('click', () => {
-          currentCategory = cat.id;
-          renderTabs();
-          renderQuestions();
-        });
-        tabsContainer.appendChild(btn);
-      });
-    }
-
-    // إنشاء بطاقة سؤال واحدة
-    function createQuestionCard(q) {
-      const card = document.createElement('article');
-      card.id = `question-card-${q.id}`;
-      card.className = 'bg-white rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-sm transition-shadow hover:shadow-md animate-fade-in';
-
-      const selectedIdx = userAnswers[q.id];
-      const isAnswered = selectedIdx !== undefined;
-
-      // رأس البطاقة
-      const headerHtml = `
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-navy-800 text-gold-400 text-sm font-extrabold">
-              ${q.id}
-            </span>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cream-100 text-navy-700 border border-cream-200">
-              ${CATEGORY_MAP[q.category]}
-            </span>
-          </div>
-          ${isAnswered ? (
-            selectedIdx === q.correctIndex
-              ? '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">إجابة صحيحة ✓</span>'
-              : '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">إجابة خاطئة ✗</span>'
-          ) : ''}
-        </div>
-      `;
-
-      // نص السؤال
-      const questionTextHtml = `
-        <h3 class="text-base sm:text-lg font-bold text-navy-900 leading-relaxed mb-4">
-          ${q.text}
-        </h3>
-      `;
-
-      // حاوية الخيارات
-      const optionsGrid = document.createElement('div');
-      optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-
-        let btnClasses = 'w-full text-right px-4 py-3 rounded-xl border-2 font-medium text-sm sm:text-base transition-all flex items-center gap-3 ';
-        let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ';
-
-        if (!isAnswered) {
-          btnClasses += 'bg-cream-50/60 border-cream-200 text-navy-900 hover:border-gold-400 hover:bg-cream-100 cursor-pointer';
-          badgeClasses += 'bg-white border border-cream-200 text-navy-800';
-        } else {
-          btn.disabled = true;
-          if (idx === q.correctIndex) {
-            btnClasses += 'bg-emerald-50 border-emerald-500 text-emerald-900 cursor-default';
-            badgeClasses += 'bg-emerald-500 text-white';
-          } else if (idx === selectedIdx && selectedIdx !== q.correctIndex) {
-            btnClasses += 'bg-rose-50 border-rose-500 text-rose-900 cursor-default';
-            badgeClasses += 'bg-rose-500 text-white';
-          } else {
-            btnClasses += 'bg-cream-50/40 border-cream-200/70 text-navy-700/50 cursor-default';
-            badgeClasses += 'bg-cream-100 text-navy-700/50';
-          }
-        }
-
-        btn.className = btnClasses;
-        btn.innerHTML = `
-          <span class="${badgeClasses}">${ARABIC_LETTERS[idx]}</span>
-          <span class="flex-1">${opt}</span>
-          ${isAnswered && idx === q.correctIndex ? '<span class="text-emerald-600 font-bold text-lg">✓</span>' : ''}
-          ${isAnswered && idx === selectedIdx && idx !== q.correctIndex ? '<span class="text-rose-600 font-bold text-lg">✗</span>' : ''}
-        `;
-
-        if (!isAnswered) {
-          btn.addEventListener('click', () => handleAnswer(q.id, idx));
-        }
-
-        optionsGrid.appendChild(btn);
-      });
-
-      card.innerHTML = headerHtml + questionTextHtml;
-      card.appendChild(optionsGrid);
-
-      // عرض التلميح / الشرح عند الإجابة
-      if (isAnswered && q.hint) {
-        const hintDiv = document.createElement('div');
-        hintDiv.className = 'mt-4 p-3.5 rounded-xl bg-cream-100/90 border border-gold-400/40 text-sm text-navy-800 flex items-start gap-2.5 animate-fade-in';
-        hintDiv.innerHTML = `
-          <span class="text-gold-600 shrink-0 mt-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-          <div><strong class="text-navy-900">توضيح:</strong> ${q.hint}</div>
-        `;
-        card.appendChild(hintDiv);
-      }
-
-      return card;
-    }
-
-    // معالجة اختيار الإجابة (تصحيح فوري)
-    function handleAnswer(questionId, optionIndex) {
-      if (userAnswers[questionId] !== undefined) return;
-      userAnswers[questionId] = optionIndex;
-
-      const q = QUESTIONS.find(item => item.id === questionId);
-      const oldCard = document.getElementById(`question-card-${questionId}`);
-      if (oldCard && q) {
-        const newCard = createQuestionCard(q);
-        oldCard.replaceWith(newCard);
-      }
-
-      updateStats();
-
-      // إذا كان قسم النتائج ظاهراً، نحدّثه تلقائياً
-      if (!resultsSection.classList.contains('hidden')) {
-        renderResults();
-      }
-    }
-
-    // رسم قائمة الأسئلة مع تجميع نصوص استيعاب المقروء فوق أسئلتها
-    function renderQuestions() {
-      questionsContainer.innerHTML = '';
-      const filtered = currentCategory === 'all'
-        ? QUESTIONS
-        : QUESTIONS.filter(q => q.category === currentCategory);
-
-      let lastPassageId = null;
-
-      filtered.forEach(q => {
-        if (q.category === 'reading' && q.passageId && q.passageId !== lastPassageId) {
-          lastPassageId = q.passageId;
-          const passage = PASSAGES[q.passageId];
-          if (passage) {
-            const passageBox = document.createElement('div');
-            passageBox.className = 'bg-navy-800 text-cream-50 rounded-2xl p-5 sm:p-6 shadow-md border-r-4 border-gold-400 animate-fade-in mt-8 first:mt-0';
-            passageBox.innerHTML = `
-              <div class="flex items-center gap-2 mb-2.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+        <!-- ==================== 1. شاشة البداية ==================== -->
+        <section id="start-screen" class="p-6 sm:p-12 text-center fade-in">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-sage-700 to-slatecalm-800 text-white flex items-center justify-center shadow-lg">
+                <!-- أيقونة معادلات رياضية -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
-                <h2 class="text-base sm:text-lg font-extrabold text-gold-400">${passage.title}</h2>
-              </div>
-              <p class="text-sm sm:text-base leading-loose text-cream-100/95 font-normal">
-                ${passage.text}
-              </p>
-            `;
-            questionsContainer.appendChild(passageBox);
-          }
-        }
-
-        const card = createQuestionCard(q);
-        questionsContainer.appendChild(card);
-      });
-    }
-
-    // عرض النتيجة النهائية ومراجعة الأخطاء
-    function renderResults() {
-      const total = QUESTIONS.length;
-      const answeredIds = Object.keys(userAnswers);
-      const answered = answeredIds.length;
-      let correct = 0;
-      const mistakes = [];
-
-      QUESTIONS.forEach(q => {
-        const ans = userAnswers[q.id];
-        if (ans !== undefined) {
-          if (ans === q.correctIndex) {
-            correct++;
-          } else {
-            mistakes.push({
-              question: q,
-              userOption: q.options[ans],
-              userLetter: ARABIC_LETTERS[ans],
-              correctOption: q.options[q.correctIndex],
-              correctLetter: ARABIC_LETTERS[q.correctIndex],
-            });
-          }
-        }
-      });
-
-      const percentage = Math.round((correct / total) * 100);
-      const unansweredCount = total - answered;
-
-      let feedbackMsg = 'أداء ممتاز جداً! واصل المراجعة لتحقيق الدرجة الكاملة.';
-      let badgeColor = 'text-emerald-700 bg-emerald-50 border-emerald-200';
-      if (percentage < 50) {
-        feedbackMsg = 'تحتاج إلى مزيد من المراجعة والتدريب. راجع أخطاءك بالأسفل وحاول مرة أخرى.';
-        badgeColor = 'text-rose-700 bg-rose-50 border-rose-200';
-      } else if (percentage < 80) {
-        feedbackMsg = 'مستوى جيد جداً! ركز على الأسئلة التي أخطأت فيها لتتحسن أكثر.';
-        badgeColor = 'text-amber-700 bg-amber-50 border-amber-200';
-      }
-
-      let mistakesHtml = '';
-      if (mistakes.length === 0) {
-        mistakesHtml = `
-          <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-            <p class="text-emerald-800 font-extrabold text-lg">رائع! لا توجد أخطاء مسجلة في إجاباتك حتى الآن.</p>
-            ${unansweredCount > 0 ? `<p class="text-sm text-emerald-700 mt-1">يتبقى لديك ${unansweredCount} سؤالاً لم تُجب عنها بعد.</p>` : ''}
-          </div>
-        `;
-      } else {
-        mistakesHtml = `
-          <div class="space-y-4">
-            <h3 class="text-lg font-extrabold text-navy-900 flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-              قائمة الأسئلة التي أخطأت فيها (${mistakes.length})
-            </h3>
-            ${mistakes.map(m => `
-              <div class="bg-white border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="px-2.5 py-0.5 rounded-lg bg-navy-800 text-gold-400 text-xs font-extrabold">س ${m.question.id}</span>
-                  <span class="text-xs font-bold text-navy-700/70">${CATEGORY_MAP[m.question.category]}</span>
-                </div>
-                <p class="font-bold text-navy-900 text-sm sm:text-base mb-3">${m.question.text}</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                  <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
-                    <span class="font-bold">إجابتك:</span> ${m.userLetter}. ${m.userOption} ✗
-                  </div>
-                  <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
-                    <span class="font-bold">الإجابة الصحيحة:</span> ${m.correctLetter}. ${m.correctOption} ✓
-                  </div>
-                </div>
-                ${m.question.hint ? `<p class="mt-2.5 text-xs sm:text-sm text-navy-700/80 bg-cream-100 p-2.5 rounded-lg border border-cream-200"><strong>توضيح:</strong> ${m.question.hint}</p>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      resultsSection.innerHTML = `
-        <div class="bg-white border border-cream-200 rounded-2xl p-6 sm:p-8 shadow-md">
-          <div class="text-center max-w-xl mx-auto mb-8">
-            <span class="inline-block px-4 py-1 rounded-full text-xs font-bold border mb-3 ${badgeColor}">
-              ملخص الأداء والنتيجة النهائية
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">
-              ${percentage}%
-            </h2>
-            <p class="text-navy-700 font-medium text-sm sm:text-base mb-5">${feedbackMsg}</p>
-
-            <div class="grid grid-cols-3 gap-3 text-center">
-              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-                <div class="text-xl sm:text-2xl font-extrabold text-emerald-700">${correct}</div>
-                <div class="text-xs font-bold text-emerald-800">صحيحة</div>
-              </div>
-              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
-                <div class="text-xl sm:text-2xl font-extrabold text-rose-700">${mistakes.length}</div>
-                <div class="text-xs font-bold text-rose-800">خاطئة</div>
-              </div>
-              <div class="bg-cream-100 border border-cream-200 rounded-xl p-3">
-                <div class="text-xl sm:text-2xl font-extrabold text-navy-800">${unansweredCount}</div>
-                <div class="text-xs font-bold text-navy-700">غير مجابة</div>
-              </div>
             </div>
-          </div>
 
-          ${mistakesHtml}
+            <span class="inline-block px-4 py-1.5 rounded-full bg-sage-100 text-sage-700 text-sm font-bold mb-4">
+                24 سؤالاً فريداً • بدون تكرار
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slatecalm-900 mb-3 leading-tight">
+                مراجعة الرياضيات - أسئلة مختارة (الجزء الثاني)
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto mb-8">
+                اختبار تفاعلي منظم في ثلاثة أقسام: اختيار من متعدد، صح أو خطأ، وإكمال الفراغ والمقالي مع عرض المعادلات بدقة وشرح الحلول.
+            </p>
+
+            <!-- بطاقة الأقسام -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-8 text-sm">
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-3.5">
+                    <div class="font-bold text-slatecalm-800">القسم الأول</div>
+                    <div class="text-slate-500">اختيار من متعدد (1 - 3)</div>
+                </div>
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-3.5">
+                    <div class="font-bold text-slatecalm-800">القسم الثاني</div>
+                    <div class="text-slate-500">صح أو خطأ (4 - 11)</div>
+                </div>
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-3.5">
+                    <div class="font-bold text-slatecalm-800">القسم الثالث</div>
+                    <div class="text-slate-500">إكمال ومقالي (12 - 24)</div>
+                </div>
+            </div>
+
+            <!-- إعدادات الطالب ونظام التصحيح -->
+            <div class="max-w-md mx-auto bg-sand-50 rounded-2xl p-5 border border-sand-200 mb-8 text-right space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-bold text-slatecalm-800 mb-2">
+                        اسم الطالب / الطالبة <span class="text-slate-400 font-normal">(اختياري)</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="student-name" 
+                        placeholder="أدخل اسمك ليظهر في النتيجة..." 
+                        class="w-full px-4 py-3 rounded-xl border border-sand-300 focus:outline-none focus:ring-2 focus:ring-sage-600 focus:border-sage-600 bg-white text-slatecalm-900 transition"
+                    >
+                </div>
+
+                <!-- مفتاح التبديل بين التصحيح الفوري والنهائي -->
+                <div class="pt-3 border-t border-sand-200">
+                    <span class="block text-sm font-bold text-slatecalm-800 mb-2">نظام التصحيح:</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="grading-mode" value="instant" checked class="peer sr-only">
+                            <div class="text-center text-sm font-bold p-3 rounded-xl border border-sand-300 bg-white text-slate-600 peer-checked:bg-sage-600 peer-checked:text-white peer-checked:border-sage-600 transition">
+                                التصحيح الفوري
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="grading-mode" value="end" class="peer sr-only">
+                            <div class="text-center text-sm font-bold p-3 rounded-xl border border-sand-300 bg-white text-slate-600 peer-checked:bg-slatecalm-800 peer-checked:text-white peer-checked:border-slatecalm-800 transition">
+                                التصحيح في النهاية
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button 
+                id="start-btn" 
+                class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-lg shadow-lg shadow-sage-600/20 transform active:scale-95 transition flex items-center justify-center gap-3 mx-auto"
+            >
+                <span>بدء الاختبار</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- ==================== 2. شاشة الاختبار ==================== -->
+        <section id="quiz-screen" class="hidden">
+            <!-- الشريط العلوي -->
+            <div class="bg-slatecalm-800 text-white p-4 sm:px-8 sm:py-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="question-counter" class="bg-sage-600/40 text-sage-100 border border-sage-600/60 px-3 py-1 rounded-full text-sm font-bold">
+                            السؤال 1 من 24
+                        </span>
+                        <span id="section-badge" class="hidden sm:inline-block bg-white/10 text-sand-100 px-3 py-1 rounded-full text-xs font-medium">
+                            اختيار من متعدد
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <!-- المؤقت التنازلي -->
+                        <div id="timer-box" class="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-sm font-bold font-mono" title="الوقت المتبقي">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="timer-display">30:00</span>
+                        </div>
+                        <!-- زر خريطة الأسئلة -->
+                        <button id="toggle-map-btn" class="text-xs sm:text-sm bg-sage-600 hover:bg-sage-700 px-3 py-1.5 rounded-full font-bold transition">
+                            خريطة الأسئلة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم -->
+                <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-sage-100 rounded-full transition-all duration-300" style="width: 4%;"></div>
+                </div>
+            </div>
+
+            <!-- خريطة التنقل السريع (1 - 24) -->
+            <div id="question-map-panel" class="hidden bg-sand-50 border-b border-sand-200 p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-sm font-bold text-slatecalm-900">التنقل السريع بين الأسئلة (1 - 24):</h3>
+                    <div class="flex items-center gap-3 text-xs text-slate-600">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sage-600 inline-block"></span> مُجاب</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sand-300 inline-block"></span> غير مُجاب</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slatecalm-800 inline-block"></span> الحالي</span>
+                    </div>
+                </div>
+                <div id="question-map-grid" class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-2 p-1"></div>
+            </div>
+
+            <!-- محتوى السؤال -->
+            <div class="p-5 sm:p-8 fade-in" id="question-container">
+                <div class="mb-2 sm:hidden">
+                    <span id="section-badge-mobile" class="inline-block bg-sand-100 text-sage-700 px-3 py-1 rounded-full text-xs font-bold"></span>
+                </div>
+                <div class="mb-6">
+                    <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-slatecalm-900 leading-relaxed"></h2>
+                </div>
+
+                <!-- قائمة الخيارات -->
+                <div id="options-list" class="space-y-3 mb-6"></div>
+
+                <!-- رسالة التصحيح الفوري والشرح -->
+                <div id="instant-feedback" class="hidden p-4 rounded-2xl text-sm sm:text-base mb-6 border"></div>
+
+                <!-- أزرار التنقل -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-sand-200">
+                    <button 
+                        id="prev-btn" 
+                        class="px-5 py-3 rounded-xl border-2 border-sand-200 text-slatecalm-800 font-bold hover:bg-sand-50 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                        <span>السابق</span>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button 
+                            id="submit-early-btn" 
+                            class="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-sm transition"
+                        >
+                            إنهاء الاختبار
+                        </button>
+
+                        <button 
+                            id="next-btn" 
+                            class="px-6 py-3 rounded-xl bg-slatecalm-800 hover:bg-slatecalm-900 text-white font-bold shadow-md transition flex items-center gap-2"
+                        >
+                            <span>التالي</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. شاشة النتيجة النهائية ==================== -->
+        <section id="result-screen" class="hidden p-6 sm:p-10 text-center fade-in">
+            <div id="result-badge" class="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center text-white shadow-lg"></div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slatecalm-900 mb-2">اكتمل الاختبار!</h2>
+            <p id="result-student-name" class="text-sage-700 font-bold text-lg mb-2 hidden"></p>
+            <p id="result-message" class="text-slate-600 text-base sm:text-lg mb-8 max-w-lg mx-auto"></p>
+
+            <!-- بطاقات الإحصائيات -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-5">
+                    <div class="text-sm text-slate-500 font-medium mb-1">الدرجة النهائية</div>
+                    <div id="final-score" class="text-3xl font-extrabold text-slatecalm-900">0 / 24</div>
+                </div>
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-5">
+                    <div class="text-sm text-slate-500 font-medium mb-1">النسبة المئوية</div>
+                    <div id="final-percentage" class="text-3xl font-extrabold text-sage-600">0%</div>
+                </div>
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-5">
+                    <div class="text-sm text-slate-500 font-medium mb-1">الوقت المستغرق</div>
+                    <div id="final-time" class="text-3xl font-extrabold text-slatecalm-900 font-mono">00:00</div>
+                </div>
+            </div>
+
+            <!-- الأزرار -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button 
+                    id="review-btn" 
+                    class="px-7 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold shadow-md transition flex items-center gap-2"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    <span>مراجعة الإجابات والشرح</span>
+                </button>
+                <button 
+                    id="restart-btn" 
+                    class="px-7 py-3.5 rounded-2xl bg-slatecalm-800 hover:bg-slatecalm-900 text-white font-bold shadow-md transition flex items-center gap-2"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>إعادة الاختبار</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. شاشة مراجعة الإجابات التفصيلية ==================== -->
+        <section id="review-screen" class="hidden p-5 sm:p-8 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sand-200">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slatecalm-900">مراجعة الإجابات التفصيلية</h2>
+                    <p class="text-sm text-slate-500">الأخضر يوضح الإجابة الصحيحة، والأحمر يوضح إجابتك الخاطئة مع شرح مختصر.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="back-to-result-btn" class="px-4 py-2 rounded-xl border border-sand-300 text-slatecalm-800 font-bold text-sm hover:bg-sand-50 transition">
+                        العودة للنتيجة
+                    </button>
+                    <button id="restart-from-review-btn" class="px-4 py-2 rounded-xl bg-slatecalm-800 text-white font-bold text-sm hover:bg-slatecalm-900 transition">
+                        إعادة الاختبار
+                    </button>
+                </div>
+            </div>
+
+            <div id="review-list" class="space-y-4 max-h-[65vh] overflow-y-auto pl-1"></div>
+        </section>
+
+    </div>
+
+    <!-- نافذة تأكيد التسليم المخصصة (بدلاً من confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-slatecalm-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center fade-in border border-sand-200">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slatecalm-900 mb-2">تأكيد إنهاء الاختبار</h3>
+            <p id="confirm-modal-text" class="text-sm text-slate-600 mb-6"></p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="confirm-submit-btn" class="flex-1 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold transition">
+                    نعم، اعرض النتيجة
+                </button>
+                <button id="cancel-submit-btn" class="flex-1 py-2.5 rounded-xl border border-sand-300 text-slatecalm-800 font-bold hover:bg-sand-50 transition">
+                    تراجع
+                </button>
+            </div>
         </div>
-      `;
+    </div>
 
-      resultsSection.classList.remove('hidden');
-      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    <script>
+        // دالة لإعادة تصيير المعادلات الرياضية عبر MathJax بعد كل تحديث
+        function renderMath(elements) {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise(elements ? (Array.isArray(elements) ? elements : [elements]) : undefined)
+                    .catch(err => console.warn('MathJax error:', err));
+            }
+        }
 
-    // إعادة الاختبار
-    function resetQuiz() {
-      for (const key of Object.keys(userAnswers)) {
-        delete userAnswers[key];
-      }
-      resultsSection.classList.add('hidden');
-      resultsSection.innerHTML = '';
-      updateStats();
-      renderQuestions();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+        // ============================================================
+        // بنك الأسئلة الكامل (24 سؤالاً فريداً بدون تكرار)
+        // ============================================================
+        const quizData = [
+            // القسم الأول: اختيار من متعدد
+            {
+                section: "اختيار من متعدد",
+                q: "الدالة $f(x) = \\frac{1}{x^2}$ غير متصلة عند $x = 0$ ونوع عدم الاتصال هو:",
+                options: ["قفزي", "لا نهائي", "نقطي", "قابل للإزالة"],
+                answer: 1,
+                explanation: "لأن نهاية الدالة تؤول إلى $+\\infty$ عندما تقترب $x$ من $0$."
+            },
+            {
+                section: "اختيار من متعدد",
+                q: "إذا كانت $f(x) = x^2 + x$ ، $g(x) = 9x$ فإن $(f - g)(x)$ تساوي:",
+                options: ["$x^2 + 10x$", "$x^2 - 8x$", "$x^2 + 8x$", "$x^2 + 9x$"],
+                answer: 1,
+                explanation: "$(f - g)(x) = (x^2 + x) - 9x = x^2 - 8x$."
+            },
+            {
+                section: "اختيار من متعدد",
+                q: "إذا كانت $f(x) = x^2 + x$ ، $g(x) = 9x$ فإن $(f + g)(x)$ تساوي:",
+                options: ["$x^2 - 10x$", "$x^2 + 10x$", "$x^3 + 10x$", "$x^3 + 10$"],
+                answer: 1,
+                explanation: "$(f + g)(x) = (x^2 + x) + 9x = x^2 + 10x$."
+            },
 
-    // ربط الأحداث
-    showResultsBtn.addEventListener('click', renderResults);
-    resetQuizBtn.addEventListener('click', () => resetModal.classList.remove('hidden'));
-    cancelResetBtn.addEventListener('click', () => resetModal.classList.add('hidden'));
-    confirmResetBtn.addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-      resetQuiz();
-    });
-    // إغلاق النافذة عند الضغط خارجها
-    resetModal.addEventListener('click', (e) => {
-      if (e.target === resetModal) resetModal.classList.add('hidden');
-    });
+            // القسم الثاني: صح أو خطأ
+            {
+                section: "صح أو خطأ",
+                q: "$\\log_6 1 = 0$",
+                options: ["صح", "خطأ"],
+                answer: 0,
+                explanation: "لوغاريتم العدد $1$ لأي أساس موجب لا يساوي $1$ يساوي دائماً $0$ لأن $6^0 = 1$."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "$\\cos^2\\theta + \\sin^2\\theta = 1$",
+                options: ["صح", "خطأ"],
+                answer: 0,
+                explanation: "هذه هي متطابقة فيثاغورس الأساسية في حساب المثلثات."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "مجموعة الأعداد الكلية هي $\\{1, 2, 3, \\dots\\}$",
+                options: ["صح", "خطأ"],
+                answer: 1,
+                explanation: "مجموعة الأعداد الكلية تبدأ بالصفر: $\\{0, 1, 2, 3, \\dots\\}$، أما $\\{1, 2, 3, \\dots\\}$ فهي الأعداد الطبيعية."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "يرمز لدالة القيمة المطلقة بالرمز $f(x) = \\llbracket x \\rrbracket$",
+                options: ["صح", "خطأ"],
+                answer: 1,
+                explanation: "الرمز $\\llbracket x \\rrbracket$ يُستخدم لدالة أكبر عدد صحيح (الدرجية)، أما القيمة المطلقة فرمزها $|x|$."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "$\\sin(A + B) = \\sin A \\cos B + \\cos A \\sin B$",
+                options: ["صح", "خطأ"],
+                answer: 0,
+                explanation: "متطابقة مجموع زاويتين لدالة الجيب صحيحة تماماً."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "من خصائص الدالة اللوغاريتمية أن مداها مجموعة الأعداد الحقيقية الموجبة فقط",
+                options: ["صح", "خطأ"],
+                answer: 1,
+                explanation: "مجالها هو الأعداد الحقيقية الموجبة، أما مداها فهو مجموعة الأعداد الحقيقية كاملة $R$."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "تكون الدالة متصلة إذا كان $\\lim_{x \\to c} f(x) \\neq f(c)$",
+                options: ["صح", "خطأ"],
+                answer: 1,
+                explanation: "شرط الاتصال الأساسي هو تساوي النهاية مع قيمة الدالة: $\\lim_{x \\to c} f(x) = f(c)$."
+            },
+            {
+                section: "صح أو خطأ",
+                q: "إذا وجدت قيمة عظمى محلية للدالة وكانت أكبر قيمة في مجالها سميت قيمة عظمى مطلقة",
+                options: ["صح", "خطأ"],
+                answer: 0,
+                explanation: "القيمة العظمى المطلقة هي أكبر قيمة تحققها الدالة على كامل مجالها."
+            },
 
-    // التشغيل الأولي
-    updateStats();
-    renderTabs();
-    renderQuestions();
-  </script>
+            // القسم الثالث: إكمال الفراغ والمقالي (اختيار من متعدد)
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "قيمة مقطع $y$ للدالة $y = x + 4$ هو:",
+                options: ["$0$", "$4$", "$-4$", "$1$"],
+                answer: 1,
+                explanation: "نضع $x = 0$ فنجد $y = 0 + 4 = 4$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "الدالة التي تمثل $f(x) = x^2$ بعد انسحاب مقداره وحدتين لأعلى هي:",
+                options: ["$f(x) = x^2 - 2$", "$f(x) = (x+2)^2$", "$f(x) = x^2 + 2$", "$f(x) = (x-2)^2$"],
+                answer: 2,
+                explanation: "الانسحاب الرأسي لأعلى بمقدار $k$ يُضاف خارج الدالة: $f(x) + 2 = x^2 + 2$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "إذا كانت $\\cos(x) = 1$ فإن قيمة $x$ تساوي:",
+                options: ["$90^\\circ$", "$180^\\circ$", "$0^\\circ$", "$270^\\circ$"],
+                answer: 2,
+                explanation: "لأن $\\cos(0^\\circ) = 1$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "حل المعادلة $2^x = 8^3$ هو:",
+                options: ["$x = 3$", "$x = 6$", "$x = 9$", "$x = 12$"],
+                answer: 2,
+                explanation: "بما أن $8 = 2^3$ فإن $2^x = (2^3)^3 = 2^9$ ومنه $x = 9$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "قيمة $\\log_{16} 4$ هي:",
+                options: ["$0.5$", "$2$", "$4$", "$-0.5$"],
+                answer: 0,
+                explanation: "لأن $16^{0.5} = \\sqrt{16} = 4$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "قيمة $\\log_9 3$ هي:",
+                options: ["$3$", "$0.5$", "$-0.5$", "$2$"],
+                answer: 1,
+                explanation: "لأن $9^{0.5} = \\sqrt{9} = 3$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "حل المعادلة $3^x = 27^3$ هو:",
+                options: ["$x = 3$", "$x = 6$", "$x = 9$", "$x = 27$"],
+                answer: 2,
+                explanation: "بما أن $27 = 3^3$ فإن $3^x = (3^3)^3 = 3^9$ ومنه $x = 9$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "إذا كانت $\\sin(x) = 0$ فإن قيمة $x$ تساوي:",
+                options: ["$0^\\circ$", "$90^\\circ$", "$45^\\circ$", "$270^\\circ$"],
+                answer: 0,
+                explanation: "لأن $\\sin(0^\\circ) = 0$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "إذا كانت $4^{2n-1} = 64$ فإن قيمة $n$ تساوي:",
+                options: ["$1$", "$2$", "$3$", "$4$"],
+                answer: 1,
+                explanation: "بما أن $64 = 4^3$ فإن $2n - 1 = 3 \\Rightarrow 2n = 4 \\Rightarrow n = 2$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "إذا كانت $f(x) = x^2 + 8x - 24$ فإن $f(6)$ تساوي:",
+                options: ["$36$", "$48$", "$60$", "$84$"],
+                answer: 2,
+                explanation: "$f(6) = 6^2 + 8(6) - 24 = 36 + 48 - 24 = 60$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "متوسط معدل التغير للدالة $f(x) = x^2 + x + 1$ في الفترة $[-2, 4]$ يساوي:",
+                options: ["$2$", "$3$", "$6$", "$18$"],
+                answer: 1,
+                explanation: "$f(4) = 21$ و $f(-2) = 3$، إذن $\\frac{21 - 3}{4 - (-2)} = \\frac{18}{6} = 3$."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "حدد نوع القطع المخروطي الذي تمثله المعادلة $y^2 + 4x^2 - 3xy + 4x - 5y - 8 = 0$ (المميز = $-7$):",
+                options: ["قطع مكافئ", "قطع ناقص", "قطع زائد", "دائرة"],
+                answer: 1,
+                explanation: "بما أن المميز $B^2 - 4AC = -7 < 0$ فإن المعادلة تمثل قطعاً ناقصاً."
+            },
+            {
+                section: "إكمال الفراغ والمقالي",
+                q: "حل المتباينة $2^{x+2} > \\frac{1}{32}$ هو:",
+                options: ["$x > -7$", "$x > -3$", "$x < -7$", "$x > 7$"],
+                answer: 0,
+                explanation: "بما أن $\\frac{1}{32} = 2^{-5}$ فإن $x + 2 > -5 \\Rightarrow x > -7$."
+            }
+        ];
+
+        const optionLabels = ["A", "B", "C", "D"];
+        const TOTAL_TIME_SECONDS = 30 * 60; // 30 دقيقة عد تنازلي
+
+        // متغيرات الحالة
+        let currentIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+        let gradingMode = "instant";
+        let timerInterval = null;
+        let remainingSeconds = TOTAL_TIME_SECONDS;
+
+        // عناصر DOM
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const reviewScreen = document.getElementById("review-screen");
+        const confirmModal = document.getElementById("confirm-modal");
+
+        const questionCounter = document.getElementById("question-counter");
+        const sectionBadge = document.getElementById("section-badge");
+        const sectionBadgeMobile = document.getElementById("section-badge-mobile");
+        const progressBar = document.getElementById("progress-bar");
+        const timerDisplay = document.getElementById("timer-display");
+        const timerBox = document.getElementById("timer-box");
+        const questionText = document.getElementById("question-text");
+        const optionsList = document.getElementById("options-list");
+        const instantFeedback = document.getElementById("instant-feedback");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const questionMapPanel = document.getElementById("question-map-panel");
+        const questionMapGrid = document.getElementById("question-map-grid");
+
+        function formatTime(totalSeconds) {
+            const safe = Math.max(0, totalSeconds);
+            const mins = Math.floor(safe / 60).toString().padStart(2, "0");
+            const secs = (safe % 60).toString().padStart(2, "0");
+            return `${mins}:${secs}`;
+        }
+
+        // بدء المؤقت التنازلي
+        function startTimer() {
+            stopTimer();
+            remainingSeconds = TOTAL_TIME_SECONDS;
+            timerDisplay.textContent = formatTime(remainingSeconds);
+            timerBox.classList.remove("bg-rose-500/40", "text-rose-100");
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                timerDisplay.textContent = formatTime(remainingSeconds);
+                if (remainingSeconds <= 120) {
+                    timerBox.classList.add("bg-rose-500/40", "text-rose-100");
+                }
+                if (remainingSeconds <= 0) {
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function showScreen(screen) {
+            [startScreen, quizScreen, resultScreen, reviewScreen].forEach(s => s.classList.add("hidden"));
+            screen.classList.remove("hidden");
+        }
+
+        function renderQuestionMap() {
+            questionMapGrid.innerHTML = "";
+            quizData.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.textContent = idx + 1;
+                btn.className = "h-9 rounded-lg text-xs font-bold transition ";
+                if (idx === currentIndex) {
+                    btn.className += "bg-slatecalm-800 text-white ring-2 ring-sage-600";
+                } else if (userAnswers[idx] !== null) {
+                    btn.className += "bg-sage-600 text-white hover:bg-sage-700";
+                } else {
+                    btn.className += "bg-sand-200 text-slatecalm-800 hover:bg-sand-300";
+                }
+                btn.addEventListener("click", () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                    renderQuestionMap();
+                });
+                questionMapGrid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion() {
+            const item = quizData[currentIndex];
+            const total = quizData.length;
+            const percent = Math.round(((currentIndex + 1) / total) * 100);
+
+            questionCounter.textContent = `السؤال ${currentIndex + 1} من ${total}`;
+            sectionBadge.textContent = item.section;
+            sectionBadgeMobile.textContent = item.section;
+            progressBar.style.width = `${percent}%`;
+
+            questionText.innerHTML = `${currentIndex + 1}. ${item.q}`;
+            optionsList.innerHTML = "";
+            instantFeedback.classList.add("hidden");
+
+            const userChoice = userAnswers[currentIndex];
+            const isTrueFalse = item.options.length === 2;
+
+            item.options.forEach((optText, optIndex) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+
+                let stateClasses = "border-sand-200 bg-white hover:bg-sand-50 hover:border-sage-600/50 text-slatecalm-800";
+                let badgeClasses = "bg-sand-100 text-slatecalm-800";
+
+                if (gradingMode === "instant" && userChoice !== null) {
+                    if (optIndex === item.answer) {
+                        stateClasses = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                        badgeClasses = "bg-emerald-600 text-white";
+                    } else if (optIndex === userChoice && userChoice !== item.answer) {
+                        stateClasses = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+                        badgeClasses = "bg-rose-600 text-white";
+                    } else {
+                        stateClasses = "border-sand-200 bg-sand-50 text-slate-400";
+                        badgeClasses = "bg-sand-200 text-slate-400";
+                    }
+                } else if (userChoice === optIndex) {
+                    stateClasses = "border-sage-600 bg-sage-50 text-slatecalm-900 ring-2 ring-sage-600/20";
+                    badgeClasses = "bg-sage-600 text-white";
+                }
+
+                const labelText = isTrueFalse ? (optIndex === 0 ? "✓" : "✕") : optionLabels[optIndex];
+
+                btn.className = `w-full text-right p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${stateClasses}`;
+                btn.innerHTML = `
+                    <span class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center font-bold text-sm transition ${badgeClasses}">
+                        ${labelText}
+                    </span>
+                    <span class="text-base sm:text-lg font-medium leading-snug">${optText}</span>
+                `;
+                btn.addEventListener("click", () => selectOption(optIndex));
+                optionsList.appendChild(btn);
+            });
+
+            if (gradingMode === "instant" && userChoice !== null) {
+                instantFeedback.classList.remove("hidden");
+                const explanationHtml = item.explanation
+                    ? `<div class="mt-2 pt-2 border-t border-current/15 font-normal text-sm"><strong>توضيح:</strong> ${item.explanation}</div>`
+                    : "";
+                if (userChoice === item.answer) {
+                    instantFeedback.className = "p-4 rounded-2xl text-sm sm:text-base mb-6 bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold";
+                    instantFeedback.innerHTML = `إجابة صحيحة! أحسنت 👏 ${explanationHtml}`;
+                } else {
+                    const correctText = isTrueFalse ? item.options[item.answer] : `(${optionLabels[item.answer]}) ${item.options[item.answer]}`;
+                    instantFeedback.className = "p-4 rounded-2xl text-sm sm:text-base mb-6 bg-rose-50 text-rose-900 border border-rose-200 font-bold";
+                    instantFeedback.innerHTML = `إجابة خاطئة. الإجابة الصحيحة هي: ${correctText} ${explanationHtml}`;
+                }
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+            if (currentIndex === total - 1) {
+                nextBtn.innerHTML = `<span>إنهاء وعرض النتيجة</span>`;
+                nextBtn.className = "px-6 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold shadow-md transition flex items-center gap-2";
+            } else {
+                nextBtn.innerHTML = `
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                `;
+                nextBtn.className = "px-6 py-3 rounded-xl bg-slatecalm-800 hover:bg-slatecalm-900 text-white font-bold shadow-md transition flex items-center gap-2";
+            }
+
+            if (!questionMapPanel.classList.contains("hidden")) {
+                renderQuestionMap();
+            }
+
+            renderMath([questionText, optionsList, instantFeedback]);
+        }
+
+        function selectOption(optIndex) {
+            if (gradingMode === "instant" && userAnswers[currentIndex] !== null) return;
+            userAnswers[currentIndex] = optIndex;
+            renderQuestion();
+        }
+
+        function openSubmitConfirm() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const modalText = document.getElementById("confirm-modal-text");
+            if (unanswered > 0) {
+                modalText.textContent = `لديك (${unanswered}) سؤالاً لم تُجب عليه بعد. هل تريد إنهاء الاختبار وعرض النتيجة الآن؟`;
+            } else {
+                modalText.textContent = "أجبت على جميع الأسئلة الـ 24 بنجاح! هل تريد عرض النتيجة النهائية؟";
+            }
+            confirmModal.classList.remove("hidden");
+        }
+
+        function finishQuiz() {
+            stopTimer();
+            confirmModal.classList.add("hidden");
+
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                if (userAnswers[idx] === item.answer) score++;
+            });
+
+            const total = quizData.length;
+            const percentage = Math.round((score / total) * 100);
+            const elapsedSeconds = TOTAL_TIME_SECONDS - remainingSeconds;
+
+            document.getElementById("final-score").textContent = `${score} / ${total}`;
+            document.getElementById("final-percentage").textContent = `${percentage}%`;
+            document.getElementById("final-time").textContent = formatTime(elapsedSeconds);
+
+            const nameEl = document.getElementById("result-student-name");
+            if (studentName.trim() !== "") {
+                nameEl.textContent = `الطالب / الطالبة: ${studentName}`;
+                nameEl.classList.remove("hidden");
+            } else {
+                nameEl.classList.add("hidden");
+            }
+
+            const badge = document.getElementById("result-badge");
+            const msg = document.getElementById("result-message");
+
+            if (percentage >= 90) {
+                badge.className = "w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center text-white shadow-lg bg-gradient-to-br from-emerald-500 to-sage-700";
+                badge.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+                msg.textContent = "أداء رائع وممتاز! إتقانك للمفاهيم الرياضية مميز جداً 🌟";
+            } else if (percentage >= 75) {
+                badge.className = "w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center text-white shadow-lg bg-gradient-to-br from-sage-600 to-teal-700";
+                badge.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" /></svg>`;
+                msg.textContent = "نتيجة جيدة جداً! راجع الإجابات والتوضيحات لتصل للدرجة الكاملة 👍";
+            } else if (percentage >= 50) {
+                badge.className = "w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center text-white shadow-lg bg-gradient-to-br from-amber-500 to-orange-600";
+                badge.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                msg.textContent = "جهد طيب، يمكنك تحسين نتيجتك بمراجعة الشروحات وإعادة الاختبار 💪";
+            } else {
+                badge.className = "w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center text-white shadow-lg bg-gradient-to-br from-rose-500 to-red-700";
+                badge.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>`;
+                msg.textContent = "لا بأس، استعرض شاشة المراجعة للتعرف على طريقة الحل الصحيحة ثم أعد المحاولة 📚";
+            }
+
+            showScreen(resultScreen);
+        }
+
+        function renderReview() {
+            const list = document.getElementById("review-list");
+            list.innerHTML = "";
+
+            quizData.forEach((item, idx) => {
+                const userChoice = userAnswers[idx];
+                const isCorrect = userChoice === item.answer;
+                const isUnanswered = userChoice === null;
+                const isTrueFalse = item.options.length === 2;
+
+                const card = document.createElement("div");
+                card.className = `p-4 sm:p-5 rounded-2xl border-2 ${
+                    isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"
+                }`;
+
+                let statusBadge = isCorrect
+                    ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">صحيح ✓</span>`
+                    : isUnanswered
+                    ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand-200 text-slatecalm-800">لم يُجب</span>`
+                    : `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">خطأ ✕</span>`;
+
+                let optionsHtml = item.options.map((opt, oIdx) => {
+                    let cls = "text-slate-600 bg-white border-sand-200";
+                    let icon = "";
+                    if (oIdx === item.answer) {
+                        cls = "text-emerald-900 bg-emerald-100 border-emerald-400 font-bold";
+                        icon = `<span class="mr-auto text-emerald-700 text-xs font-bold">صحيحة</span>`;
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        cls = "text-rose-900 bg-rose-100 border-rose-400 font-bold";
+                        icon = `<span class="mr-auto text-rose-700 text-xs font-bold">إجابتك</span>`;
+                    }
+                    const lbl = isTrueFalse ? (oIdx === 0 ? "✓" : "✕") : optionLabels[oIdx];
+                    return `
+                        <div class="p-2.5 rounded-xl border text-sm flex items-center gap-2 ${cls}">
+                            <span class="font-bold">(${lbl})</span>
+                            <span>${opt}</span>
+                            ${icon}
+                        </div>
+                    `;
+                }).join("");
+
+                const expHtml = item.explanation
+                    ? `<div class="mt-3 p-3 rounded-xl bg-white/80 border border-sand-200 text-xs sm:text-sm text-slate-700">
+                           <strong class="text-sage-700">التوضيح:</strong> ${item.explanation}
+                       </div>`
+                    : "";
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <span class="inline-block text-[11px] font-bold text-slate-500 mb-1">${item.section}</span>
+                            <h4 class="font-bold text-slatecalm-900 text-base leading-snug">${idx + 1}. ${item.q}</h4>
+                        </div>
+                        <div class="shrink-0">${statusBadge}</div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${optionsHtml}
+                    </div>
+                    ${expHtml}
+                `;
+                list.appendChild(card);
+            });
+
+            showScreen(reviewScreen);
+            renderMath(list);
+        }
+
+        function resetQuiz() {
+            currentIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            questionMapPanel.classList.add("hidden");
+            showScreen(startScreen);
+            stopTimer();
+        }
+
+        // ربط الأحداث
+        document.getElementById("start-btn").addEventListener("click", () => {
+            studentName = document.getElementById("student-name").value;
+            const selectedMode = document.querySelector('input[name="grading-mode"]:checked');
+            gradingMode = selectedMode ? selectedMode.value : "instant";
+            currentIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            showScreen(quizScreen);
+            renderQuestion();
+            startTimer();
+        });
+
+        prevBtn.addEventListener("click", () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                openSubmitConfirm();
+            }
+        });
+
+        document.getElementById("submit-early-btn").addEventListener("click", openSubmitConfirm);
+        document.getElementById("confirm-submit-btn").addEventListener("click", finishQuiz);
+        document.getElementById("cancel-submit-btn").addEventListener("click", () => confirmModal.classList.add("hidden"));
+
+        document.getElementById("toggle-map-btn").addEventListener("click", () => {
+            questionMapPanel.classList.toggle("hidden");
+            if (!questionMapPanel.classList.contains("hidden")) {
+                renderQuestionMap();
+            }
+        });
+
+        document.getElementById("review-btn").addEventListener("click", renderReview);
+        document.getElementById("back-to-result-btn").addEventListener("click", () => showScreen(resultScreen));
+        document.getElementById("restart-btn").addEventListener("click", resetQuiz);
+        document.getElementById("restart-from-review-btn").addEventListener("click", resetQuiz);
+    </script>
 </body>
 </html>
-```
+``` 
